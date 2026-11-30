@@ -605,6 +605,51 @@ export const DATA = {
       ],
     },
     {
+      title: 'AI Fluency for Educators Certificate',
+      dates: 'November 30, 2026',
+      location: 'Claude Academy (Anthropic)',
+      logo: '/icons/skills/claude.svg',
+      description:
+        'Completed the AI Fluency for educators course with a perfect quiz score (6 of 6): the 4D Framework applied to teaching, building a shared teaching context, and using AI as a thinking partner for course design, learning objectives, materials and assessments.',
+      links: [
+        {
+          title: 'Certificate',
+          icon: <Icons.Globe className='h-4 w-4' />,
+          href: 'https://academy.claude.com/verify/bb861361b2af099e4f21b08d138ae381',
+        },
+      ],
+    },
+    {
+      title: 'AI Fluency for Small Businesses Certificate',
+      dates: 'November 30, 2026',
+      location: 'Claude Academy (Anthropic)',
+      logo: '/icons/skills/claude.svg',
+      description:
+        'Completed the AI Fluency for small businesses course with a perfect quiz score (7 of 7): the 4D Framework and its two loops, researching with AI, handling business data safely, human-in-the-loop decisions, and writing an AI use policy.',
+      links: [
+        {
+          title: 'Certificate',
+          icon: <Icons.Globe className='h-4 w-4' />,
+          href: 'https://academy.claude.com/verify/db42b9280edc22eeec94a24271900d8c',
+        },
+      ],
+    },
+    {
+      title: 'AI Fluency for Students Certificate',
+      dates: 'November 30, 2026',
+      location: 'Claude Academy (Anthropic)',
+      logo: '/icons/skills/claude.svg',
+      description:
+        'Completed the AI Fluency for students course with a perfect quiz score (8 of 8): the 4D Framework, using AI as a learning partner rather than a substitute, AI in career planning, and being the human in the loop.',
+      links: [
+        {
+          title: 'Certificate',
+          icon: <Icons.Globe className='h-4 w-4' />,
+          href: 'https://academy.claude.com/verify/c0f7199fe002d40d55ef9f24ca0679a7',
+        },
+      ],
+    },
+    {
       title: 'AI Fluency for Creative Work Certificate',
       dates: 'November 27, 2026',
       location: 'Claude Academy (Anthropic)',
