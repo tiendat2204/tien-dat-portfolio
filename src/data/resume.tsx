@@ -605,270 +605,100 @@ export const DATA = {
       ],
     },
     {
-      title: 'AI Fluency for Educators Certificate',
-      dates: 'November 30, 2026',
+      title: 'Claude Academy Certificates',
+      dates: 'November 2026',
       location: 'Claude Academy (Anthropic)',
       logo: '/icons/skills/claude.svg',
       description:
-        'Completed the AI Fluency for educators course with a perfect quiz score (6 of 6): the 4D Framework applied to teaching, building a shared teaching context, and using AI as a thinking partner for course design, learning objectives, materials and assessments.',
+        '18 completion badges, each earned by passing the course quiz: Claude and Claude Code, Cowork and Claude Tag, the Claude Platform and the Messages API, evals, the Model Context Protocol, human-agent teams, and AI Fluency (the 4D Framework) for builders, creators, educators, students and small businesses. Each link below opens its verifiable badge.',
       links: [
         {
-          title: 'Certificate',
+          title: 'AI Fluency for Educators',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/bb861361b2af099e4f21b08d138ae381',
         },
-      ],
-    },
-    {
-      title: 'AI Fluency for Small Businesses Certificate',
-      dates: 'November 30, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the AI Fluency for small businesses course with a perfect quiz score (7 of 7): the 4D Framework and its two loops, researching with AI, handling business data safely, human-in-the-loop decisions, and writing an AI use policy.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'AI Fluency for Small Businesses',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/db42b9280edc22eeec94a24271900d8c',
         },
-      ],
-    },
-    {
-      title: 'AI Fluency for Students Certificate',
-      dates: 'November 30, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the AI Fluency for students course with a perfect quiz score (8 of 8): the 4D Framework, using AI as a learning partner rather than a substitute, AI in career planning, and being the human in the loop.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'AI Fluency for Students',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/c0f7199fe002d40d55ef9f24ca0679a7',
         },
-      ],
-    },
-    {
-      title: 'AI Fluency for Creative Work Certificate',
-      dates: 'November 27, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the AI Fluency for creative work course with a perfect quiz score (9 of 9): the Creative Value and Production lenses, the 4D Framework as two nested loops, the five roles AI can take in a piece of work, and a personal AI use policy.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'AI Fluency for Creative Work',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/0027dc77d2c22d26f7c9d4ed5f17edbc',
         },
-      ],
-    },
-    {
-      title: 'AI Fluency: Framework and Foundations Certificate',
-      dates: 'November 27, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the AI Fluency: Framework and foundations course with a perfect quiz score (10 of 10): effective, efficient, ethical and safe collaboration with AI, and the 4D competencies (Delegation, Description, Discernment, Diligence) with their components.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'AI Fluency: Framework and Foundations',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/e9412a0f6ed266e156d318e0f9567fac',
         },
-      ],
-    },
-    {
-      title: 'AI Capabilities and Limitations Certificate',
-      dates: 'November 27, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the AI capabilities and limitations course with a perfect quiz score (10 of 10): next-token prediction, knowledge cutoffs, working memory and context limits, steerability, and how these properties combine into the failures seen in practice.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'AI Capabilities and Limitations',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/7d46893068ac882e489b04e7a1f03f82',
         },
-      ],
-    },
-    {
-      title: 'AI Fluency for Builders Certificate',
-      dates: 'November 26, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the AI Fluency for builders course with a perfect quiz score (8 of 8): the 4D Framework (Delegation, Description, Discernment, Diligence), the builder\'s toolkit, acceptance tests as a shared definition of done, the Description Chain, and the five lenses for judging AI-built code.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'AI Fluency for Builders',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/28cd7f9f0a0d3b7072df00b63d5120fb',
         },
-      ],
-    },
-    {
-      title: 'Model Context Protocol: Advanced Topics Certificate',
-      dates: 'November 26, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Model Context Protocol advanced topics course with a perfect assessment score (10 of 10): roots, sampling, stdio and StreamableHTTP transports, server-sent events, JSON responses, and the connection initialization sequence.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Model Context Protocol: Advanced Topics',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/4283583c1e15b53a0a8090a4ee3a3fc9',
         },
-      ],
-    },
-    {
-      title: 'Introduction to Model Context Protocol Certificate',
-      dates: 'November 26, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Introduction to Model Context Protocol course with a perfect final assessment (7 of 7): why MCP, tools, resources and prompts, building servers and clients with the Python SDK, and testing with the MCP Inspector.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Introduction to Model Context Protocol',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/10ad29b6b5363dc5273c679ad61e0cca',
         },
-      ],
-    },
-    {
-      title: 'Introduction to Claude Tag Certificate',
-      dates: 'November 25, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Introduction to Claude Tag course with a perfect quiz score (10 of 10): proactive replies, channel memory versus instructions, giving Claude ownership of a task, steering a running task, and choosing the right channel or DM.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Introduction to Claude Tag',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/22241453120a53fa1bdad957cf013a87',
         },
-      ],
-    },
-    {
-      title: 'Introduction to Claude Cowork Certificate',
-      dates: 'November 25, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Introduction to Claude Cowork course with a perfect quiz score (10 of 10): global and project instructions, working folders and permissions, writing good prompts, skills and plugins, Claude in Chrome, and scheduled tasks.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Introduction to Claude Cowork',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/13fbd30c8564dcac57580be90dbf69cd',
         },
-      ],
-    },
-    {
-      title: 'Claude 101 Certificate',
-      dates: 'November 25, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Claude 101 course with a perfect quiz score (10 of 10): prompting, projects, artifacts, skills, connectors, enterprise search, research, and which Claude product fits which job.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Claude 101',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/0e7e8da56d83ca0423b32810ff1cf770',
         },
-      ],
-    },
-    {
-      title: 'Claude Code in Action Certificate',
-      dates: 'November 23, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Claude Code in action course with a perfect quiz score (8 of 8): steering long sessions, a CLAUDE.md that Claude follows, verification skills, permission modes, hooks, scheduled and headless runs, GitHub Actions and code review, verifying unattended runs, and plugins.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Claude Code in Action',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/913c5777434c0df9a2f581a64f2354cb',
         },
-      ],
-    },
-    {
-      title: 'Tool Use with the Messages API Certificate',
-      dates: 'November 23, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Tool use with the Messages API course with a perfect quiz score (12 of 12): writing tool descriptions Claude picks, strict tool use, parallel and streamed tool calls, code execution, web search, computer use, and cutting the cost of tool-heavy workflows.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Tool Use with the Messages API',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/3bb4a138e99fa3abcd04147245d9a67f',
         },
-      ],
-    },
-    {
-      title: 'Claude Platform 101 Certificate',
-      dates: 'November 23, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Claude Platform 101 course with a perfect quiz score (5 of 5): the first API call, choosing a model, the agent loop, tool use, thinking, built-in tools, skills, MCP, context management and managed agents.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Claude Platform 101',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/92976e9e93c737259d5065c08a1664e0',
         },
-      ],
-    },
-    {
-      title: 'Claude Code 101 Certificate',
-      dates: 'November 21, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Claude Code 101 course and passed its quiz: the agentic loop, context management, the Explore, Plan, Code, Commit workflow, CLAUDE.md, subagents, skills, MCP and hooks.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Claude Code 101',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/1792694c11ad213162fb37c4981aeba0',
         },
-      ],
-    },
-    {
-      title: 'Introduction to Evals Certificate',
-      dates: 'November 21, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Introduction to evals course with a perfect quiz score (12 of 12): choosing a model by measurement, building a minimum viable eval, iterating the prompt before upgrading the model, and running evals in CI and against production drift.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Introduction to Evals',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/be8f17ba0fb937329ed935797204842b',
         },
-      ],
-    },
-    {
-      title: 'Building Effective Human-Agent Teams Certificate',
-      dates: 'November 21, 2026',
-      location: 'Claude Academy (Anthropic)',
-      logo: '/icons/skills/claude.svg',
-      description:
-        'Completed the Building effective human-agent teams (beta) course on moving from single-player to multiplayer AI and preparing a team for the shift.',
-      links: [
         {
-          title: 'Certificate',
+          title: 'Building Effective Human-Agent Teams',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/e1b156bb58ce7918bcd4ac665cdb70cc',
         },
