@@ -606,11 +606,11 @@ export const DATA = {
     },
     {
       title: 'Claude Academy Certificates',
-      dates: 'November 2026',
+      dates: 'November – December 2026',
       location: 'Claude Academy (Anthropic)',
       logo: '/icons/skills/claude.svg',
       description:
-        '18 completion badges, each earned by passing the course quiz: Claude and Claude Code, Cowork and Claude Tag, the Claude Platform and the Messages API, evals, the Model Context Protocol, human-agent teams, and AI Fluency (the 4D Framework) for builders, creators, educators, students and small businesses. Each link below opens its verifiable badge.',
+        '21 completion badges, each earned by passing the course quiz: Claude and Claude Code, Cowork and Claude Tag, the Claude Platform and the Messages API, evals, the Model Context Protocol, human-agent teams, and AI Fluency (the 4D Framework) for builders, creators, educators, students, nonprofits and small businesses. Each link below opens its verifiable badge.',
       links: [
         {
           title: 'AI Fluency for Educators',
@@ -701,6 +701,21 @@ export const DATA = {
           title: 'Building Effective Human-Agent Teams',
           icon: <Icons.Globe className='h-4 w-4' />,
           href: 'https://academy.claude.com/verify/e1b156bb58ce7918bcd4ac665cdb70cc',
+        },
+        {
+          title: 'AI Fluency for pK–12 Educators',
+          icon: <Icons.Globe className='h-4 w-4' />,
+          href: 'https://academy.claude.com/verify/81b02eee864aa4fff450b8ff9f79a4a9',
+        },
+        {
+          title: 'Teaching AI Fluency',
+          icon: <Icons.Globe className='h-4 w-4' />,
+          href: 'https://academy.claude.com/verify/5acdc336ba67b9abcb7e346ca19af871',
+        },
+        {
+          title: 'AI Fluency for Nonprofits',
+          icon: <Icons.Globe className='h-4 w-4' />,
+          href: 'https://academy.claude.com/verify/faf65cda241359a99ee7f79652d916a4',
         },
       ],
     },
