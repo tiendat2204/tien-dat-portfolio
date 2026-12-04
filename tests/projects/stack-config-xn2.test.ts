@@ -23,7 +23,7 @@ test('xn2 config passes the content guard', () => {
 
 test('xn2 card identity', () => {
   assert.equal(xn2Config.id, 'xn2')
-  assert.equal(xn2Config.fig, 7)
+  assert.equal(xn2Config.fig, 8)
   assert.equal(xn2Config.skin, 'dashboard')
   assert.equal(xn2Config.title, 'XN2 stack')
   assert.equal(xn2Config.hint, 'scroll to follow a record down the stack')

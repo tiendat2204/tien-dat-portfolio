@@ -15,9 +15,9 @@ test('both configs pass the content guard', () => {
 
 test('ids and fig numbers match the registry', () => {
   assert.equal(portfolioConfig.id, 'portfolio')
-  assert.equal(portfolioConfig.fig, 1)
+  assert.equal(portfolioConfig.fig, 2)
   assert.equal(agritaConfig.id, 'agrita')
-  assert.equal(agritaConfig.fig, 2)
+  assert.equal(agritaConfig.fig, 3)
 })
 
 test('each config names its generic skin', () => {

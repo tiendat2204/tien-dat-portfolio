@@ -5,7 +5,7 @@ import type { StackConfig } from '@/components/iso/stack/types'
 // not shown here. Snippets are representative with generic identifiers, not the project's code or routes.
 export const libraryConfig: StackConfig = {
   id: 'library',
-  fig: 4,
+  fig: 5,
   title: 'Library stack',
   hint: 'scroll to check a book out',
   skin: 'web',

@@ -3,7 +3,7 @@ import type { StackConfig } from '@/components/iso/stack/types'
 // Tien Dat Portfolio: this site. Tech from the CV and package.json; snippets are representative, not copied.
 export const portfolioConfig: StackConfig = {
   id: 'portfolio',
-  fig: 1,
+  fig: 2,
   title: 'Portfolio stack',
   hint: 'scroll to ship a page',
   skin: 'web',

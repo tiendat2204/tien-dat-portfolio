@@ -1,10 +1,11 @@
 import type { FigureModule } from '@/components/iso/figure-contract'
 import type { FigureId } from '@/data/projects-page'
 
-export const FIGURE_IDS: readonly FigureId[] = ['portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen']
+export const FIGURE_IDS: readonly FigureId[] = ['22nd', 'portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen']
 
 // One dynamic import per figure, so the route ships no figure code up front.
 export const FIGURE_LOADERS: Record<FigureId, () => Promise<{ default: FigureModule }>> = {
+  '22nd': () => import('@/components/iso/figures/22nd'),
   portfolio: () => import('@/components/iso/figures/portfolio'),
   agrita: () => import('@/components/iso/figures/agrita'),
   eoffice: () => import('@/components/iso/figures/eoffice'),

@@ -317,6 +317,50 @@ export const DATA = {
   ],
   projects: [
     {
+      title: '22nd',
+      href: 'https://tiendat.work/22nd',
+      logoUrl: '/22nd/icon.png',
+      positions: [
+        {
+          title: 'Personal Project',
+          badges: ['Active'],
+          // No start date is recorded for 22nd (v0.1.0 shipped on 2026-12-04), so the card shows none.
+          start: '',
+          end: null,
+          isExpanded: true,
+          description: [
+            'A lightweight native desktop workspace for coding agents (Claude Code, Codex): no webview, no Chromium',
+            'Sidebar of repos and worktrees, terminals per worktree, tab groups, a quick-open launcher and find in scrollback',
+            'CHANGES diff view, several Claude and Codex accounts with their usage quota, and notifications',
+            'On macOS a daemon owns every shell over a Unix socket, so terminals survive closing the app; Windows 10/11 preview with ConPTY and Job Objects',
+            'Idle memory about 80 MB for app and daemon on an Apple Silicon Mac; over 1,150 automated tests',
+          ],
+          technologies: [
+            { name: 'Rust', icon: 'skills/rust.svg', iconDark: 'skills/rust-dark.svg' },
+            { name: 'egui' },
+            { name: 'alacritty_terminal' },
+            { name: 'portable-pty' },
+            { name: 'Git', icon: 'skills/git.svg' },
+            { name: 'macOS', icon: 'skills/apple.svg', iconDark: 'skills/apple-dark.svg' },
+            { name: 'Windows', icon: 'skills/windows.svg' },
+          ],
+        },
+      ],
+      links: [
+        {
+          type: 'Download',
+          href: '/22nd',
+          icon: <Icons.Globe className='size-3' />,
+        },
+        {
+          type: 'Source',
+          href: 'https://github.com/tiendat2204/22nd',
+          icon: <Icons.Github className='size-3' />,
+        },
+      ],
+      image: '/22nd/icon.png',
+    },
+    {
       title: 'Tien Dat Portfolio',
       href: 'https://tiendat.work/',
       logoUrl: '/project-logo.png',

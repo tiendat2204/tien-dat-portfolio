@@ -11,7 +11,7 @@ test('library config passes the content guard', () => {
 
 test('library card identity', () => {
   assert.equal(libraryConfig.id, 'library')
-  assert.equal(libraryConfig.fig, 4)
+  assert.equal(libraryConfig.fig, 5)
   assert.equal(libraryConfig.skin, 'web')
   assert.equal(libraryConfig.title, 'Library stack')
   assert.equal(libraryConfig.hint, 'scroll to check a book out')

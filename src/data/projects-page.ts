@@ -1,4 +1,4 @@
-export type FigureId = 'portfolio' | 'agrita' | 'eoffice' | 'library' | 'agrita-mobile' | 'tangni' | 'xn2' | 'betatruyen'
+export type FigureId = '22nd' | 'portfolio' | 'agrita' | 'eoffice' | 'library' | 'agrita-mobile' | 'tangni' | 'xn2' | 'betatruyen'
 
 export type ProjectSection = {
   id: string
@@ -39,8 +39,30 @@ const PLAYWRIGHT = tech('Playwright', 'playwright.svg')
 const TIPTAP = tech('Tiptap', 'tiptap.png')
 const MSW = tech('MSW', 'msw.svg')
 const RECHARTS = tech('Recharts')
+const GITHUB = tech('GitHub', 'github.svg', 'github-dark.svg')
 
 export const PROJECT_PAGE_ENTRIES: ProjectPageEntry[] = [
+  {
+    id: '22nd',
+    title: '22nd',
+    role: 'Personal Project',
+    company: 'Personal',
+    summary: [
+      'A lightweight native desktop workspace for coding agents (Claude Code, Codex): no webview, no Chromium, two small Rust binaries',
+      'Sidebar of repos and worktrees with branch, dirty count and agent state, terminals per worktree, tab groups, a quick-open launcher and find in scrollback',
+      'CHANGES view with a read-only diff of the selected worktree, and several Claude and Codex accounts side by side with their usage quota',
+      'On macOS a daemon owns every shell over a Unix socket, so terminals, tabs and scrollback survive closing the app',
+      'Built with egui and eframe, alacritty_terminal, portable-pty and the git CLI; the Windows 10/11 preview runs PowerShell through ConPTY with Job Objects',
+      'Idle memory about 80 MB for app and daemon (79.6 MB with one shell, 84.4 MB with four) on an Apple Silicon Mac; over 1,150 automated tests',
+    ],
+    technologies: [tech('Rust', 'rust.svg', 'rust-dark.svg'), tech('egui'), tech('alacritty_terminal'), tech('portable-pty'), tech('Git', 'git.svg'), tech('macOS', 'apple.svg', 'apple-dark.svg'), tech('Windows', 'windows.svg'), GITHUB],
+    links: [
+      { type: 'Download', href: '/22nd' },
+      { type: 'Source', href: 'https://github.com/tiendat2204/22nd' },
+      { type: 'Releases', href: 'https://github.com/tiendat2204/22nd/releases' },
+    ],
+    figureId: '22nd',
+  },
   {
     id: 'tien-dat-portfolio',
     title: 'Tien Dat Portfolio',
@@ -56,7 +78,7 @@ export const PROJECT_PAGE_ENTRIES: ProjectPageEntry[] = [
       'Designed mobile-first responsive layouts with clean animations and transitions',
       'Set up analytics to track user engagement and content performance',
     ],
-    technologies: [REACT, NEXT, TS, TAILWIND, SHADCN, tech('MDX', 'mdx.svg'), tech('Motion', 'motion.svg', 'motion-dark.svg'), tech('GSAP', 'gsap.svg'), tech('Vercel', 'vercel.svg', 'vercel-dark.svg'), tech('GitHub', 'github.svg', 'github-dark.svg')],
+    technologies: [REACT, NEXT, TS, TAILWIND, SHADCN, tech('MDX', 'mdx.svg'), tech('Motion', 'motion.svg', 'motion-dark.svg'), tech('GSAP', 'gsap.svg'), tech('Vercel', 'vercel.svg', 'vercel-dark.svg'), GITHUB],
     links: [
       { type: 'Website', href: 'https://tiendat.work/' },
       { type: 'Source', href: 'https://github.com/tiendat2204/tien-dat-portfolio' },

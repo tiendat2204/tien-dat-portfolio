@@ -4,12 +4,12 @@ import { buildProjectSections, PROJECT_PAGE_ENTRIES, toSection } from '../../src
 
 test('buildProjectSections returns the page list in order with figures', () => {
   const sections = buildProjectSections()
-  assert.deepEqual(sections.map(s => s.id), ['tien-dat-portfolio', 'agrita', 'eoffice', 'digital-library', 'agrita-mobile', 'tangni-web', 'xn2-admin', 'betatruyen'])
-  assert.deepEqual(sections.map(s => s.index), [1, 2, 3, 4, 5, 6, 7, 8])
-  assert.deepEqual(sections.map(s => s.figureId), ['portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen'])
+  assert.deepEqual(sections.map(s => s.id), ['22nd', 'tien-dat-portfolio', 'agrita', 'eoffice', 'digital-library', 'agrita-mobile', 'tangni-web', 'xn2-admin', 'betatruyen'])
+  assert.deepEqual(sections.map(s => s.index), [1, 2, 3, 4, 5, 6, 7, 8, 9])
+  assert.deepEqual(sections.map(s => s.figureId), ['22nd', 'portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen'])
   assert.ok(sections.every(s => s.company.length > 0 && s.summary.length > 0))
-  assert.equal(sections[7].company, 'VietDev Studio')
-  assert.deepEqual(sections.map(s => s.period), ['June 2024 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', undefined, undefined, undefined, 'Sep 2024 - Jun 2025'])
+  assert.equal(sections[8].company, 'VietDev Studio')
+  assert.deepEqual(sections.map(s => s.period), [undefined, 'June 2024 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', undefined, undefined, undefined, 'Sep 2024 - Jun 2025'])
 })
 
 test('agrita-mobile is AgriTA Mobile and betatruyen leads with the owner statement', () => {
@@ -50,6 +50,26 @@ test('agrita, the library and tangni describe the real repos', () => {
   assert.match(tangni, /secretary reviews/)
   assert.match(tangni, /Vite SPA/)
   assert.ok(techs('tangni-web').includes('Zustand'))
+})
+
+test('22nd leads the list with its real facts and links', () => {
+  const [first] = buildProjectSections()
+  assert.equal(first.id, '22nd')
+  assert.equal(first.title, '22nd')
+  assert.equal(first.company, 'Personal')
+  const text = first.summary.join('\n')
+  assert.match(text, /coding agents \(Claude Code, Codex\)/)
+  assert.match(text, /Unix socket/)
+  assert.match(text, /ConPTY with Job Objects/)
+  assert.match(text, /79\.6 MB with one shell, 84\.4 MB with four/)
+  assert.match(text, /over 1,150 automated tests/)
+  assert.ok(!/orca/i.test(text))
+  assert.deepEqual(first.technologies.map(t => t.name), ['Rust', 'egui', 'alacritty_terminal', 'portable-pty', 'Git', 'macOS', 'Windows', 'GitHub'])
+  assert.deepEqual(first.links, [
+    { type: 'Download', href: '/22nd' },
+    { type: 'Source', href: 'https://github.com/tiendat2204/22nd' },
+    { type: 'Releases', href: 'https://github.com/tiendat2204/22nd/releases' },
+  ])
 })
 
 test('toSection tolerates an entry without a figure', () => {

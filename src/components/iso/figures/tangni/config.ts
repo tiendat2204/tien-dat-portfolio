@@ -5,7 +5,7 @@ import type { StackConfig } from '@/components/iso/stack/types'
 // representative with generic identifiers, not the client's code, routes or endpoints.
 export const tangniConfig: StackConfig = {
   id: 'tangni',
-  fig: 6,
+  fig: 7,
   title: 'TangNi stack',
   hint: 'scroll to review a profile',
   skin: 'dashboard',

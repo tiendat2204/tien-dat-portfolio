@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { Fragment, Suspense } from 'react'
 
 import { Back } from '@/app/blog/back'
@@ -22,6 +23,7 @@ export const metadata = buildPageMetadata({
 })
 
 const TAB_LABEL: Record<string, string> = {
+  '22nd': '22nd',
   'tien-dat-portfolio': 'Portfolio',
   agrita: 'AgriTA',
   eoffice: 'E-Office',
@@ -33,6 +35,7 @@ const TAB_LABEL: Record<string, string> = {
 }
 
 const KIND: Record<string, string> = {
+  '22nd': 'desktop',
   'tien-dat-portfolio': 'site',
   agrita: 'saas',
   eoffice: 'workflow',
@@ -81,7 +84,7 @@ export default function ProjectsPage () {
         </div>
       </section>
       <nav aria-label='Projects' className='relative overflow-hidden screen-line-after'>
-        <ol className='-mr-px grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8'>
+        <ol className='-mr-px grid grid-cols-3 xl:grid-cols-9'>
           {sections.map(section => (
             <li key={section.id} className='border-r border-b xl:border-b-0'>
               <a href={`#${section.id}`} className='group block h-full px-4 py-3 transition-colors hover:bg-foreground hover:text-background'>
@@ -123,7 +126,10 @@ export default function ProjectsPage () {
                 <ul className='mt-4 flex flex-wrap gap-4 text-sm'>
                   {section.links.map(link => (
                     <li key={link.href}>
-                      <a href={link.href} target='_blank' rel='noreferrer' className='underline underline-offset-4'>{link.type}</a>
+                      {/* Site pages (e.g. the /22nd download page) open in place; outside links open a new tab. */}
+                      {link.href.startsWith('/')
+                        ? <Link href={link.href} className='underline underline-offset-4'>{link.type}</Link>
+                        : <a href={link.href} target='_blank' rel='noreferrer' className='underline underline-offset-4'>{link.type}</a>}
                     </li>
                   ))}
                 </ul>
