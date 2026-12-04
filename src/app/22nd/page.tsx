@@ -186,11 +186,11 @@ export default function TwentySecondPage () {
         <div className='border-b py-4'>
           <SectionHead index={2} total={2} title='Install' link={{ href: RELEASE.releasesUrl, label: 'All releases' }} />
         </div>
-        <ol className='grid font-ibm text-sm md:grid-cols-3'>
+        <ol className='grid grid-cols-1 font-ibm text-sm md:grid-cols-3 [&>li]:min-w-0'>
           <li className='border-b px-4 py-6 md:border-r md:border-b-0 lg:px-8'>
             <p className='text-[11px] uppercase tracking-wide text-muted-foreground'>macOS · ad-hoc signed</p>
             <p className='mt-3'>Unzip, move <code>22nd.app</code> to Applications, then right-click it and choose Open the first time. Or clear the quarantine flag:</p>
-            <pre className='mt-3 border bg-muted/40 px-3 py-2 text-xs whitespace-pre-wrap break-all'>
+            <pre className='mt-3 overflow-x-auto border bg-muted/40 px-3 py-2 text-xs whitespace-pre' data-lenis-prevent>
               <code><span aria-hidden='true' className='text-muted-foreground'>$ </span>xattr -dr com.apple.quarantine /Applications/22nd.app</code>
             </pre>
           </li>
