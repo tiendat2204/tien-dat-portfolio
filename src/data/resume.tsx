@@ -319,7 +319,7 @@ export const DATA = {
     {
       title: '22nd',
       href: 'https://tiendat.work/22nd',
-      logoUrl: '/22nd/icon.png',
+      logoUrl: '/22nd/mark.svg',
       positions: [
         {
           title: 'Personal Project',
@@ -357,7 +357,9 @@ export const DATA = {
           icon: <Icons.Github className='size-3' />,
         },
       ],
-      image: '/22nd/icon.png',
+      // The app icon's small-size "22" dot-matrix mark, white-only like the site mark below.
+      image: '/22nd/mark.svg',
+      invertInLight: true,
     },
     {
       title: 'Tien Dat Portfolio',
