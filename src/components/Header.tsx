@@ -30,6 +30,8 @@ const MENU_SECTIONS = [
 export function Header ({ stars }: { stars: number | null }) {
   const [open, setOpen] = React.useState(false)
   const pathname = usePathname()
+  // Wide pages (/projects, the /22nd download page) use a wider frame; the header widens to stay on their grid.
+  const wide = pathname.startsWith('/projects') || pathname.startsWith('/22nd')
   const scrolled = useScroll(10)
   const lenis = useLenis()
   React.useEffect(() => {
@@ -60,7 +62,7 @@ export function Header ({ stars }: { stars: number | null }) {
       className={cn(
         'sticky top-0 z-40 screen-line-before   mx-auto w-full max-w-3xl border-b border-transparent transition-all ease-out',
         {
-          'border-x border-b-border border-x-border lg:max-w-[min(1360px,calc(100vw-14rem))] 2xl:max-w-[min(1600px,calc(100vw-14rem))]': pathname.startsWith('/projects'),
+          'border-x border-b-border border-x-border lg:max-w-[min(1360px,calc(100vw-14rem))] 2xl:max-w-[min(1600px,calc(100vw-14rem))]': wide,
           'bg-background/95 supports-[backdrop-filter]:bg-background/50 border-border backdrop-blur-lg':
             scrolled && !open,
           'bg-background/90': open,

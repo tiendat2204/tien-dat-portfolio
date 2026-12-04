@@ -4,6 +4,7 @@ import type {
   CollectionPage,
   Person,
   ProfilePage,
+  SoftwareApplication,
   SoftwareSourceCode,
   WebSite,
   WithContext,
@@ -223,5 +224,41 @@ export function buildProjectsCollectionJsonLd (
         url: `${buildCanonicalUrl(safeSiteUrl, '/projects')}#${project.id}`,
       })),
     },
+  }
+}
+
+// A downloadable desktop app page (e.g. /22nd): one SoftwareApplication with a free offer per release.
+export function buildSoftwareApplicationJsonLd (input: {
+  siteUrl: string;
+  path: string;
+  name: string;
+  description: string;
+  version: string;
+  datePublished: string;
+  operatingSystem: string;
+  downloadUrl: string;
+  license: string;
+  sourceUrl: string;
+}): WithContext<SoftwareApplication> {
+  const safeSiteUrl = getSafeSiteUrl(input.siteUrl)
+  const url = buildCanonicalUrl(safeSiteUrl, input.path)
+  const published = toIsoDateOrUndefined(input.datePublished)
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': url,
+    name: input.name,
+    description: input.description,
+    url,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: input.operatingSystem,
+    softwareVersion: input.version,
+    downloadUrl: input.downloadUrl,
+    license: input.license,
+    sameAs: input.sourceUrl,
+    ...(published !== undefined ? { datePublished: published } : {}),
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@id': personId(safeSiteUrl) },
   }
 }

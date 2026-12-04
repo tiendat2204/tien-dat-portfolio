@@ -7,6 +7,7 @@ import {
   buildComponentJsonLd,
   buildProfilePageJsonLd,
   buildProjectsCollectionJsonLd,
+  buildSoftwareApplicationJsonLd,
   buildWebSiteJsonLd,
 } from '../../src/lib/seo/jsonld'
 
@@ -177,4 +178,25 @@ test('buildProjectsCollectionJsonLd lists each project with its section anchor',
   assert.equal(result['@type'], 'CollectionPage')
   assert.deepEqual(items.map(item => item.position), [1, 2])
   assert.match(items[0].url, /\/projects\/?#agrita$/)
+})
+
+test('buildSoftwareApplicationJsonLd builds a free DeveloperApplication at the canonical page URL', () => {
+  const result = buildSoftwareApplicationJsonLd({
+    siteUrl: 'https://tiendat.work/',
+    path: '/22nd',
+    name: '22nd',
+    description: 'Native workspace for coding agents',
+    version: '0.1.0',
+    datePublished: '2026-12-04',
+    operatingSystem: 'macOS 13+, Windows 10 1809+',
+    downloadUrl: 'https://github.com/tiendat2204/22nd/releases',
+    license: 'MIT',
+    sourceUrl: 'https://github.com/tiendat2204/22nd',
+  })
+
+  assert.equal(result['@type'], 'SoftwareApplication')
+  assert.equal(result.url, 'https://tiendat.work/22nd/')
+  assert.equal(result.softwareVersion, '0.1.0')
+  assert.equal(result.datePublished, '2026-12-04T00:00:00.000Z')
+  assert.deepEqual(result.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' })
 })
