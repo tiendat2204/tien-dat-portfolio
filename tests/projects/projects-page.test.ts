@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import test from 'node:test'
 import { buildProjectSections, PROJECT_PAGE_ENTRIES, toSection } from '../../src/data/projects-page'
 
@@ -9,7 +10,7 @@ test('buildProjectSections returns the page list in order with figures', () => {
   assert.deepEqual(sections.map(s => s.figureId), ['22nd', 'portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen'])
   assert.ok(sections.every(s => s.company.length > 0 && s.summary.length > 0))
   assert.equal(sections[8].company, 'VietDev Studio')
-  assert.deepEqual(sections.map(s => s.period), [undefined, 'June 2024 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', undefined, undefined, undefined, 'Sep 2024 - Jun 2025'])
+  assert.deepEqual(sections.map(s => s.period), ['Dec 2026 - Present', 'June 2024 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', undefined, undefined, undefined, 'Sep 2024 - Jun 2025'])
 })
 
 test('agrita-mobile is AgriTA Mobile and betatruyen leads with the owner statement', () => {
@@ -56,7 +57,9 @@ test('22nd leads the list with its real facts and links', () => {
   const [first] = buildProjectSections()
   assert.equal(first.id, '22nd')
   assert.equal(first.title, '22nd')
-  assert.equal(first.company, 'Personal')
+  assert.equal(first.role, 'Personal Project')
+  assert.equal(first.company, 'Desktop app')
+  assert.equal(first.period, 'Dec 2026 - Present')
   const text = first.summary.join('\n')
   assert.match(text, /coding agents \(Claude Code, Codex\)/)
   assert.match(text, /Unix socket/)
@@ -65,6 +68,10 @@ test('22nd leads the list with its real facts and links', () => {
   assert.match(text, /over 1,150 automated tests/)
   assert.ok(!/orca/i.test(text))
   assert.deepEqual(first.technologies.map(t => t.name), ['Rust', 'egui', 'alacritty_terminal', 'portable-pty', 'Git', 'macOS', 'Windows', 'GitHub'])
+  // Every 22nd tech shows a real logo file, never the monogram fallback.
+  for (const t of first.technologies) {
+    assert.ok(t.icon && existsSync(new URL(`../../public/icons/${t.icon}`, import.meta.url)), `${t.name} has no logo file`)
+  }
   assert.deepEqual(first.links, [
     { type: 'Download', href: '/22nd' },
     { type: 'Source', href: 'https://github.com/tiendat2204/22nd' },

@@ -324,9 +324,8 @@ export const DATA = {
         {
           title: 'Personal Project',
           badges: ['Active'],
-          // No start date is recorded for 22nd (v0.1.0 shipped on 2026-12-04), so the card shows none.
-          start: '',
-          end: null,
+          start: 'Dec 2026',
+          end: 'Present',
           isExpanded: true,
           description: [
             'A lightweight native desktop workspace for coding agents (Claude Code, Codex): no webview, no Chromium',
@@ -337,9 +336,9 @@ export const DATA = {
           ],
           technologies: [
             { name: 'Rust', icon: 'skills/rust.svg', iconDark: 'skills/rust-dark.svg' },
-            { name: 'egui' },
-            { name: 'alacritty_terminal' },
-            { name: 'portable-pty' },
+            { name: 'egui', icon: 'skills/egui.svg' },
+            { name: 'alacritty_terminal', icon: 'skills/alacritty.svg' },
+            { name: 'portable-pty', icon: 'skills/wezterm.svg' },
             { name: 'Git', icon: 'skills/git.svg' },
             { name: 'macOS', icon: 'skills/apple.svg', iconDark: 'skills/apple-dark.svg' },
             { name: 'Windows', icon: 'skills/windows.svg' },
@@ -370,7 +369,7 @@ export const DATA = {
           badges: ['Active'],
           start: 'June 2024',
           end: 'Present',
-          isExpanded: true,
+          isExpanded: false,
           description: [
             'Built a modern portfolio and blog platform to showcase my projects and technical writing',
             'Created a component library with reusable UI elements for future projects and demonstrations',
