@@ -67,7 +67,7 @@ test('22nd leads the list with its real facts and links', () => {
   assert.match(text, /about 107 MB for app and daemon/)
   assert.match(text, /over 3,300 automated tests/)
   assert.ok(!/orca/i.test(text))
-  assert.deepEqual(first.technologies.map(t => t.name), ['Rust', 'gpui', 'egui', 'alacritty_terminal', 'portable-pty', 'Git', 'macOS', 'Windows', 'GitHub'])
+  assert.deepEqual(first.technologies.map(t => t.name), ['Rust', 'gpui', 'egui', 'libghostty-vt', 'Zig', 'alacritty_terminal', 'portable-pty', 'Git', 'macOS', 'Windows', 'GitHub'])
   // Every 22nd tech shows a real logo file, never the monogram fallback.
   for (const t of first.technologies) {
     assert.ok(t.icon && existsSync(new URL(`../../public/icons/${t.icon}`, import.meta.url)), `${t.name} has no logo file`)

@@ -20,7 +20,7 @@ test('22nd follows the real Rust workspace', () => {
   assert.deepEqual(config.layers.map(layer => layer.label), ['ui', 'term', 'pty', 'daemon', 'git'])
   assert.deepEqual(config.side.map(tier => tier.label), ['windows'])
   const tech = [...config.layers, ...config.side].flatMap(tier => tier.tech)
-  for (const name of ['egui', 'eframe', 'alacritty_terminal', 'portable-pty', '22nd-daemon', 'unix socket', 'git CLI', 'ConPTY', 'Job Objects']) {
+  for (const name of ['gpui', 'egui', 'eframe', 'libghostty-vt', 'Zig', 'alacritty_terminal', 'portable-pty', '22nd-daemon', 'unix socket', 'git CLI', 'ConPTY', 'Job Objects']) {
     assert.ok(tech.includes(name), `missing ${name}`)
   }
   assert.equal(config.steps.length, 5)

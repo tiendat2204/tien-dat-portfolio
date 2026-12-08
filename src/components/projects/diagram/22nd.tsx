@@ -59,7 +59,7 @@ const LAYERS: [string, string, number, number][] = [
   ['git', 'git CLI', 0.26, 0.38],
   ['ipc', 'unix socket', 0.36, 0.5],
   ['pty', 'portable-pty', 0.5, 0.64],
-  ['term', 'alacritty_terminal', 0.64, 0.8],
+  ['term', 'libghostty-vt', 0.64, 0.8],
 ]
 
 const CMD = '$ cargo build --release'
@@ -83,7 +83,7 @@ export function TwentySecondDiagram () {
     <svg
       viewBox='0 0 640 520'
       role='img'
-      aria-label='22nd: the app window (gpui) with a sidebar of worktrees showing dirty counts and RUN, WAIT and IDLE agent states, two tab groups (claude and zsh, codex) and their terminal panes; it runs the git CLI and talks over a Unix socket to 22nd-daemon, which owns three PTYs (zsh running claude, zsh running codex, a plain zsh); the app quits while the shells keep running, then reopens with its tabs and scrollback; below, the stack cells ui egui, git CLI, ipc unix socket, pty portable-pty and term alacritty_terminal light up in turn'
+      aria-label='22nd: the app window (gpui) with a sidebar of worktrees showing dirty counts and RUN, WAIT and IDLE agent states, two tab groups (claude and zsh, codex) and their terminal panes; it runs the git CLI and talks over a Unix socket to 22nd-daemon, which owns three PTYs (zsh running claude, zsh running codex, a plain zsh); the app quits while the shells keep running, then reopens with its tabs and scrollback; below, the stack cells ui gpui, git CLI, ipc unix socket, pty portable-pty and term libghostty-vt light up in turn'
       className='dg'
     >
       {/* ---- the app window: chrome, sidebar, tab groups, panes ---- */}
@@ -189,7 +189,7 @@ export function TwentySecondDiagram () {
       {/* ---- quit and reopen: the shells outlive the app ---- */}
       <text x={24} y={322} className='dg-dim' style={pulse(0.8, 0.9, 0.02)}>quit 22nd: the daemon keeps every shell</text>
       <text x={24} y={322} style={rise(0.9, 0.95, 0, 6)}>reopen: tabs and scrollback come back</text>
-      <text x={616} y={CMD_Y} textAnchor='end' className='dg-dim' style={fade(0.92, 0.97)}>idle ≈ 80 MB · app + daemon</text>
+      <text x={616} y={CMD_Y} textAnchor='end' className='dg-dim' style={fade(0.92, 0.97)}>idle ≈ 107 MB · app + daemon</text>
 
       {/* the typed build command: a paper rect slides off it, the block cursor rides its edge */}
       <rect x={CMD_X - 1} y={CMD_Y - 8} width={CMD_W + 2} height={16} style={{ fill: 'hsl(var(--card))', transform: `translate(calc(${seg(0.04, 0.16)} * ${CMD_W + 2}px), 0)` }} />
