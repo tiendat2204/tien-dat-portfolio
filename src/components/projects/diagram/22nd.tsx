@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diagram/anim'
 
 /*
-  22nd, the architecture: the app window (egui) on the left with its sidebar of worktrees, two tab groups and their
+  22nd, the architecture: the app window (gpui) on the left with its sidebar of worktrees, two tab groups and their
   terminal panes; on the right the git CLI it shells out to, the `22nd-daemon` it talks to over a Unix socket, and the
   PTYs the daemon owns (zsh running claude, codex, a plain shell). Under it, the stack as five cells lit in turn.
   Beats of `--p`: 0-0.18 the ghosted scene comes to full strength while `$ cargo build --release` is typed;
@@ -55,7 +55,7 @@ const PTYS = [
 const CELL = { y: 352, w: 112, h: 64, gap: 8 }
 const cellX = (i: number) => 24 + i * (CELL.w + CELL.gap)
 const LAYERS: [string, string, number, number][] = [
-  ['ui', 'egui', 0.18, 0.32],
+  ['ui', 'gpui', 0.18, 0.32],
   ['git', 'git CLI', 0.26, 0.38],
   ['ipc', 'unix socket', 0.36, 0.5],
   ['pty', 'portable-pty', 0.5, 0.64],
@@ -83,7 +83,7 @@ export function TwentySecondDiagram () {
     <svg
       viewBox='0 0 640 520'
       role='img'
-      aria-label='22nd: the app window (egui) with a sidebar of worktrees showing dirty counts and RUN, WAIT and IDLE agent states, two tab groups (claude and zsh, codex) and their terminal panes; it runs the git CLI and talks over a Unix socket to 22nd-daemon, which owns three PTYs (zsh running claude, zsh running codex, a plain zsh); the app quits while the shells keep running, then reopens with its tabs and scrollback; below, the stack cells ui egui, git CLI, ipc unix socket, pty portable-pty and term alacritty_terminal light up in turn'
+      aria-label='22nd: the app window (gpui) with a sidebar of worktrees showing dirty counts and RUN, WAIT and IDLE agent states, two tab groups (claude and zsh, codex) and their terminal panes; it runs the git CLI and talks over a Unix socket to 22nd-daemon, which owns three PTYs (zsh running claude, zsh running codex, a plain zsh); the app quits while the shells keep running, then reopens with its tabs and scrollback; below, the stack cells ui egui, git CLI, ipc unix socket, pty portable-pty and term alacritty_terminal light up in turn'
       className='dg'
     >
       {/* ---- the app window: chrome, sidebar, tab groups, panes ---- */}

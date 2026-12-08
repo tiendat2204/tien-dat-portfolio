@@ -50,13 +50,14 @@ export const PROJECT_PAGE_ENTRIES: ProjectPageEntry[] = [
     period: 'Dec 2026 - Present',
     summary: [
       'A lightweight native desktop workspace for coding agents (Claude Code, Codex): no webview, no Chromium, two small Rust binaries',
-      'Sidebar of repos and worktrees with branch, dirty count and agent state, terminals per worktree, tab groups, a quick-open launcher and find in scrollback',
+      'Sidebar of repos and worktrees with branch, dirty count and agent state, one row per tab, pane headers, a ⌘K worktree picker, a ⇧⌘P command palette and find in scrollback',
+      'Right-click menus and drag-and-drop for tab rows, including moving a tab to another worktree; closing the last tab returns to the one viewed before, and ⇧⌘T brings it back',
       'CHANGES view with a read-only diff of the selected worktree, and several Claude and Codex accounts side by side with their usage quota',
       'On macOS a daemon owns every shell over a Unix socket, so terminals, tabs and scrollback survive closing the app',
-      'Built with egui and eframe, alacritty_terminal, portable-pty and the git CLI; the Windows 10/11 preview runs PowerShell through ConPTY with Job Objects',
-      'Idle memory about 80 MB for app and daemon (79.6 MB with one shell, 84.4 MB with four) on an Apple Silicon Mac; over 1,150 automated tests',
+      'The macOS app draws its UI on the GPU with gpui, and its terminals run on libghostty-vt; the Windows 10/11 preview (egui) runs PowerShell through ConPTY with Job Objects',
+      'Idle memory about 107 MB for app and daemon with nine repos registered on an Apple Silicon Mac; over 3,300 automated tests',
     ],
-    technologies: [tech('Rust', 'rust.svg', 'rust-dark.svg'), tech('egui', 'egui.svg'), tech('alacritty_terminal', 'alacritty.svg'), tech('portable-pty', 'wezterm.svg'), tech('Git', 'git.svg'), tech('macOS', 'apple.svg', 'apple-dark.svg'), tech('Windows', 'windows.svg'), GITHUB],
+    technologies: [tech('Rust', 'rust.svg', 'rust-dark.svg'), tech('gpui', 'gpui.svg'), tech('egui', 'egui.svg'), tech('alacritty_terminal', 'alacritty.svg'), tech('portable-pty', 'wezterm.svg'), tech('Git', 'git.svg'), tech('macOS', 'apple.svg', 'apple-dark.svg'), tech('Windows', 'windows.svg'), GITHUB],
     links: [
       { type: 'Download', href: '/22nd' },
       { type: 'Source', href: 'https://github.com/tiendat2204/22nd' },

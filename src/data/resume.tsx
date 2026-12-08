@@ -329,13 +329,14 @@ export const DATA = {
           isExpanded: true,
           description: [
             'A lightweight native desktop workspace for coding agents (Claude Code, Codex): no webview, no Chromium',
-            'Sidebar of repos and worktrees, terminals per worktree, tab groups, a quick-open launcher and find in scrollback',
+            'Sidebar of repos and worktrees with one row per tab, a ⌘K worktree picker, a command palette, right-click menus and drag-and-drop tabs',
             'CHANGES diff view, several Claude and Codex accounts with their usage quota, and notifications',
             'On macOS a daemon owns every shell over a Unix socket, so terminals survive closing the app; Windows 10/11 preview with ConPTY and Job Objects',
-            'Idle memory about 80 MB for app and daemon on an Apple Silicon Mac; over 1,150 automated tests',
+            'GPU-drawn UI with gpui on macOS, terminals on libghostty-vt; idle memory about 107 MB for app and daemon; over 3,300 automated tests',
           ],
           technologies: [
             { name: 'Rust', icon: 'skills/rust.svg', iconDark: 'skills/rust-dark.svg' },
+            { name: 'gpui', icon: 'skills/gpui.svg' },
             { name: 'egui', icon: 'skills/egui.svg' },
             { name: 'alacritty_terminal', icon: 'skills/alacritty.svg' },
             { name: 'portable-pty', icon: 'skills/wezterm.svg' },
