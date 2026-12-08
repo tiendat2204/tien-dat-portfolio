@@ -134,7 +134,8 @@ export function DocFeedback ({ category, slug }: DocFeedbackProps) {
 
       {vote && justVoted && noteState.status !== 'success' && (
         <form action={sendNote} className='flex flex-col gap-2'>
-          {voteError && noteState.status === 'idle' && (
+          {/* Independent of the note: the vote stays retryable until it (or a note carrying it) is delivered. */}
+          {voteError && (
             <div role='alert' className='flex flex-wrap items-center justify-between gap-2 text-xs text-destructive'>
               <span>vote not sent: {voteError}</span>
               <Button type='button' variant='outline' size='xs' onClick={() => handleVote(vote)}>
