@@ -44,3 +44,6 @@ next-env.d.ts
 #superpowers
 /docs/superpowers
 
+
+# Playwright MCP captures (may hold private pages)
+/.playwright-mcp
