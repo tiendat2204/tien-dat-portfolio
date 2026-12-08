@@ -1,6 +1,6 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useId, useRef, useState } from 'react'
+import { startTransition, useActionState, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useAtom } from 'jotai'
 import { atomWithStorage } from 'jotai/utils'
 
@@ -22,6 +22,7 @@ const NOTE_PROMPT: Record<DocFeedbackVote, string> = {
 }
 
 const idle: DocFeedbackState = { status: 'idle' }
+const SEND_ERROR = 'Couldn\'t send. Try again later.'
 
 function Prompt ({ children }: { children: React.ReactNode }) {
   return (
@@ -44,15 +45,38 @@ export function DocFeedback ({ category, slug }: DocFeedbackProps) {
   const key = `${category}/${slug}`
 
   const [votes, setVotes] = useAtom(votesAtom)
-  const vote = votes[key]
+  // The vote is only remembered once it reached Discord, so a failed one can be sent again after a reload.
+  const [pendingVote, setPendingVote] = useState<DocFeedbackVote>()
+  const vote = votes[key] ?? pendingVote
   // Not persisted: the note box only shows right after voting, never to a returning visitor.
   const [justVoted, setJustVoted] = useState(false)
+  const [voteError, setVoteError] = useState<string>()
   const [note, setNote] = useState('')
 
-  const [noteState, sendNote, isSending] = useActionState(sendDocFeedback, idle)
+  // Offline, a 502 or a stale action id make the call reject; without this catch React rethrows and the page crashes.
+  const [noteState, sendNote, isSending] = useActionState(
+    async (prev: DocFeedbackState, formData: FormData): Promise<DocFeedbackState> => {
+      try {
+        return await sendDocFeedback(prev, formData)
+      } catch {
+        return { status: 'error', message: SEND_ERROR }
+      }
+    },
+    idle
+  )
 
   const noteRef = useRef<HTMLTextAreaElement>(null)
   const doneRef = useRef<HTMLParagraphElement>(null)
+
+  const rememberVote = useCallback(
+    (value: DocFeedbackVote) => setVotes((prev) => ({ ...prev, [key]: value })),
+    [key, setVotes]
+  )
+
+  // A sent note carries the vote too, so it also counts as a delivered vote.
+  useEffect(() => {
+    if (noteState.status === 'success' && pendingVote) rememberVote(pendingVote)
+  }, [noteState, pendingVote, rememberVote])
 
   // Each step removes the control that had focus, so move focus to what comes next.
   useEffect(() => {
@@ -62,16 +86,22 @@ export function DocFeedback ({ category, slug }: DocFeedbackProps) {
   }, [justVoted, noteState])
 
   const handleVote = (value: DocFeedbackVote) => {
-    setVotes((prev) => ({ ...prev, [key]: value }))
+    setPendingVote(value)
     setJustVoted(true)
+    setVoteError(undefined)
 
     const formData = new FormData()
     formData.set('category', category)
     formData.set('slug', slug)
     formData.set('vote', value)
-    // Fire and forget: a lost vote is not worth interrupting the reader.
-    startTransition(() => {
-      sendDocFeedback(idle, formData).catch(() => {})
+    startTransition(async () => {
+      try {
+        const result = await sendDocFeedback(idle, formData)
+        if (result.status === 'error') setVoteError(result.message)
+        else rememberVote(value)
+      } catch {
+        setVoteError(SEND_ERROR)
+      }
     })
   }
 
@@ -104,6 +134,14 @@ export function DocFeedback ({ category, slug }: DocFeedbackProps) {
 
       {vote && justVoted && noteState.status !== 'success' && (
         <form action={sendNote} className='flex flex-col gap-2'>
+          {voteError && noteState.status === 'idle' && (
+            <div role='alert' className='flex flex-wrap items-center justify-between gap-2 text-xs text-destructive'>
+              <span>vote not sent: {voteError}</span>
+              <Button type='button' variant='outline' size='xs' onClick={() => handleVote(vote)}>
+                retry
+              </Button>
+            </div>
+          )}
           <label id={headingId} htmlFor={noteId}>
             <Prompt>{NOTE_PROMPT[vote]}</Prompt>
           </label>

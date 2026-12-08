@@ -22,6 +22,15 @@ test('parseDocFeedback rejects note over 500 chars', () => {
   assert.equal(parseDocFeedback({ ...ok, message: 'x'.repeat(500) }).ok, true)
 })
 
+test('parseDocFeedback counts CRLF line breaks as one character', () => {
+  // Multipart form encoding turns each textarea \n into \r\n; the client counter counts \n as 1.
+  const note = `${'x'.repeat(496)}\r\n\r\n\r\nx` // 500 chars as typed (LF), 503 as sent (CRLF)
+  assert.equal(note.replace(/\r\n/g, '\n').length, 500)
+  const r = parseDocFeedback({ ...ok, message: note })
+  assert.equal(r.ok, true)
+  assert.equal(r.ok && r.data.message?.includes('\r'), false)
+})
+
 test('parseDocFeedback rejects bad category, vote, slug', () => {
   assert.equal(parseDocFeedback({ ...ok, category: 'admin' }).ok, false)
   assert.equal(parseDocFeedback({ ...ok, vote: 'maybe' }).ok, false)

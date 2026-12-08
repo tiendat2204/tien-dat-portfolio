@@ -39,7 +39,8 @@ export function parseDocFeedback (input: {
     vote: vote as DocFeedbackVote,
   }
 
-  const note = typeof message === 'string' ? message.trim() : ''
+  // Form encoding sends textarea line breaks as CRLF; normalise so the limit matches the client counter.
+  const note = typeof message === 'string' ? message.replace(/\r\n?/g, '\n').trim() : ''
   if (note.length > DOC_FEEDBACK_MESSAGE_MAX) {
     return { ok: false, error: `Note is too long (max ${DOC_FEEDBACK_MESSAGE_MAX} characters).` }
   }
