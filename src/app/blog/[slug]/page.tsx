@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
+import { DocFeedback } from '@/components/doc-feedback'
 import { MDX } from '@/components/mdx'
 import { Icon } from '@/components/Icon'
 import { BlurFade } from '@/components/magicui/blur-fade'
@@ -142,6 +143,8 @@ export default async function Page ({
               </Prose>
             </div>
           </DynamicIslandTOC>
+
+          <DocFeedback category='blog' slug={post.slug} />
 
           <div className='screen-line-after relative h-16' />
         </div>

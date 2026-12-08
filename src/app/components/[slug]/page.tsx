@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
 
+import { DocFeedback } from '@/components/doc-feedback'
 import { MDX } from '@/components/mdx'
 import { Icon } from '@/components/Icon'
 import { CopyButton } from '@/components/copy-button'
@@ -138,6 +139,8 @@ export default async function ComponentPage ({
               </article>
             </Prose>
           </DynamicIslandTOC>
+
+          <DocFeedback category='components' slug={component.slug} />
 
           {(previous || next) && (
             <nav aria-label='More components' className='grid grid-cols-2 border-t font-ibm text-sm'>
