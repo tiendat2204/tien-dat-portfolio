@@ -30,6 +30,16 @@ export const metadata = buildPageMetadata({
 
 const PLATFORM_ICON = { macos: Icons.Apple, windows: Icons.Windows }
 
+// From the v0.2.0 release notes (macOS).
+const KEYS: [string, string][] = [
+  ['⌘T', 'New tab in the focused folder'],
+  ['⌘K', 'Worktree and tab picker'],
+  ['⇧⌘P', 'Command palette'],
+  ['⌘/', 'Toggle sidebar'],
+  ['⇧⌘S', 'Sidebar ↔ horizontal tabs'],
+  ['⇧⌘T', 'Reopen closed tab'],
+]
+
 // A real tech logo, rendered the way /projects renders them: a light file plus an optional dark-theme file.
 function Logo ({ icon, iconDark, alt }: { icon: string; iconDark?: string; alt: string }) {
   return (
@@ -151,6 +161,7 @@ export default function TwentySecondPage () {
                 <span key={p.os} className={ROW_ITEM}>
                   <Logo icon={p.icon} iconDark={p.iconDark} alt={p.os} />
                   {p.os} {p.minimum} {p.arch}
+                  {p.note && <span className='text-muted-foreground'>{p.note}</span>}
                 </span>
               ))}
             </dd>
@@ -188,19 +199,27 @@ export default function TwentySecondPage () {
         </div>
         <ol className='grid grid-cols-1 font-ibm text-sm md:grid-cols-3 [&>li]:min-w-0'>
           <li className='border-b px-4 py-6 md:border-r md:border-b-0 lg:px-8'>
-            <p className='text-[11px] uppercase tracking-wide text-muted-foreground'>macOS · ad-hoc signed</p>
-            <p className='mt-3'>Unzip, move <code>22nd.app</code> to Applications, then right-click it and choose Open the first time. Or clear the quarantine flag:</p>
+            <p className='text-[11px] uppercase tracking-wide text-muted-foreground'>macOS {RELEASE.version} · ad-hoc signed</p>
+            <p className='mt-3'>Not notarized yet. Unzip, move <code>22nd.app</code> to Applications, then right-click it and choose Open the first time. Or clear the quarantine flag:</p>
             <pre className='mt-3 overflow-x-auto border bg-muted/40 px-3 py-2 text-xs whitespace-pre' data-lenis-prevent>
               <code><span aria-hidden='true' className='text-muted-foreground'>$ </span>xattr -dr com.apple.quarantine /Applications/22nd.app</code>
             </pre>
           </li>
           <li className='border-b px-4 py-6 md:border-r md:border-b-0 lg:px-8'>
-            <p className='text-[11px] uppercase tracking-wide text-muted-foreground'>Windows · unsigned preview</p>
-            <p className='mt-3'>Unzip and run <code>22nd.exe</code>. SmartScreen may warn about the unsigned download: More info → Run anyway.</p>
+            <p className='text-[11px] uppercase tracking-wide text-muted-foreground'>Windows 0.1.0 · unsigned preview</p>
+            <p className='mt-3'>Windows stays on the 0.1.0 egui preview until its gpui port. Unzip and run <code>22nd.exe</code>. SmartScreen may warn about the unsigned download: More info → Run anyway.</p>
+            <p className='mt-3 text-muted-foreground'>No daemon on Windows yet: its PowerShell terminals close with the app.</p>
           </li>
           <li className='px-4 py-6 lg:px-8'>
-            <p className='text-[11px] uppercase tracking-wide text-muted-foreground'>W1 limits</p>
-            <p className='mt-3'>The Windows preview runs PowerShell terminals inside the app with no daemon yet, so terminals close with the app until W2.</p>
+            <p className='text-[11px] uppercase tracking-wide text-muted-foreground'>Keys · macOS {RELEASE.version}</p>
+            <dl className='mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5'>
+              {KEYS.map(([keys, action]) => (
+                <div key={keys} className='contents'>
+                  <dt><kbd className='border bg-muted/40 px-1.5 py-0.5 text-xs'>{keys}</kbd></dt>
+                  <dd className='text-muted-foreground'>{action}</dd>
+                </div>
+              ))}
+            </dl>
           </li>
         </ol>
       </section>

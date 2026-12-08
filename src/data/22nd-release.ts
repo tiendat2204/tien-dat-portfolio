@@ -19,6 +19,8 @@ export type ReleasePlatform = {
   // Logo under public/icons, with an optional dark-theme variant (same convention as /projects).
   icon: string
   iconDark?: string
+  // Shown after the arch when a platform lags the main version, e.g. "· 0.1.0 preview".
+  note?: string
 }
 
 export type Release = {
@@ -47,7 +49,7 @@ export const RELEASE_22ND: Release = {
   releasesUrl: 'https://github.com/tiendat2204/22nd/releases',
   platforms: [
     { os: 'macOS', minimum: '13+', arch: 'arm64', icon: 'skills/apple.svg', iconDark: 'skills/apple-dark.svg' },
-    { os: 'Windows', minimum: '10 1809+', arch: 'x64', icon: 'skills/windows.svg' },
+    { os: 'Windows', minimum: '10 1809+', arch: 'x64', icon: 'skills/windows.svg', note: '· 0.1.0 preview' },
   ],
   assets: [
     {
