@@ -13,7 +13,8 @@ import { buildBreadcrumbJsonLd, buildSoftwareApplicationJsonLd } from '@/lib/seo
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import { cn } from '@/lib/utils'
 
-import screenshot from '../../../public/22nd/workspace-groups.png'
+import screenshotDark from '../../../public/22nd/workspace-0.2.0-dark.png'
+import screenshotLight from '../../../public/22nd/workspace-0.2.0-light.png'
 import { ShaValue } from './sha-value'
 
 const SUBTITLE = `${RELEASE.tagline} · ${RELEASE.stack}`
@@ -137,13 +138,20 @@ export default function TwentySecondPage () {
       <Rule middle />
       <section aria-label='Screenshot and spec sheet' className='relative grid screen-line-after lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]'>
         <figure className='bg-lines-pattern-light bg-[length:30px_30px] bg-repeat p-4 dark:bg-lines-pattern lg:p-8'>
-          <Image
-            src={screenshot}
-            alt={`${RELEASE.name} workspace: worktrees for nine repos in the sidebar and two zsh terminals side by side`}
-            sizes='(min-width: 1024px) 60vw, 100vw'
-            placeholder='blur'
-            className='h-auto w-full border bg-background'
-          />
+          {/* Real 0.2.0 captures (fake repos, throwaway home), one per app scheme to match the site theme. */}
+          {[
+            { src: screenshotLight, className: 'dark:hidden' },
+            { src: screenshotDark, className: 'hidden dark:block' },
+          ].map(({ src, className }) => (
+            <Image
+              key={className}
+              src={src}
+              alt={`${RELEASE.name} ${RELEASE.version} workspace: nine repos in the sidebar, each tab a row under its worktree, and a zsh pane showing git log and git status`}
+              sizes='(min-width: 1024px) 60vw, 100vw'
+              placeholder='blur'
+              className={cn('h-auto w-full border bg-background', className)}
+            />
+          ))}
         </figure>
         <dl className='flex flex-col justify-center border-t px-4 py-8 font-ibm text-sm lg:border-t-0 lg:border-l lg:px-8'>
           <div className='flex gap-3 sm:gap-4 border-y py-3'>
@@ -160,8 +168,10 @@ export default function TwentySecondPage () {
               {RELEASE.platforms.map(p => (
                 <span key={p.os} className={ROW_ITEM}>
                   <Logo icon={p.icon} iconDark={p.iconDark} alt={p.os} />
-                  {p.os} {p.minimum} {p.arch}
-                  {p.note && <span className='text-muted-foreground'>{p.note}</span>}
+                  <span>
+                    {p.os} {p.minimum} {p.arch}
+                    {p.note && <span className='text-muted-foreground'> {p.note}</span>}
+                  </span>
                 </span>
               ))}
             </dd>
