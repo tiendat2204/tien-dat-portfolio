@@ -7,7 +7,7 @@ export const RELEASE_22ND_DYNAMIC: Release = {
   name: '22nd Dynamic',
   tagline: 'A native Dynamic Island for macOS and Windows',
   stack: 'Rust · objc2 / Core Animation · windows-rs / Composition',
-  version: '0.2.0',
+  version: '0.3.0',
   date: '2026-12-10',
   // Windows release build on the dev laptop (docs/HANDOFF.md, 2026-12-09); no macOS figure is published yet.
   idleRam: '≈ 13 MB working set · Windows',
@@ -22,10 +22,10 @@ export const RELEASE_22ND_DYNAMIC: Release = {
     {
       id: 'macos',
       label: 'macOS · Universal',
-      name: '22nd-Dynamic-0.2.0.dmg',
-      url: 'https://github.com/tiendat2204/22nd-dynamic/releases/download/v0.2.0/22nd-Dynamic-0.2.0.dmg',
-      size: '6.9 MB',
-      sha256: '895b23921cf18914e85a83d742fb3b050295e8d0ae7f68e31b0841bfa3fd844a',
+      name: '22nd-Dynamic-0.3.0.dmg',
+      url: 'https://github.com/tiendat2204/22nd-dynamic/releases/download/v0.3.0/22nd-Dynamic-0.3.0.dmg',
+      size: '7.3 MB',
+      sha256: '410fe6ce10920bebaa6a04acb0728d6b217554ef71e45e1ada1409bd137b7dcf',
       primary: true,
     },
   ],
