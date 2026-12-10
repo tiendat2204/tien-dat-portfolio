@@ -89,6 +89,12 @@ test('22nd Dynamic follows 22nd with its real facts and links', () => {
   assert.match(text, /Claude Code and Codex/)
   assert.match(text, /about 13 MB on Windows/)
   assert.match(text, /no web view/)
+  // A short entry: at most five tight bullets, and only techs with a real logo file (no monogram chips).
+  assert.ok(section.summary.length <= 5)
+  assert.ok(section.summary.every(l => l.split(/\s+/).length <= 16), 'a 22nd Dynamic bullet runs past 16 words')
+  for (const t of section.technologies) {
+    assert.ok(t.icon && existsSync(new URL(`../../public/icons/${t.icon}`, import.meta.url)), `${t.name} has no logo file`)
+  }
   assert.deepEqual(section.links, [
     { type: 'Download', href: '/22nd-dynamic' },
     { type: 'Source', href: 'https://github.com/tiendat2204/22nd-dynamic' },
