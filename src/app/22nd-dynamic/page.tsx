@@ -6,11 +6,23 @@ import { RELEASE_22ND_DYNAMIC as RELEASE } from '@/data/22nd-dynamic-release'
 import { SITE_INFO } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import { buildPageMetadata } from '@/lib/seo/metadata'
+import { cn } from '@/lib/utils'
 
+import agentAskDark from '../../../public/22nd-dynamic/agent-ask-dark.webp'
+import agentAskLight from '../../../public/22nd-dynamic/agent-ask-light.webp'
+import calendarJoinDark from '../../../public/22nd-dynamic/calendar-join-dark.webp'
+import calendarJoinLight from '../../../public/22nd-dynamic/calendar-join-light.webp'
 import appIcon from '../../../public/22nd-dynamic/icon-256.png'
-import notchCompact from '../../../public/22nd-dynamic/notch-compact.png'
-import nowPlaying from '../../../public/22nd-dynamic/now-playing-expanded.png'
-import shelf from '../../../public/22nd-dynamic/shelf.png'
+import longCommandDark from '../../../public/22nd-dynamic/long-command-dark.webp'
+import longCommandLight from '../../../public/22nd-dynamic/long-command-light.webp'
+import notchCompactDark from '../../../public/22nd-dynamic/notch-compact-dark.webp'
+import notchCompactLight from '../../../public/22nd-dynamic/notch-compact-light.webp'
+import nowPlayingDark from '../../../public/22nd-dynamic/now-playing-expanded-dark.webp'
+import nowPlayingLight from '../../../public/22nd-dynamic/now-playing-expanded-light.webp'
+import shelfDark from '../../../public/22nd-dynamic/widget-shelf-dark.webp'
+import shelfLight from '../../../public/22nd-dynamic/widget-shelf-light.webp'
+import splitIslandDark from '../../../public/22nd-dynamic/split-island-dark.webp'
+import splitIslandLight from '../../../public/22nd-dynamic/split-island-light.webp'
 
 const PATH = '/22nd-dynamic'
 const DESCRIPTION = `Download ${RELEASE.name} ${RELEASE.version}: ${RELEASE.tagline.charAt(0).toLowerCase()}${RELEASE.tagline.slice(1)}, written in Rust. macOS 14+ universal; a Windows 11 x64 preview is coming soon.`
@@ -36,10 +48,26 @@ const FEATURES: [string, string][] = [
   ['Rex', 'Rex integration, with a card when a long-running terminal command finishes'],
 ]
 
+// Each shot has a light and a dark backdrop; the one matching the site theme shows.
+const HERO = {
+  light: nowPlayingLight,
+  dark: nowPlayingDark,
+  alt: `${RELEASE.name} expanded island playing a demo track: artwork, title, progress bar, playback controls and synced lyrics`,
+}
+
 const SHOTS = [
-  { src: notchCompact, alt: `${RELEASE.name} compact island merged with a MacBook notch, a music glyph on the left and a level meter on the right` },
-  { src: shelf, alt: `${RELEASE.name} Shelf holding seven items, with AirDrop and Clear buttons` },
+  { light: notchCompactLight, dark: notchCompactDark, alt: `${RELEASE.name} compact island merged with a MacBook notch, showing the current lyric and a level meter` },
+  { light: splitIslandLight, dark: splitIslandDark, alt: `${RELEASE.name} split island: the media pill with a charging bubble beside it` },
+  { light: agentAskLight, dark: agentAskDark, alt: `${RELEASE.name} Claude Code permission card for a two-line command, with Always Allow, Deny and Allow` },
+  { light: calendarJoinLight, dark: calendarJoinDark, alt: `${RELEASE.name} meeting card for a standup starting in one minute, with a Join button` },
+  { light: longCommandLight, dark: longCommandDark, alt: `${RELEASE.name} card saying cargo build finished after 3 minutes 34 seconds` },
+  { light: shelfLight, dark: shelfDark, alt: `${RELEASE.name} Shelf holding four files, with AirDrop and Clear buttons` },
 ]
+
+const THEMES = [
+  { key: 'light', className: 'dark:hidden' },
+  { key: 'dark', className: 'hidden dark:block' },
+] as const
 
 export default function TwentySecondDynamicPage () {
   return (
@@ -52,25 +80,28 @@ export default function TwentySecondDynamicPage () {
       <Rule middle />
       <section aria-label='Screenshots and spec sheet' className='relative grid screen-line-after lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]'>
         <figure className='flex flex-col gap-4 bg-lines-pattern-light bg-[length:30px_30px] bg-repeat p-4 dark:bg-lines-pattern lg:gap-6 lg:p-8'>
-          {/* Real captures from the app's README (docs/screenshots); the island is dark glass in both site themes. */}
-          <Image
-            src={nowPlaying}
-            alt={`${RELEASE.name} expanded island playing a track: artwork, title, artist, progress bar and playback controls`}
-            sizes='(min-width: 1024px) 60vw, 100vw'
-            placeholder='blur'
-            className='h-auto w-full border bg-background'
-          />
+          {/* Captures of the app's demo mode (made-up track, fake meeting and agent), from the README (docs/screenshots). */}
+          {THEMES.map(({ key, className }) => (
+            <Image
+              key={key}
+              src={HERO[key]}
+              alt={HERO.alt}
+              sizes='(min-width: 1024px) 60vw, 100vw'
+              placeholder='blur'
+              className={cn('h-auto w-full border bg-background', className)}
+            />
+          ))}
           <div className='grid grid-cols-2 gap-4 lg:gap-6'>
-            {SHOTS.map(shot => (
+            {SHOTS.map(shot => THEMES.map(({ key, className }) => (
               <Image
-                key={shot.alt}
-                src={shot.src}
+                key={`${shot.alt}-${key}`}
+                src={shot[key]}
                 alt={shot.alt}
                 sizes='(min-width: 1024px) 30vw, 50vw'
                 placeholder='blur'
-                className='h-auto w-full border bg-background'
+                className={cn('h-auto w-full border bg-background', className)}
               />
-            ))}
+            )))}
           </div>
         </figure>
         <ReleaseSpecs release={RELEASE} />
