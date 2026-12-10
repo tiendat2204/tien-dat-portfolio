@@ -227,7 +227,7 @@ export function buildProjectsCollectionJsonLd (
   }
 }
 
-// A downloadable desktop app page (e.g. /22nd): one SoftwareApplication with a free offer per release.
+// A downloadable desktop app page (e.g. /22nd, /22nd-dynamic): one SoftwareApplication with a free offer per release.
 export function buildSoftwareApplicationJsonLd (input: {
   siteUrl: string;
   path: string;
@@ -239,6 +239,8 @@ export function buildSoftwareApplicationJsonLd (input: {
   downloadUrl: string;
   license: string;
   sourceUrl: string;
+  // schema.org category; developer tools by default.
+  applicationCategory?: string;
 }): WithContext<SoftwareApplication> {
   const safeSiteUrl = getSafeSiteUrl(input.siteUrl)
   const url = buildCanonicalUrl(safeSiteUrl, input.path)
@@ -251,7 +253,7 @@ export function buildSoftwareApplicationJsonLd (input: {
     name: input.name,
     description: input.description,
     url,
-    applicationCategory: 'DeveloperApplication',
+    applicationCategory: input.applicationCategory ?? 'DeveloperApplication',
     operatingSystem: input.operatingSystem,
     softwareVersion: input.version,
     downloadUrl: input.downloadUrl,

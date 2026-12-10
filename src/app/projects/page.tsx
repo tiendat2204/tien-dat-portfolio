@@ -24,6 +24,7 @@ export const metadata = buildPageMetadata({
 
 const TAB_LABEL: Record<string, string> = {
   '22nd': '22nd',
+  '22nd-dynamic': '22nd Dynamic',
   'tien-dat-portfolio': 'Portfolio',
   agrita: 'AgriTA',
   eoffice: 'E-Office',
@@ -36,6 +37,7 @@ const TAB_LABEL: Record<string, string> = {
 
 const KIND: Record<string, string> = {
   '22nd': 'desktop',
+  '22nd-dynamic': 'desktop',
   'tien-dat-portfolio': 'site',
   agrita: 'saas',
   eoffice: 'workflow',
@@ -84,7 +86,7 @@ export default function ProjectsPage () {
         </div>
       </section>
       <nav aria-label='Projects' className='relative overflow-hidden screen-line-after'>
-        <ol className='-mr-px grid grid-cols-3 xl:grid-cols-9'>
+        <ol className='-mr-px grid grid-cols-2 sm:grid-cols-5 xl:grid-cols-10'>
           {sections.map(section => (
             <li key={section.id} className='border-r border-b xl:border-b-0'>
               <a href={`#${section.id}`} className='group block h-full px-4 py-3 transition-colors hover:bg-foreground hover:text-background'>

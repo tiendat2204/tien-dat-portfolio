@@ -5,7 +5,7 @@ import type { StackConfig } from '@/components/iso/stack/types'
 // Snippets are representative with generic identifiers, not the client's code, routes or endpoints.
 export const eofficeConfig: StackConfig = {
   id: 'eoffice',
-  fig: 4,
+  fig: 5,
   title: 'E-Office stack',
   hint: 'scroll to change a document status',
   skin: 'editor',

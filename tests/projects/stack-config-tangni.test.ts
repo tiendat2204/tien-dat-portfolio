@@ -11,7 +11,7 @@ test('tangni config passes the content guard', () => {
 
 test('tangni identity', () => {
   assert.equal(tangniConfig.id, 'tangni')
-  assert.equal(tangniConfig.fig, 7)
+  assert.equal(tangniConfig.fig, 8)
   assert.equal(tangniConfig.skin, 'dashboard')
   assert.equal(tangniConfig.title, 'TangNi stack')
 })

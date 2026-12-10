@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { parsePublishedAt } from './date'
 import { buildCanonicalUrl } from './metadata'
 
-const STATIC_PATHS = ['/', '/blog', '/projects', '/uses', '/components', '/22nd']
+const STATIC_PATHS = ['/', '/blog', '/projects', '/uses', '/components', '/22nd', '/22nd-dynamic']
 
 type DatedEntry = { slug: string, publishedAt: string }
 

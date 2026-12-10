@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 
 import { TwentySecondDiagram } from '@/components/projects/diagram/22nd'
+import { TwentySecondDynamicDiagram } from '@/components/projects/diagram/22nd-dynamic'
 import { AgritaDiagram } from '@/components/projects/diagram/agrita'
 import { AgritaMobileDiagram } from '@/components/projects/diagram/agrita-mobile'
 import { BetatruyenDiagram } from '@/components/projects/diagram/betatruyen'
@@ -17,14 +18,15 @@ import '@/components/projects/diagram/diagram.css'
 // One hand-drawn diagram per project; the section's scroll progress (`--p`) animates it (see anim.ts).
 const DIAGRAMS: Record<FigureId, { fig: number, title: string, hint: string, Diagram: ComponentType }> = {
   '22nd': { fig: 1, title: 'workspace', hint: 'scroll to quit and reattach', Diagram: TwentySecondDiagram },
-  portfolio: { fig: 2, title: 'site', hint: 'scroll to publish a post', Diagram: PortfolioDiagram },
-  agrita: { fig: 3, title: 'trace', hint: 'scroll to trace a product', Diagram: AgritaDiagram },
-  eoffice: { fig: 4, title: 'approval', hint: 'scroll to approve a document', Diagram: EofficeDiagram },
-  library: { fig: 5, title: 'catalog', hint: 'scroll to catalog a book', Diagram: LibraryDiagram },
-  'agrita-mobile': { fig: 6, title: 'field app', hint: 'scroll to sync the field journal', Diagram: AgritaMobileDiagram },
-  tangni: { fig: 7, title: 'review', hint: 'scroll to review a profile', Diagram: TangniDiagram },
-  xn2: { fig: 8, title: 'records', hint: 'scroll to open a bridge record', Diagram: Xn2Diagram },
-  betatruyen: { fig: 9, title: 'forum', hint: 'scroll to top up and collect', Diagram: BetatruyenDiagram },
+  '22nd-dynamic': { fig: 2, title: 'island', hint: 'scroll to split the island', Diagram: TwentySecondDynamicDiagram },
+  portfolio: { fig: 3, title: 'site', hint: 'scroll to publish a post', Diagram: PortfolioDiagram },
+  agrita: { fig: 4, title: 'trace', hint: 'scroll to trace a product', Diagram: AgritaDiagram },
+  eoffice: { fig: 5, title: 'approval', hint: 'scroll to approve a document', Diagram: EofficeDiagram },
+  library: { fig: 6, title: 'catalog', hint: 'scroll to catalog a book', Diagram: LibraryDiagram },
+  'agrita-mobile': { fig: 7, title: 'field app', hint: 'scroll to sync the field journal', Diagram: AgritaMobileDiagram },
+  tangni: { fig: 8, title: 'review', hint: 'scroll to review a profile', Diagram: TangniDiagram },
+  xn2: { fig: 9, title: 'records', hint: 'scroll to open a bridge record', Diagram: Xn2Diagram },
+  betatruyen: { fig: 10, title: 'forum', hint: 'scroll to top up and collect', Diagram: BetatruyenDiagram },
 }
 
 export function DiagramSlot ({ figureId }: { figureId?: FigureId }) {

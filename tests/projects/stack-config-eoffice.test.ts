@@ -23,7 +23,7 @@ test('eoffice passes the content guard', () => {
 
 test('eoffice card identity', () => {
   assert.equal(eofficeConfig.id, 'eoffice')
-  assert.equal(eofficeConfig.fig, 4)
+  assert.equal(eofficeConfig.fig, 5)
   assert.equal(eofficeConfig.skin, 'editor')
   assert.equal(eofficeConfig.title, 'E-Office stack')
   assert.equal(eofficeConfig.hint, 'scroll to change a document status')

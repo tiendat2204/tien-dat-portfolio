@@ -6,7 +6,7 @@ import type { StackConfig } from '@/components/iso/stack/types'
 // Snippets are representative with generic identifiers, not the client's code, routes or endpoints.
 export const xn2Config: StackConfig = {
   id: 'xn2',
-  fig: 8,
+  fig: 9,
   title: 'XN2 stack',
   hint: 'scroll to follow a record down the stack',
   skin: 'dashboard',

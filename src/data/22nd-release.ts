@@ -1,4 +1,5 @@
 // The /22nd download page reads everything from here: a new release only edits this file.
+// The Release types are shared with the /22nd-dynamic page (src/data/22nd-dynamic-release.ts).
 
 export type ReleaseAsset = {
   id: 'macos' | 'windows'
@@ -29,7 +30,8 @@ export type Release = {
   stack: string
   version: string
   date: string
-  idleRam: string
+  // Measured idle memory; leave it out when there is no measurement and the spec sheet drops the row.
+  idleRam?: string
   license: string
   repo: string
   releasesUrl: string

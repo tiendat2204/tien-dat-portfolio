@@ -6,7 +6,7 @@ import type { StackConfig } from '@/components/iso/stack/types'
 // Snippets are representative Dart with generic identifiers, not the client's code, routes or endpoints.
 export const agritaMobileConfig: StackConfig = {
   id: 'agrita-mobile',
-  fig: 6,
+  fig: 7,
   title: 'AgriTA Mobile stack',
   hint: 'scroll to log a harvest and sync it',
   skin: 'phone',

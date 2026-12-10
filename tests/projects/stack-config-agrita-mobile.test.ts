@@ -11,7 +11,7 @@ test('agrita-mobile passes the content guard', () => {
 
 test('agrita-mobile identity', () => {
   assert.equal(config.id, 'agrita-mobile')
-  assert.equal(config.fig, 6)
+  assert.equal(config.fig, 7)
   assert.equal(config.skin, 'phone')
   assert.equal(config.title, 'AgriTA Mobile stack')
 })

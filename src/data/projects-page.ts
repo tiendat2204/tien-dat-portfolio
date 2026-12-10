@@ -1,4 +1,4 @@
-export type FigureId = '22nd' | 'portfolio' | 'agrita' | 'eoffice' | 'library' | 'agrita-mobile' | 'tangni' | 'xn2' | 'betatruyen'
+export type FigureId = '22nd' | '22nd-dynamic' | 'portfolio' | 'agrita' | 'eoffice' | 'library' | 'agrita-mobile' | 'tangni' | 'xn2' | 'betatruyen'
 
 export type ProjectSection = {
   id: string
@@ -65,6 +65,29 @@ export const PROJECT_PAGE_ENTRIES: ProjectPageEntry[] = [
       { type: 'Releases', href: 'https://github.com/tiendat2204/22nd/releases' },
     ],
     figureId: '22nd',
+  },
+  {
+    id: '22nd-dynamic',
+    title: '22nd Dynamic',
+    role: 'Personal Project',
+    company: 'Desktop app',
+    period: 'Dec 2026 - Present',
+    summary: [
+      'A native Dynamic Island for macOS and Windows, written in Rust: no Electron, no web view, about 0 % CPU at idle',
+      'Now playing for any app with artwork, controls and synced lyrics; the island splits into a second bubble when two activities run at once',
+      'Volume and brightness HUDs, a file Shelf, calendar events with a Join button (macOS) and per-app volume',
+      'AI-agent status for Claude Code and Codex with Allow / Deny for permission prompts, plus an AI usage ring with the reset countdown',
+      'Rex integration with long-command cards when a terminal command finishes',
+      'macOS drives Core Animation through objc2 (spring animations run on the WindowServer, Liquid Glass on macOS 26); the Windows 11 preview draws with Composition through windows-rs',
+      'Idle working set about 13 MB on Windows; macOS 14+ universal build for Apple Silicon and Intel',
+    ],
+    technologies: [tech('Rust', 'rust.svg', 'rust-dark.svg'), tech('objc2'), tech('Core Animation'), tech('windows-rs'), tech('Composition'), tech('macOS', 'apple.svg', 'apple-dark.svg'), tech('Windows', 'windows.svg'), GITHUB],
+    links: [
+      { type: 'Download', href: '/22nd-dynamic' },
+      { type: 'Source', href: 'https://github.com/tiendat2204/22nd-dynamic' },
+      { type: 'Releases', href: 'https://github.com/tiendat2204/22nd-dynamic/releases' },
+    ],
+    figureId: '22nd-dynamic',
   },
   {
     id: 'tien-dat-portfolio',

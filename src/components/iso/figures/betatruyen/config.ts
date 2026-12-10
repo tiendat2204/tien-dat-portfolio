@@ -5,7 +5,7 @@ import type { StackConfig } from '@/components/iso/stack/types'
 // cache and queue are the backend's and are not drawn. Snippets are representative with generic identifiers.
 export const betatruyenConfig: StackConfig = {
   id: 'betatruyen',
-  fig: 9,
+  fig: 10,
   title: 'BetaTruyen stack',
   hint: 'scroll to read, comment and rank',
   skin: 'forum',

@@ -5,12 +5,12 @@ import { buildProjectSections, PROJECT_PAGE_ENTRIES, toSection } from '../../src
 
 test('buildProjectSections returns the page list in order with figures', () => {
   const sections = buildProjectSections()
-  assert.deepEqual(sections.map(s => s.id), ['22nd', 'tien-dat-portfolio', 'agrita', 'eoffice', 'digital-library', 'agrita-mobile', 'tangni-web', 'xn2-admin', 'betatruyen'])
-  assert.deepEqual(sections.map(s => s.index), [1, 2, 3, 4, 5, 6, 7, 8, 9])
-  assert.deepEqual(sections.map(s => s.figureId), ['22nd', 'portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen'])
+  assert.deepEqual(sections.map(s => s.id), ['22nd', '22nd-dynamic', 'tien-dat-portfolio', 'agrita', 'eoffice', 'digital-library', 'agrita-mobile', 'tangni-web', 'xn2-admin', 'betatruyen'])
+  assert.deepEqual(sections.map(s => s.index), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+  assert.deepEqual(sections.map(s => s.figureId), ['22nd', '22nd-dynamic', 'portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen'])
   assert.ok(sections.every(s => s.company.length > 0 && s.summary.length > 0))
-  assert.equal(sections[8].company, 'VietDev Studio')
-  assert.deepEqual(sections.map(s => s.period), ['Dec 2026 - Present', 'June 2024 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', undefined, undefined, undefined, 'Sep 2024 - Jun 2025'])
+  assert.equal(sections[9].company, 'VietDev Studio')
+  assert.deepEqual(sections.map(s => s.period), ['Dec 2026 - Present', 'Dec 2026 - Present', 'June 2024 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', 'Jun 2025 - Present', undefined, undefined, undefined, 'Sep 2024 - Jun 2025'])
 })
 
 test('agrita-mobile is AgriTA Mobile and betatruyen leads with the owner statement', () => {
@@ -76,6 +76,23 @@ test('22nd leads the list with its real facts and links', () => {
     { type: 'Download', href: '/22nd' },
     { type: 'Source', href: 'https://github.com/tiendat2204/22nd' },
     { type: 'Releases', href: 'https://github.com/tiendat2204/22nd/releases' },
+  ])
+})
+
+test('22nd Dynamic follows 22nd with its real facts and links', () => {
+  const section = buildProjectSections()[1]
+  assert.equal(section.id, '22nd-dynamic')
+  assert.equal(section.title, '22nd Dynamic')
+  assert.equal(section.company, 'Desktop app')
+  const text = section.summary.join('\n')
+  assert.match(text, /Dynamic Island for macOS and Windows/)
+  assert.match(text, /Claude Code and Codex/)
+  assert.match(text, /about 13 MB on Windows/)
+  assert.match(text, /no web view/)
+  assert.deepEqual(section.links, [
+    { type: 'Download', href: '/22nd-dynamic' },
+    { type: 'Source', href: 'https://github.com/tiendat2204/22nd-dynamic' },
+    { type: 'Releases', href: 'https://github.com/tiendat2204/22nd-dynamic/releases' },
   ])
 })
 

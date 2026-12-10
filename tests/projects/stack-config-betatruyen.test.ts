@@ -13,7 +13,7 @@ test('betatruyen passes the content guard', () => {
 
 test('betatruyen card identity', () => {
   assert.equal(betatruyenConfig.id, 'betatruyen')
-  assert.equal(betatruyenConfig.fig, 9)
+  assert.equal(betatruyenConfig.fig, 10)
   assert.equal(betatruyenConfig.skin, 'forum')
   assert.equal(betatruyenConfig.title, 'BetaTruyen stack')
 })

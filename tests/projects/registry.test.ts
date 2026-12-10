@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { FIGURE_IDS, FIGURE_LOADERS } from '../../src/components/iso/registry'
 
-const EXPECTED = ['22nd', 'portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen']
+const EXPECTED = ['22nd', '22nd-dynamic', 'portfolio', 'agrita', 'eoffice', 'library', 'agrita-mobile', 'tangni', 'xn2', 'betatruyen']
 
-test('FIGURE_IDS lists the nine figures in page order', () => {
+test('FIGURE_IDS lists the ten figures in page order', () => {
   assert.deepEqual([...FIGURE_IDS], EXPECTED)
 })
 

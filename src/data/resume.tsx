@@ -366,6 +366,44 @@ export const DATA = {
       invertInLight: true,
     },
     {
+      title: '22nd Dynamic',
+      href: 'https://tiendat.work/22nd-dynamic',
+      logoUrl: '/22nd-dynamic/icon-256.png',
+      positions: [
+        {
+          title: 'Personal Project',
+          badges: ['Active'],
+          start: 'Dec 2026',
+          end: 'Present',
+          isExpanded: true,
+          description: [
+            'A native Dynamic Island for macOS and Windows, written in Rust: no web view, about 0 % CPU at idle',
+            'Now playing with synced lyrics, a split island for two activities, HUDs, a file Shelf, calendar with Join (macOS) and per-app volume',
+            'AI-agent status for Claude Code and Codex with Allow / Deny, an AI usage ring, and Rex integration with long-command cards',
+            'Core Animation through objc2 on macOS 14+ (universal); Composition through windows-rs on the Windows 11 preview',
+          ],
+          technologies: [
+            { name: 'Rust', icon: 'skills/rust.svg', iconDark: 'skills/rust-dark.svg' },
+            { name: 'macOS', icon: 'skills/apple.svg', iconDark: 'skills/apple-dark.svg' },
+            { name: 'Windows', icon: 'skills/windows.svg' },
+          ],
+        },
+      ],
+      links: [
+        {
+          type: 'Download',
+          href: '/22nd-dynamic',
+          icon: <Icons.Globe className='size-3' />,
+        },
+        {
+          type: 'Source',
+          href: 'https://github.com/tiendat2204/22nd-dynamic',
+          icon: <Icons.Github className='size-3' />,
+        },
+      ],
+      image: '/22nd-dynamic/icon-256.png',
+    },
+    {
       title: 'Tien Dat Portfolio',
       href: 'https://tiendat.work/',
       logoUrl: '/project-logo.png',

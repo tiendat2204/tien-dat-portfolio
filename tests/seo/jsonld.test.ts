@@ -200,3 +200,22 @@ test('buildSoftwareApplicationJsonLd builds a free DeveloperApplication at the c
   assert.equal(result.datePublished, '2026-12-04T00:00:00.000Z')
   assert.deepEqual(result.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' })
 })
+
+test('buildSoftwareApplicationJsonLd takes another application category', () => {
+  const result = buildSoftwareApplicationJsonLd({
+    siteUrl: 'https://tiendat.work/',
+    path: '/22nd-dynamic',
+    name: '22nd Dynamic',
+    description: 'A native Dynamic Island for macOS and Windows',
+    version: '0.2.0',
+    datePublished: '2026-12-10',
+    operatingSystem: 'macOS 14+, Windows 11',
+    downloadUrl: 'https://github.com/tiendat2204/22nd-dynamic/releases',
+    license: 'GPL-3.0',
+    sourceUrl: 'https://github.com/tiendat2204/22nd-dynamic',
+    applicationCategory: 'UtilitiesApplication',
+  })
+
+  assert.equal(result.url, 'https://tiendat.work/22nd-dynamic/')
+  assert.equal(result.applicationCategory, 'UtilitiesApplication')
+})

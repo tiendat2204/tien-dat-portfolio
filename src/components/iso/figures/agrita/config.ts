@@ -5,7 +5,7 @@ import type { StackConfig } from '@/components/iso/stack/types'
 // Snippets are representative with generic identifiers, not the client's code, routes or endpoints.
 export const agritaConfig: StackConfig = {
   id: 'agrita',
-  fig: 3,
+  fig: 4,
   title: 'AgriTA stack',
   hint: 'scroll to trace a harvest lot',
   skin: 'dashboard',
