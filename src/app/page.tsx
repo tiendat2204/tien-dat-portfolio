@@ -7,6 +7,9 @@ import { ProjectCard } from '@/components/project-card'
 import { ResumeCard } from '@/components/resume-card'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { DATA } from '@/data/resume'
+import { RELEASE_22ND } from '@/data/22nd-release'
+import { RELEASE_22ND_DYNAMIC } from '@/data/22nd-dynamic-release'
+import { countLabel, getReleaseDownloads } from '@/lib/stats'
 import Markdown from 'react-markdown'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import SkillsSection from './section/skills-section'
@@ -41,7 +44,17 @@ export const metadata = buildPageMetadata({
   image: SEO_PROFILE.ogImage,
 })
 
-export default function Page () {
+// Projects that ship a desktop app: their GitHub release downloads show on the card.
+const PROJECT_RELEASE_REPOS: Record<string, string> = {
+  [RELEASE_22ND.name]: RELEASE_22ND.repo,
+  [RELEASE_22ND_DYNAMIC.name]: RELEASE_22ND_DYNAMIC.repo,
+}
+
+export default async function Page () {
+  const downloads = Object.fromEntries(await Promise.all(
+    Object.entries(PROJECT_RELEASE_REPOS).map(async ([title, repo]) => [title, countLabel(await getReleaseDownloads(repo), 'download')] as const)
+  ))
+
   const profileJsonLd = buildProfilePageJsonLd({
     siteUrl: SITE_INFO.url,
     dateCreated: USER.dateCreated,
@@ -269,6 +282,7 @@ export default function Page () {
                 image={'image' in project ? project.image : undefined}
                 invertInLight={'invertInLight' in project ? project.invertInLight : undefined}
                 links={project.links}
+                downloads={downloads[project.title]}
               />
             </BlurFade>
           ))}

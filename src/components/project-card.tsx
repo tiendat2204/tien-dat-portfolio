@@ -42,6 +42,8 @@ interface ProjectCardProps {
   // White-only logo (e.g. the site mark): darken it on the light background.
   invertInLight?: boolean;
   className?: string;
+  // "43 downloads" from GitHub releases, for projects that ship a desktop app.
+  downloads?: string | null;
 }
 
 export function ProjectCard ({
@@ -50,6 +52,7 @@ export function ProjectCard ({
   links,
   image,
   invertInLight,
+  downloads,
 }: ProjectCardProps) {
   const initialIsExpanded :boolean = positions[0]?.isExpanded || false
   const [isExpanded, setIsExpanded] = React.useState(initialIsExpanded)
@@ -93,7 +96,12 @@ export function ProjectCard ({
               </div>
             </div>
 
-            {positions[0]?.title && <div className='font-sans text-xs'>{positions[0].title}</div>}
+            {positions[0]?.title && (
+              <div className='font-sans text-xs'>
+                {positions[0].title}
+                {downloads && <span className='font-ibm tabular-nums text-muted-foreground'> · {downloads}</span>}
+              </div>
+            )}
             {links && links.length > 0 && (
               <div className='flex flex-wrap gap-2 mt-2'>
                 {links.map((link, index) => (

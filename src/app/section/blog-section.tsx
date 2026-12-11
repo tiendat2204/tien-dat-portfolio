@@ -7,9 +7,11 @@ import { BlurFade } from '@/components/magicui/blur-fade'
 import { BLUR_FADE_DELAY } from '@/data/config'
 import { BlogCard } from './blog/BlogCard'
 import { SectionHead } from '@/components/section-head'
+import { countLabel, getStatsCounts } from '@/lib/stats'
 
-export default function BlogSection () {
+export default async function BlogSection () {
   const posts: Post[] = getAllPosts()
+  const counts = await getStatsCounts()
   const featuredPosts: Post[] = posts.slice(0, 4)
 
   return (
@@ -34,7 +36,7 @@ export default function BlogSection () {
         <div className='grid grid-cols-1 md:grid-cols-2 gap-6 p-4'>
           {featuredPosts.length > 0
             ? featuredPosts.map((post, index) => (
-              <BlogCard key={post.slug || index} post={post} index={index} />
+              <BlogCard key={post.slug || index} post={post} index={index} views={countLabel(counts?.view[`/blog/${post.slug}/`], 'view')} />
             ))
             : (
               <div className='col-span-full text-center py-10'>

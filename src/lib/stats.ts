@@ -60,3 +60,23 @@ export async function getReleaseDownloads (repoUrl: string, fetchImpl: typeof fe
 export function formatCount (n: number | null | undefined): string | null {
   return typeof n === 'number' && n > 0 ? n.toLocaleString('en-US') : null
 }
+
+function plural (n: number, word: string): string {
+  return `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : 's'}`
+}
+
+// "1 view", "1,284 views"; null for zero or unknown so callers can hide the label.
+export function countLabel (n: number | null | undefined, word: string): string | null {
+  return typeof n === 'number' && n > 0 ? plural(n, word) : null
+}
+
+// "1,284 views · 34 installs" for a component row; null when neither is known.
+export function componentStatsLine (counts: StatsCounts | null, slug: string, registry: string | undefined): string | null {
+  const views = counts?.view[`/components/${slug}/`]
+  const installs = registry ? counts?.install[registry] : undefined
+  const parts = [
+    views ? plural(views, 'view') : null,
+    installs ? plural(installs, 'install') : null,
+  ].filter(Boolean)
+  return parts.length ? parts.join(' · ') : null
+}

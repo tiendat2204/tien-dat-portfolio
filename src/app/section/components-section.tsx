@@ -6,9 +6,11 @@ import { ComponentList } from '@/app/components/_components/component-list'
 import { getAllComponents } from '@/data/blog'
 import { BLUR_FADE_DELAY } from '@/data/config'
 import { SectionHead } from '@/components/section-head'
+import { getStatsCounts } from '@/lib/stats'
 
-export default function ComponentsSection () {
+export default async function ComponentsSection () {
   const components = getAllComponents()
+  const counts = await getStatsCounts()
 
   if (components.length === 0) return null
 
@@ -33,7 +35,7 @@ export default function ComponentsSection () {
         </div>
       </div>
 
-      <ComponentList components={components} delay={BLUR_FADE_DELAY * 14} />
+      <ComponentList components={components} delay={BLUR_FADE_DELAY * 14} counts={counts} />
     </section>
   )
 }

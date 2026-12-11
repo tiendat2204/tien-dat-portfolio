@@ -14,7 +14,7 @@ import { BLUR_FADE_DELAY, SITE_INFO } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import { parsePublishedAt } from '@/lib/seo/date'
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/jsonld'
-import { formatCount, getStatsCounts } from '@/lib/stats'
+import { countLabel, getStatsCounts } from '@/lib/stats'
 import {
   buildMissingPostMetadata,
   buildPageMetadata,
@@ -80,7 +80,7 @@ export default async function Page ({
   }
 
   const viewPath = `/blog/${post.slug}/`
-  const views = formatCount((await getStatsCounts())?.view[viewPath])
+  const views = countLabel((await getStatsCounts())?.view[viewPath], 'view')
 
   const pageJsonLd = buildBlogPostingJsonLd({
     slug: post.slug,
@@ -140,7 +140,7 @@ export default async function Page ({
                     </BlurFade>
                     {views && (
                       <p className='not-prose -mt-2 px-4 pb-3 font-ibm text-xs text-muted-foreground'>
-                        <span aria-hidden='true' className='select-none'>$ </span>{views} views
+                        <span aria-hidden='true' className='select-none'>$ </span>{views}
                       </p>
                     )}
                   </div>

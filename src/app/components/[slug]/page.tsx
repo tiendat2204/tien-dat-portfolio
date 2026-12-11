@@ -20,7 +20,7 @@ import { getRegistryItem } from '@/data/registry'
 import { SEO_PROFILE } from '@/data/seo'
 import { buildBreadcrumbJsonLd, buildComponentJsonLd } from '@/lib/seo/jsonld'
 import { buildMissingPostMetadata, buildPageMetadata } from '@/lib/seo/metadata'
-import { formatCount, getStatsCounts } from '@/lib/stats'
+import { countLabel, formatCount, getStatsCounts } from '@/lib/stats'
 import { formatDate } from '@/lib/utils'
 
 export const revalidate = 3600
@@ -84,7 +84,7 @@ export default async function ComponentPage ({
   const { previous, next } = findNeighbour(getAllComponents(), component.slug)
   const viewPath = `/components/${component.slug}/`
   const counts = await getStatsCounts()
-  const views = formatCount(counts?.view[viewPath])
+  const views = countLabel(counts?.view[viewPath], 'view')
   const installs = registry ? formatCount(counts?.install[registry]) : null
 
   return (
@@ -122,7 +122,7 @@ export default async function ComponentPage ({
                   <div className='not-prose flex flex-col gap-3 px-4 pb-4 font-ibm text-xs'>
                     <div className='flex flex-wrap items-center gap-1.5 text-muted-foreground'>
                       {publishedAt && <span>{formatDate(publishedAt)}</span>}
-                      {views && <span>· {views} views</span>}
+                      {views && <span>· {views}</span>}
                       {installs && <span>· installed {installs}×</span>}
                       {registryItem && [...registryItem.dependencies, ...registryItem.registryDependencies.map((d) => `shadcn/${d}`)].map((dep) => (
                         <Badge key={dep} variant='outline' className='px-1.5 text-[10px] font-normal'>

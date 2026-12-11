@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatCount, getReleaseDownloads, getStatsCounts, sumReleaseDownloads } from '../../src/lib/stats'
+import { componentStatsLine, countLabel, formatCount, getReleaseDownloads, getStatsCounts, sumReleaseDownloads } from '../../src/lib/stats'
 
 test('sumReleaseDownloads adds every asset of every release', () => {
   assert.equal(sumReleaseDownloads([
@@ -59,4 +59,21 @@ test('getStatsCounts is null without STATS_URL and reads /counts with it', async
     if (saved === undefined) delete process.env.STATS_URL
     else process.env.STATS_URL = saved
   }
+})
+
+test('componentStatsLine joins views and installs and hides what is missing', () => {
+  const counts = { view: { '/components/agent-dot/': 1284 }, install: { 'agent-dot': 34 } }
+  assert.equal(componentStatsLine(counts, 'agent-dot', 'agent-dot'), '1,284 views · 34 installs')
+  assert.equal(componentStatsLine(counts, 'agent-dot', undefined), '1,284 views')
+  assert.equal(componentStatsLine({ view: {}, install: { x: 1 } }, 'y', 'x'), '1 install')
+  assert.equal(componentStatsLine({ view: { '/components/y/': 1 }, install: {} }, 'y', 'x'), '1 view')
+  assert.equal(componentStatsLine(counts, 'other', 'other'), null)
+  assert.equal(componentStatsLine(null, 'agent-dot', 'agent-dot'), null)
+})
+
+test('countLabel pluralises and hides zero or unknown', () => {
+  assert.equal(countLabel(1, 'view'), '1 view')
+  assert.equal(countLabel(1284, 'view'), '1,284 views')
+  assert.equal(countLabel(0, 'view'), null)
+  assert.equal(countLabel(undefined, 'download'), null)
 })

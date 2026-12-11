@@ -8,6 +8,8 @@ const nextConfig = {
     return config
   },
   transpilePackages: ["next-mdx-remote"],
+  // Netlify sets COMMIT_REF only during the build; inline it so ISR renders in functions still show it.
+  env: { COMMIT_REF: process.env.COMMIT_REF ?? '' },
   trailingSlash: true,
   // These component docs used to live under /blog; keep old links and rankings working.
   async redirects() {

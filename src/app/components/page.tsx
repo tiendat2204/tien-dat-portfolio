@@ -8,6 +8,7 @@ import { getAllComponents } from '@/data/blog'
 import { BLUR_FADE_DELAY, SITE_INFO } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import { buildPageMetadata } from '@/lib/seo/metadata'
+import { getStatsCounts } from '@/lib/stats'
 import { ComponentList } from './_components/component-list'
 
 export const metadata = buildPageMetadata({
@@ -18,7 +19,8 @@ export const metadata = buildPageMetadata({
   description: 'Open-source React components by Tien Dat, installable with the shadcn CLI.',
 })
 
-export default function ComponentsPage () {
+export default async function ComponentsPage () {
+  const counts = await getStatsCounts()
   const components = getAllComponents()
 
   return (
@@ -56,7 +58,7 @@ export default function ComponentsPage () {
         <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
         <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
         {components.length > 0
-          ? <ComponentList components={components} delay={BLUR_FADE_DELAY * 2} />
+          ? <ComponentList components={components} delay={BLUR_FADE_DELAY * 2} counts={counts} />
           : <p className='py-8 text-center text-muted-foreground'>No components yet.</p>}
       </section>
 

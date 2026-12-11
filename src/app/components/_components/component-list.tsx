@@ -3,10 +3,11 @@ import Image from 'next/image'
 import { ArrowRightIcon } from '@radix-ui/react-icons'
 import { Badge } from '@/components/ui/badge'
 import { BlurFade } from '@/components/magicui/blur-fade'
+import { componentStatsLine, type StatsCounts } from '@/lib/stats'
 import type { Post } from '@/types/blog'
 
 // One row per open-source component; shared by the homepage section and /components.
-export function ComponentList ({ components, delay }: { components: Post[]; delay: number }) {
+export function ComponentList ({ components, delay, counts }: { components: Post[]; delay: number; counts?: StatsCounts | null }) {
   return (
     <ul className='divide-y divide-dashed font-ibm'>
       {components.map((component, index) => (
@@ -37,6 +38,14 @@ export function ComponentList ({ components, delay }: { components: Post[]; dela
                 <p className='mt-1 text-xs text-muted-foreground text-pretty'>
                   {component.metadata.description}
                 </p>
+                {(() => {
+                  const stats = componentStatsLine(counts ?? null, component.slug, component.metadata.registry)
+                  return stats && (
+                    <p className='mt-1 text-[11px] tabular-nums text-muted-foreground'>
+                      <span aria-hidden='true' className='select-none'>$ </span>{stats}
+                    </p>
+                  )
+                })()}
                 {component.metadata.tags?.length > 0 && (
                   <div className='mt-2 flex flex-wrap gap-1.5'>
                     {component.metadata.tags.slice(0, 4).map((tag) => (

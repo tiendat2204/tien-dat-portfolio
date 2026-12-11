@@ -11,9 +11,11 @@ import type { Post } from '@/types/blog'
 interface BlogCardProps {
   post: Post
   index: number
+  // "312 views"; hidden when unknown.
+  views?: string | null
 }
 
-export function BlogCard ({ post, index }: BlogCardProps) {
+export function BlogCard ({ post, index, views }: BlogCardProps) {
   const imageProps = getBlogCardImageProps()
 
   return (
@@ -33,6 +35,7 @@ export function BlogCard ({ post, index }: BlogCardProps) {
               <div className='flex items-center gap-2'>
                 <p className='text-sm text-muted-foreground'>
                   {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
+                  {views && <span className='tabular-nums'> · {views}</span>}
                 </p>
                 {post.metadata.new && (
                   <Badge variant='default' className='bg-primary text-primary-foreground '>
