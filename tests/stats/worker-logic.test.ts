@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { dayOf, isBot, parseHit, seenHash, toCounts } from '../../workers/stats/src/logic'
+import { dayOf, dedupeParts, isBot, parseHit, seenHash, toCounts } from '../../workers/stats/src/logic'
 
 test('parseHit accepts blog and component views with a trailing slash', () => {
   assert.deepEqual(parseHit({ kind: 'view', key: '/blog/my-post/' }), { kind: 'view', key: '/blog/my-post/' })
@@ -55,4 +55,9 @@ test('toCounts groups totals by kind', () => {
     { view: { '/blog/x/': 3, '/components/y/': 1 }, install: { 'agent-dot': 2 } }
   )
   assert.deepEqual(toCounts([]), { view: {}, install: {} })
+})
+
+test('dedupeParts identifies a visitor by IP only, so rotating the user agent does not add views', () => {
+  const hit = { kind: 'view' as const, key: '/blog/x/' }
+  assert.deepEqual(dedupeParts('203.0.113.9', hit, '2026-12-11'), ['203.0.113.9', 'view', '/blog/x/', '2026-12-11'])
 })

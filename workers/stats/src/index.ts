@@ -1,4 +1,4 @@
-import { dayOf, isBot, parseHit, seenHash, toCounts } from './logic'
+import { dayOf, dedupeParts, isBot, parseHit, seenHash, toCounts } from './logic'
 
 export interface Env {
   DB: D1Database
@@ -27,17 +27,13 @@ async function recordHit (request: Request, env: Env): Promise<Response> {
 
   const day = dayOf(new Date())
   const ip = request.headers.get('x-stats-ip') ?? ''
-  const h = await seenHash([ip, ua ?? '', hit.kind, hit.key, day], env.INGEST_KEY)
+  const h = await seenHash(dedupeParts(ip, hit, day), env.INGEST_KEY)
 
-  const seen = await env.DB.prepare('INSERT OR IGNORE INTO seen (h, day) VALUES (?1, ?2)').bind(h, day).run()
-  if (seen.meta.changes !== 1) return new Response(null, { status: 204 })
-
-  await env.DB.batch([
-    env.DB.prepare('INSERT INTO totals (kind, key, n) VALUES (?1, ?2, 1) ON CONFLICT (kind, key) DO UPDATE SET n = n + 1')
-      .bind(hit.kind, hit.key),
-    env.DB.prepare('INSERT INTO daily (kind, key, day, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (kind, key, day) DO UPDATE SET n = n + 1')
-      .bind(hit.kind, hit.key, day),
-  ])
+  // A new `seen` row bumps totals and daily through the seen_count trigger, in the same statement:
+  // the dedupe mark and the counts commit together or not at all.
+  await env.DB.prepare('INSERT OR IGNORE INTO seen (h, kind, key, day) VALUES (?1, ?2, ?3, ?4)')
+    .bind(h, hit.kind, hit.key, day)
+    .run()
   return new Response(null, { status: 204 })
 }
 

@@ -35,6 +35,12 @@ export async function seenHash (parts: string[], salt: string): Promise<string> 
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('')
 }
 
+// Who counts as "one visitor" for dedupe. IP only: the user agent is caller-controlled, so
+// rotating it must not mint new views. People behind one shared IP count once per day.
+export function dedupeParts (ip: string, hit: Hit, day: string): string[] {
+  return [ip, hit.kind, hit.key, day]
+}
+
 export function toCounts (rows: { kind: string; key: string; n: number }[]): Counts {
   const counts: Counts = { view: {}, install: {} }
   for (const { kind, key, n } of rows) {
