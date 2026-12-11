@@ -669,9 +669,15 @@ export const DATA = {
       dates: 'October 18, 2026',
       location: 'Ho Chi Minh City University of Industry and Trade (HUIT)',
       description:
-        'AGRITA, the agricultural cooperative SaaS platform built at TA Consultant, won the Consolation Prize and the Most Favorite Project Award in the Business Track of the 7th HUIT Startup competition (city-level), which drew 244 projects and over 1,000 contestants, with 37 finalists.',
+        'AGRITA, the agricultural cooperative SaaS platform built at TA Consultant, won the Consolation Prize and the Most Favorite Project Award in the Business Track of the 7th HUIT Startup competition (city-level), which drew 244 projects and over 1,000 contestants, with 37 finalists. Both certificates of merit were issued by the HUIT Rector (Decision 4938/QĐ-DCT, November 4, 2026).',
       image: '/huit-startup-2026.jpg',
-      images: ['/huit-startup-2026.jpg', '/huit-startup-2026-stage.jpg'],
+      images: [
+        '/huit-startup-2026.jpg',
+        '/huit-startup-2026-stage.jpg',
+        // Certificates of merit, cut from the team's PDFs (page 7: Triệu Tiến Đạt).
+        '/huit-startup-2026-cert-consolation.jpg',
+        '/huit-startup-2026-cert-favorite.jpg',
+      ],
       logo: '/huit-startup-logo.png',
       links: [
         {
