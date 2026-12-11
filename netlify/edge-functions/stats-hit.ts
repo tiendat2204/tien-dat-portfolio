@@ -4,7 +4,7 @@ import { forwardHit, isSameOriginPost, type StatsHit } from '../stats-edge.ts'
 declare const Netlify: { env: { get (name: string): string | undefined } }
 type Context = { ip: string; waitUntil (promise: Promise<unknown>): void }
 
-export default async (request: Request, context: Context) => {
+export default async function statsHit (request: Request, context: Context) {
   const done = new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } })
   const url = Netlify.env.get('STATS_URL')
   const key = Netlify.env.get('STATS_INGEST_KEY')

@@ -4,7 +4,7 @@ import { forwardHit, registryInstallName } from '../stats-edge.ts'
 declare const Netlify: { env: { get (name: string): string | undefined } }
 type Context = { ip: string; waitUntil (promise: Promise<unknown>): void }
 
-export default (request: Request, context: Context) => {
+export default function registryInstall (request: Request, context: Context) {
   const name = request.method === 'GET' ? registryInstallName(new URL(request.url).pathname) : null
   const url = Netlify.env.get('STATS_URL')
   const key = Netlify.env.get('STATS_INGEST_KEY')
