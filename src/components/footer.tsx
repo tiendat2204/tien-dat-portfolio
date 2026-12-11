@@ -49,7 +49,8 @@ function Row ({ k, children }: { k: string; children: React.ReactNode }) {
 }
 
 export function Footer () {
-  const sha = process.env.VERCEL_GIT_COMMIT_SHA
+  // Netlify sets COMMIT_REF at build time; locally it is unset.
+  const sha = process.env.COMMIT_REF
   const buildDate = new Date().toISOString().slice(0, 10)
   const host = new URL(SITE_INFO.url).host
 
@@ -86,6 +87,14 @@ export function Footer () {
               <span className='inline-flex items-center gap-1.5'>
                 <Image src='/icons/netlify-icon.svg' alt='' width={12} height={12} className='size-3' />Netlify
               </span>
+            </Row>
+            <Row k='dns'>
+              <span className='inline-flex items-center gap-1.5'>
+                <Image src='/icons/cloudflare-icon.svg' alt='' width={12} height={12} className='size-3' />Cloudflare
+              </span>
+            </Row>
+            <Row k='counters'>
+              <ExternalLink href='https://developers.cloudflare.com/d1/'>Workers · D1</ExternalLink>
             </Row>
             <Row k='source'>
               <ExternalLink href={REPO_URL}>GitHub</ExternalLink>
