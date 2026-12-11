@@ -11,6 +11,7 @@ import { CopyButton } from '@/components/copy-button'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { Badge } from '@/components/ui/badge'
 import { DynamicIslandTOC } from '@/components/ui/dynamic-island-toc'
+import { ViewBeacon } from '@/components/view-beacon'
 import { Prose } from '@/components/ui/typography'
 import { Back } from '@/app/blog/back'
 import { findNeighbour, getAllComponents, getComponentBySlug } from '@/data/blog'
@@ -19,6 +20,7 @@ import { getRegistryItem } from '@/data/registry'
 import { SEO_PROFILE } from '@/data/seo'
 import { buildBreadcrumbJsonLd, buildComponentJsonLd } from '@/lib/seo/jsonld'
 import { buildMissingPostMetadata, buildPageMetadata } from '@/lib/seo/metadata'
+import { formatCount, getStatsCounts } from '@/lib/stats'
 import { formatDate } from '@/lib/utils'
 
 export const revalidate = 3600
@@ -80,6 +82,10 @@ export default async function ComponentPage ({
     ? `npx shadcn@latest add ${new URL(SITE_INFO.url).origin}/r/${registry}.json`
     : undefined
   const { previous, next } = findNeighbour(getAllComponents(), component.slug)
+  const viewPath = `/components/${component.slug}/`
+  const counts = await getStatsCounts()
+  const views = formatCount(counts?.view[viewPath])
+  const installs = registry ? formatCount(counts?.install[registry]) : null
 
   return (
     <div className='relative'>
@@ -116,6 +122,8 @@ export default async function ComponentPage ({
                   <div className='not-prose flex flex-col gap-3 px-4 pb-4 font-ibm text-xs'>
                     <div className='flex flex-wrap items-center gap-1.5 text-muted-foreground'>
                       {publishedAt && <span>{formatDate(publishedAt)}</span>}
+                      {views && <span>· {views} views</span>}
+                      {installs && <span>· installed {installs}×</span>}
                       {registryItem && [...registryItem.dependencies, ...registryItem.registryDependencies.map((d) => `shadcn/${d}`)].map((dep) => (
                         <Badge key={dep} variant='outline' className='px-1.5 text-[10px] font-normal'>
                           {dep}
@@ -141,6 +149,7 @@ export default async function ComponentPage ({
           </DynamicIslandTOC>
 
           <DocFeedback category='components' slug={component.slug} />
+          <ViewBeacon path={viewPath} />
 
           {(previous || next) && (
             <nav aria-label='More components' className='grid grid-cols-2 border-t font-ibm text-sm'>

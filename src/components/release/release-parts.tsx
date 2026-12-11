@@ -141,7 +141,8 @@ export function ReleaseHero ({ release, icon }: { release: Release; icon?: React
 }
 
 // The spec sheet beside the screenshot. Idle RAM shows only when the release has a measurement.
-export function ReleaseSpecs ({ release }: { release: Release }) {
+// `downloads`: every asset of every GitHub release; the row hides when unknown or zero.
+export function ReleaseSpecs ({ release, downloads }: { release: Release; downloads?: string | null }) {
   const source = release.repo.replace(/^https:\/\//, '')
   return (
     <dl className='flex flex-col justify-center border-t px-4 py-8 font-ibm text-sm lg:border-t-0 lg:border-l lg:px-8'>
@@ -149,6 +150,12 @@ export function ReleaseSpecs ({ release }: { release: Release }) {
         <dt className={SPEC_LABEL}>Version</dt>
         <dd className='tabular-nums'>{release.version} · {release.date}</dd>
       </div>
+      {downloads && (
+        <div className='flex gap-3 sm:gap-4 border-b py-3'>
+          <dt className={SPEC_LABEL}>Downloads</dt>
+          <dd className='tabular-nums'>{downloads} <span className='text-muted-foreground'>· all releases</span></dd>
+        </div>
+      )}
       {release.idleRam && (
         <div className='flex gap-3 sm:gap-4 border-b py-3'>
           <dt className={SPEC_LABEL}>Idle RAM</dt>

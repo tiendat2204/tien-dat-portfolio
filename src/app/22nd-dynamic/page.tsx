@@ -6,6 +6,7 @@ import { RELEASE_22ND_DYNAMIC as RELEASE } from '@/data/22nd-dynamic-release'
 import { SITE_INFO } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import { buildPageMetadata } from '@/lib/seo/metadata'
+import { formatCount, getReleaseDownloads } from '@/lib/stats'
 import { cn } from '@/lib/utils'
 
 import agentAskDark from '../../../public/22nd-dynamic/agent-ask-dark.webp'
@@ -69,7 +70,7 @@ const THEMES = [
   { key: 'dark', className: 'hidden dark:block' },
 ] as const
 
-export default function TwentySecondDynamicPage () {
+export default async function TwentySecondDynamicPage () {
   return (
     <ReleaseFrame release={RELEASE} path={PATH} applicationCategory='UtilitiesApplication'>
       <ReleaseHero
@@ -104,7 +105,7 @@ export default function TwentySecondDynamicPage () {
             )))}
           </div>
         </figure>
-        <ReleaseSpecs release={RELEASE} />
+        <ReleaseSpecs release={RELEASE} downloads={formatCount(await getReleaseDownloads(RELEASE.repo))} />
       </section>
 
       <Rule />

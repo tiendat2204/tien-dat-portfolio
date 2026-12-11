@@ -7,12 +7,14 @@ import { MDX } from '@/components/mdx'
 import { Icon } from '@/components/Icon'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { DynamicIslandTOC } from '@/components/ui/dynamic-island-toc'
+import { ViewBeacon } from '@/components/view-beacon'
 import { Prose } from '@/components/ui/typography'
 import { getAllPosts, getPostBySlug } from '@/data/blog'
 import { BLUR_FADE_DELAY, SITE_INFO } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import { parsePublishedAt } from '@/lib/seo/date'
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/jsonld'
+import { formatCount, getStatsCounts } from '@/lib/stats'
 import {
   buildMissingPostMetadata,
   buildPageMetadata,
@@ -77,6 +79,9 @@ export default async function Page ({
     notFound()
   }
 
+  const viewPath = `/blog/${post.slug}/`
+  const views = formatCount((await getStatsCounts())?.view[viewPath])
+
   const pageJsonLd = buildBlogPostingJsonLd({
     slug: post.slug,
     title: post.metadata.title,
@@ -133,6 +138,11 @@ export default async function Page ({
                         {post.metadata.title}
                       </h1>
                     </BlurFade>
+                    {views && (
+                      <p className='not-prose -mt-2 px-4 pb-3 font-ibm text-xs text-muted-foreground'>
+                        <span aria-hidden='true' className='select-none'>$ </span>{views} views
+                      </p>
+                    )}
                   </div>
                   <p className='lead p-4  text-muted-foreground border-b'>{post.metadata.description}</p>
                   <div className='p-4'>
@@ -145,6 +155,7 @@ export default async function Page ({
           </DynamicIslandTOC>
 
           <DocFeedback category='blog' slug={post.slug} />
+          <ViewBeacon path={viewPath} />
 
           <div className='screen-line-after relative h-16' />
         </div>

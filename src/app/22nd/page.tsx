@@ -5,6 +5,7 @@ import { RELEASE_22ND as RELEASE } from '@/data/22nd-release'
 import { SITE_INFO } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import { buildPageMetadata } from '@/lib/seo/metadata'
+import { formatCount, getReleaseDownloads } from '@/lib/stats'
 import { cn } from '@/lib/utils'
 
 import screenshotDark from '../../../public/22nd/workspace-0.2.0-dark.png'
@@ -30,7 +31,7 @@ const KEYS: [string, string][] = [
   ['⇧⌘T', 'Reopen closed tab'],
 ]
 
-export default function TwentySecondPage () {
+export default async function TwentySecondPage () {
   return (
     <ReleaseFrame release={RELEASE} path='/22nd'>
       <ReleaseHero release={RELEASE} />
@@ -53,7 +54,7 @@ export default function TwentySecondPage () {
             />
           ))}
         </figure>
-        <ReleaseSpecs release={RELEASE} />
+        <ReleaseSpecs release={RELEASE} downloads={formatCount(await getReleaseDownloads(RELEASE.repo))} />
       </section>
 
       <Rule />
