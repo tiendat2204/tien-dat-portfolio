@@ -43,6 +43,7 @@ export default [
     }
   }, 
   {
-    ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts"]
+    // .netlify holds Deno-generated copies of the edge functions (restored from the Netlify build cache).
+    ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts", ".netlify/**", "workers/**/.wrangler/**"]
   }
 ];
