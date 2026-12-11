@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tiendat-stats",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tiendat-stats",
+      "database_id": "fa65dd61-945c-4393-8a3a-d4ddf52d48ce",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Prune yesterday-and-older dedupe rows once a day.
+  "triggers": { "crons": ["17 3 * * *"] },
+  // The tiendat.work zone is on Cloudflare (DNS only for the site itself, which stays on Netlify).
+  "routes": [{ "pattern": "stats.tiendat.work", "custom_domain": true }]
+  // Secret, set with `wrangler secret put INGEST_KEY`; the same value is STATS_INGEST_KEY on Netlify.
+}
