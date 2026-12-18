@@ -24,10 +24,12 @@ const PM_KEY = 'starters:pm'
 // The project name and package manager are chosen once, shared by every starter and remembered between visits.
 // localStorage is read through useSyncExternalStore: the server renders the defaults, the client swaps in saved values.
 const listeners = new Set<() => void>()
-// Fallback when storage is blocked (privacy modes throw on access): choices still work, just not across visits.
+// This visit's choices live in memory first, so a failed write (blocked storage, quota) never shows a stale value.
+// localStorage only carries them across visits.
 const memory = new Map<string, string>()
 function read (key: string): string | null {
-  try { return localStorage.getItem(key) } catch { return memory.get(key) ?? null }
+  if (memory.has(key)) return memory.get(key) ?? null
+  try { return localStorage.getItem(key) } catch { return null }
 }
 function subscribe (listener: () => void) {
   listeners.add(listener)
