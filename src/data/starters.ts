@@ -17,7 +17,29 @@ export type Starter = {
   scripts: StarterScript[]
   env: StarterEnv[]
   stack: StarterTool[]
-  tree: string
+  /** Indented outline, two spaces per level: folders end in /, an optional note follows ' — '. */
+  files: string
+}
+
+export type FileNode = { id: string; name: string; note?: string; folder: boolean; children: FileNode[] }
+
+/** Turns a files outline into a tree. Ids are full paths, so they are unique and stable. */
+export function parseFileOutline (outline: string): FileNode[] {
+  const root: FileNode[] = []
+  const stack: { depth: number; node: FileNode }[] = []
+  for (const raw of outline.split('\n')) {
+    if (!raw.trim()) continue
+    const depth = Math.floor((raw.length - raw.trimStart().length) / 2)
+    const [label, note] = raw.trim().split(' — ')
+    const folder = label.endsWith('/')
+    const name = folder ? label.slice(0, -1) : label
+    while (stack.length && stack[stack.length - 1].depth >= depth) stack.pop()
+    const parent = stack[stack.length - 1]?.node
+    const node: FileNode = { id: parent ? `${parent.id}/${name}` : name, name, note, folder, children: [] }
+    ;(parent ? parent.children : root).push(node)
+    if (folder) stack.push({ depth, node })
+  }
+  return root
 }
 
 export const GITHUB_USER = 'tiendat2204'
@@ -110,23 +132,65 @@ const NEXT_STARTER: Starter = {
     { name: 'Zustand', version: '5.1.0', icon: 'skills/zustand.svg' },
     { name: 'nuqs', version: '2.10.3' },
     { name: 'Motion', version: '12.43.0', icon: 'skills/motion.svg', iconDark: 'skills/motion-dark.svg' },
-    { name: 'ESLint · neostandard', version: '10.14 · 0.14' },
+    { name: 'ESLint · neostandard', version: '10.14 · 0.14', icon: 'skills/eslint.svg' },
     { name: 'Playwright', version: '1.66.1', icon: 'skills/playwright.svg' },
-    { name: 'Storybook', version: '10.6.11' },
+    { name: 'Storybook', version: '10.6.11', icon: 'skills/storybook.svg' },
     { name: 'Docker', version: 'node 24-alpine', icon: 'skills/docker.svg' },
   ],
-  tree: `src/
-├─ app/          layout, providers, error, not-found, api/, examples/
-├─ components/   ui/ (shadcn), data-table/, layouts/, theme/
-├─ config/       site config
-├─ constants/    cookie names, page size, API routes
-├─ features/     examples/ { api, query, components, server, schemas }
-├─ hooks/        use-debounced-value, use-mounted, use-media-query
-├─ lib/          api/ (client, errors, tokens), query-client, query-keys, utils
-├─ stores/       zustand stores
-└─ types/        shared types
-tests/           e2e/ (Playwright), unit/
-.storybook/  Dockerfile  docker-compose.yml  .env.example`,
+  files: `src/
+  app/ — App Router
+    api/
+      examples/route.ts — in-memory mock API
+      health/route.ts
+    examples/page.tsx — the example feature
+    layout.tsx
+    providers.tsx — Query, theme, nuqs
+    error.tsx
+    not-found.tsx
+  components/
+    ui/ — shadcn primitives
+    data-table/data-table.tsx
+    layouts/site-header.tsx
+    theme/theme-switcher.tsx
+  config/site.ts
+  constants/index.ts — cookie names, page size, API routes
+  features/
+    examples/
+      api/examples.api.ts — service calls
+      query/use-examples.ts — query and mutation hooks
+      components/
+        example-list.tsx
+        example-form.tsx
+      server/mock-store.ts
+      schemas.ts — zod
+  hooks/
+    use-debounced-value.ts
+    use-media-query.ts
+    use-mounted.ts
+  lib/
+    api/
+      client.ts — axios, Bearer token, refresh on 401
+      errors.ts — ApiError
+      tokens.ts
+    query-client.ts
+    query-keys.ts
+    utils.ts
+  stores/preferences.store.ts — zustand + persist
+  types/index.ts
+tests/
+  e2e/examples.spec.ts
+  unit/query-keys.test.ts
+.storybook/
+  main.ts
+  preview.tsx
+.env.example
+Dockerfile
+docker-compose.yml
+next.config.ts
+eslint.config.mjs
+components.json
+playwright.config.ts
+package.json`,
 }
 
 const REACT_STARTER: Starter = {
@@ -162,26 +226,72 @@ const REACT_STARTER: Starter = {
     { name: 'Motion', version: '12.43.0', icon: 'skills/motion.svg', iconDark: 'skills/motion-dark.svg' },
     { name: 'Vitest · Testing Library', version: '4.1 · 16.3', icon: 'skills/vitest.svg' },
     { name: 'Playwright · axe-core', version: '1.66 · 4.14', icon: 'skills/playwright.svg' },
-    { name: 'ESLint · Prettier', version: '9.39 · 3.10' },
+    { name: 'ESLint · Prettier', version: '9.39 · 3.10', icon: 'skills/prettier.svg' },
     { name: 'Husky · commitlint', version: '9.1 · 21.3' },
     { name: 'Docker · nginx', version: 'SPA image', icon: 'skills/docker.svg' },
   ],
-  tree: `src/
-├─ routes/       __root, index, login, _authenticated/ (guarded), examples
-├─ features/     auth/, examples/ { api, query, components, schemas }
-├─ components/   ui/ (shadcn), layout/
-├─ lib/          api client (token refresh, ApiError), query client
-├─ providers/    query, router, theme
-├─ stores/       zustand auth store
-├─ hooks/        shared hooks
-├─ config/       env and app config
-├─ constants/    routes, keys
-├─ styles/       tailwind entry
-├─ types/        shared types
-├─ utils/        cn and helpers
-└─ __tests__/    vitest unit tests
-tests/e2e/       Playwright + axe
-.github/workflows/ci.yml  .husky/  Dockerfile  nginx.conf  .env.example`,
+  files: `src/
+  routes/ — TanStack file routes
+    __root.tsx
+    index.tsx
+    login.tsx
+    _authenticated.tsx — beforeLoad auth guard
+    _authenticated/
+      examples.tsx
+  features/
+    auth/
+      api/auth.service.ts
+      components/login-form.tsx
+      schemas/login.schema.ts
+      types/auth.types.ts
+    examples/
+      api/examples.service.ts — mock or real HTTP
+      hooks/use-examples.ts
+      components/
+        examples-table.tsx
+        example-form.tsx
+      schemas/example.schema.ts
+      types/example.types.ts
+  components/
+    ui/ — shadcn primitives
+    layout/
+      app-header.tsx
+      theme-toggle.tsx
+    not-found.tsx
+    route-error.tsx
+  lib/
+    api-client.ts — axios, Bearer token, refresh on 401
+    query-client.ts
+    token-storage.ts
+  providers/
+    AppProviders.tsx
+    router.ts
+  stores/auth.store.ts — zustand
+  hooks/
+    use-debounced-value.ts
+    use-media-query.ts
+  config/env.ts
+  constants/index.ts
+  styles/globals.css
+  utils/cn.ts
+  __tests__/setup.ts
+  app/App.tsx
+  main.tsx
+tests/
+  e2e/smoke.spec.ts — Playwright + axe
+.github/
+  workflows/ci.yml
+.husky/
+.env.example
+Dockerfile
+nginx.conf
+docker-compose.yml
+vite.config.ts
+vitest.config.ts
+eslint.config.mjs
+commitlint.config.ts
+components.json
+package.json`,
 }
 
 export const STARTERS: Starter[] = [NEXT_STARTER, REACT_STARTER]

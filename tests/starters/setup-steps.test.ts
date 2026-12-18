@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { sanitizeProjectName, setupSteps, starterLinks } from '../../src/data/starters'
+import { parseFileOutline, sanitizeProjectName, setupSteps, starterLinks } from '../../src/data/starters'
 
 const next = { repo: 'next-structure-project', envFile: '.env.local' }
 
@@ -34,4 +34,20 @@ test('setupSteps falls back to my-app and sanitizes unsafe names', () => {
 test('starterLinks only offers Vercel when asked', () => {
   assert.equal(starterLinks({ repo: 'r' }).vercel, undefined)
   assert.match(starterLinks({ repo: 'r', vercel: true }).vercel ?? '', /repository-url=https%3A%2F%2Fgithub.com%2Ftiendat2204%2Fr$/)
+})
+
+test('parseFileOutline nests by indent and keeps notes', () => {
+  const tree = parseFileOutline('src/ — code\n  app/\n    page.tsx — home\n  utils.ts\nREADME.md')
+  assert.equal(tree.length, 2)
+  assert.deepEqual(tree[0], {
+    id: 'src',
+    name: 'src',
+    note: 'code',
+    folder: true,
+    children: [
+      { id: 'src/app', name: 'app', note: undefined, folder: true, children: [{ id: 'src/app/page.tsx', name: 'page.tsx', note: 'home', folder: false, children: [] }] },
+      { id: 'src/utils.ts', name: 'utils.ts', note: undefined, folder: false, children: [] },
+    ],
+  })
+  assert.equal(tree[1].id, 'README.md')
 })
