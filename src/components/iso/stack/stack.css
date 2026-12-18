@@ -27,7 +27,7 @@
   min-height: 0;
   border: 1px solid hsl(var(--border));
   background: hsl(var(--border));
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 .sheet > * {
@@ -152,7 +152,7 @@
 
 .sheet-balloon-face text {
   fill: var(--anatomy-hi);
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-size: 8.5px;
   font-weight: 500;
 }

@@ -28,6 +28,8 @@ interface BlurFadeProps extends MotionProps {
   inView?: boolean;
   inViewMargin?: MarginType;
   blur?: string;
+  // Render as <li> when the fade wraps a list row, so a <ul> keeps only <li> children.
+  as?: 'div' | 'li';
 }
 
 export function BlurFade ({
@@ -41,6 +43,7 @@ export function BlurFade ({
   inView = false,
   inViewMargin = '-50px',
   blur = '6px',
+  as = 'div',
   ...props
 }: BlurFadeProps) {
   const ref = useRef(null)
@@ -60,9 +63,10 @@ export function BlurFade ({
     },
   }
   const combinedVariants = variant || defaultVariants
+  const Tag = as === 'li' ? motion.li : motion.div
   return (
     <AnimatePresence>
-      <motion.div
+      <Tag
         ref={ref}
         initial='hidden'
         animate={isInView ? 'visible' : 'hidden'}
@@ -77,7 +81,7 @@ export function BlurFade ({
         {...props}
       >
         {children}
-      </motion.div>
+      </Tag>
     </AnimatePresence>
   )
 }

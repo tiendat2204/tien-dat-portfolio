@@ -17,7 +17,7 @@ export const DATA = {
     'Fullstack developer with a strong focus on frontend development and a passion for building scalable, user-centric web applications. I have experience in React, Next.js, Typescript, Node.js, Python, and more. I love to build products that solve real-world problems and help people achieve their goals.',
   summary:
     'I am a fullstack developer with a strong focus on frontend development and a passion for building scalable, user-centric web applications. I have experience in React, Next.js, Typescript, Node.js, Python, and more. I love to build products that solve real-world problems and help people achieve their goals. I am always looking for new challenges and opportunities to learn and grow.',
-  avatarUrl: '/me.jpg',
+  avatarUrl: '/me-avatar.webp',
   avatarLineArtUrl: '/me-lineart.svg?v=11',
   avatarLineArtDarkUrl: '/me-lineart-dark.svg?v=3',
   skills: {
@@ -141,7 +141,7 @@ export const DATA = {
       company: 'TA Consultant',
       href: '#',
       location: 'Ho Chi Minh City, Vietnam',
-      logoUrl: '/LogoTA.svg',
+      logoUrl: '/LogoTA.webp',
       positions: [
         {
           title: 'Fullstack Developer',
@@ -159,13 +159,8 @@ export const DATA = {
             'Added Playwright E2E and axe-core accessibility tests',
             'E-Office Workflow (separate client): built business workflow features and secure APIs, reducing approval workflow time by 70% with an automated system',
             'Digital Library for a Pagoda: developed and maintained a full-stack system with book catalog management, borrowing records and role-based access control, managing 40,000+ books for 1,000+ active users',
-            'Developing advanced document editing applications with React.js, TipTap and Redux for Word, Excel, and PDF formats',
-            'Building interactive document editors with real-time collaboration features',
-            'Implementing file conversion and processing capabilities for multiple document formats',
-            'Creating responsive user interfaces with Vite and TailwindCSS for optimal performance',
-            'Developing efficient data management solutions using TanStack Query for document operations',
-            'Building custom hooks and components for document manipulation and viewing',
-            'Optimizing application performance for handling large documents and complex editing operations',
+            // The document-editor work used to take seven separate lines here; one line keeps the role readable.
+            'Document editors for Word, Excel and PDF (React, TipTap, Redux, Vite): real-time collaboration, file conversion, TanStack Query data handling, tuned for large documents',
           ],
           technologies: [
             { name: 'React.js', icon: 'skills/react.svg', iconDark: 'skills/react-dark.svg' },
@@ -224,7 +219,7 @@ export const DATA = {
       company: 'Freelance',
       href: '#',
       location: 'Remote',
-      logoUrl: '/freelancer.jpeg',
+      logoUrl: '/freelancer.webp',
       positions: [
         {
           title: 'Frontend Developer - Freelance',
@@ -496,7 +491,7 @@ export const DATA = {
           icon: <Icons.Github className='size-3' />,
         },
       ],
-      image: '/projects/healthcare-booking.png',
+      image: '/projects/healthcare-booking.webp',
     },
     {
       title: 'WeUI Clone',
@@ -537,7 +532,7 @@ export const DATA = {
           icon: <Icons.Github className='size-3' />,
         },
       ],
-      image: '/projects/wechat.png',
+      image: '/projects/wechat.webp',
     },
     {
       title: 'Coi Shop',

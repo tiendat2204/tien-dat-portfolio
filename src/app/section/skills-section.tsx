@@ -97,17 +97,16 @@ export default function SkillsSection () {
   return (
     <div className=' p-4  font-ibm'>
       <div className='max-w-4xl mx-auto'>
-        <BlurFade delay={BLUR_FADE_DELAY * 2}>
-          <p className='mb-4 screen-line-after pb-4 text-sm leading-8 text-muted-foreground dark:text-gray-300'>
-            I build full-stack with <Stack name='TypeScript' />: <Stack name='Next.js' /> and <Stack name='React' /> on
-            the frontend, styled with <Stack name='Tailwind CSS' /> and <Stack name='shadcn/ui' />, with{' '}
-            <Stack name='TanStack Router · Query · Table' label='TanStack Query' /> for server state. On the backend I
-            use <Stack name='NestJS' /> and <Stack name='Django REST Framework' /> on <Stack name='PostgreSQL' />,
-            through <Stack name='Drizzle' /> or <Stack name='Prisma' />. I ship with <Stack name='Docker' /> and{' '}
-            <Stack name='GitHub Actions' />, test with <Stack name='Playwright' /> and <Stack name='Vitest' />, and write
-            code in <Stack name='WebStorm' /> and <Stack name='VS Code' /> alongside <Stack name='Claude Code' />.
-          </p>
-        </BlurFade>
+        {/* No fade on this paragraph: it is the page's largest paint, and starting it hidden held LCP until hydration. */}
+        <p className='mb-4 screen-line-after pb-4 text-sm leading-8 text-muted-foreground dark:text-gray-300'>
+          I build full-stack with <Stack name='TypeScript' />: <Stack name='Next.js' /> and <Stack name='React' /> on
+          the frontend, styled with <Stack name='Tailwind CSS' /> and <Stack name='shadcn/ui' />, with{' '}
+          <Stack name='TanStack Router · Query · Table' label='TanStack Query' /> for server state. On the backend I
+          use <Stack name='NestJS' /> and <Stack name='Django REST Framework' /> on <Stack name='PostgreSQL' />,
+          through <Stack name='Drizzle' /> or <Stack name='Prisma' />. I ship with <Stack name='Docker' /> and{' '}
+          <Stack name='GitHub Actions' />, test with <Stack name='Playwright' /> and <Stack name='Vitest' />, and write
+          code in <Stack name='WebStorm' /> and <Stack name='VS Code' /> alongside <Stack name='Claude Code' />.
+        </p>
 
         <CategorySection
           title='LANGUAGES'

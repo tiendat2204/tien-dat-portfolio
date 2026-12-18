@@ -37,7 +37,7 @@ export function AwardCard ({
   const photos = images ?? (image ? [image] : [])
 
   return (
-    <motion.li
+    <motion.div
       data-jsx={`<AwardCard title="${title}" />`}
       className='relative ml-12 py-4 cursor-pointer group'
       onClick={() => setIsExpanded(!isExpanded)}
@@ -136,6 +136,6 @@ export function AwardCard ({
           )}
         </motion.div>
       </div>
-    </motion.li>
+    </motion.div>
   )
 }

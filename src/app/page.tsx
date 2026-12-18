@@ -307,6 +307,7 @@ export default async function Page () {
           <ul className=' ml-5 divide-y divide-dashed border-l'>
             {DATA.awards.map((award, id) => (
               <BlurFade
+                as='li'
                 key={award.title + award.dates}
                 delay={BLUR_FADE_DELAY * 15 + id * 0.05}
               >

@@ -17,9 +17,18 @@ import { UiEffects } from '@/components/ui-effects'
 import { KeyboardShortcuts } from '@/components/keyboard-shortcuts'
 import { getAllComponents, getAllPosts } from '@/data/blog'
 import { getGitHubStars } from '@/data/github-stars'
-import { Caveat } from 'next/font/google'
+import { Caveat, Doto, IBM_Plex_Mono as IbmPlexMono } from 'next/font/google'
 
 const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' })
+// Self-hosted by next/font: no render-blocking request to fonts.googleapis.com. Plex needs the
+// Vietnamese subset for the blog posts.
+const plexMono = IbmPlexMono({
+  subsets: ['latin', 'latin-ext', 'vietnamese'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-plex-mono',
+  display: 'swap',
+})
+const doto = Doto({ subsets: ['latin'], variable: '--font-doto-face', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_INFO.url),
@@ -107,7 +116,7 @@ export default async function RootLayout ({
   const stars = await getGitHubStars()
 
   return (
-    <html lang='en' className={caveat.variable} suppressHydrationWarning>
+    <html lang='en' className={cn(caveat.variable, plexMono.variable, doto.variable)} suppressHydrationWarning>
       <head>
         <script
           type='text/javascript'
