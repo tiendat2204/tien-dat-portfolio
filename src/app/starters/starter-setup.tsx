@@ -123,8 +123,12 @@ export function StarterGetIt ({ starter }: { starter: Pick<Starter, 'repo' | 'en
         </div>
         <div className='relative'>
           <pre className='overflow-x-auto px-4 py-3 pr-12 text-xs leading-6'>
-            {steps.map((s) => (
-              <div key={s}><span aria-hidden='true' className='select-none text-muted-foreground'>$ </span>{s}</div>
+            {/* One && chain even when copied by hand: if a step fails, nothing after it runs in the wrong folder. */}
+            {steps.map((s, i) => (
+              <div key={s} className={i > 0 ? 'pl-4' : undefined}>
+                {i === 0 && <span aria-hidden='true' className='select-none text-muted-foreground'>$ </span>}
+                {s}{i < steps.length - 1 && <span className='text-muted-foreground'>{' && \\'}</span>}
+              </div>
             ))}
           </pre>
           <CopyButton value={oneLiner} className='absolute right-3 top-3' />
