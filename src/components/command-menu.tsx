@@ -20,6 +20,7 @@ import { useLenis } from 'lenis/react'
 import { useEffect, useState } from 'react'
 
 import { DATA } from '@/data/resume'
+import { STARTERS, setupSteps } from '@/data/starters'
 import { playSound } from '@/lib/sound'
 
 export const OPEN_COMMAND_MENU = 'open-command-menu'
@@ -159,6 +160,18 @@ export function CommandMenu ({ posts, components }: { posts: CommandLink[]; comp
                   <BoxesIcon className='size-4' />
                   Starters: clone a project template
                 </Command.Item>
+                {STARTERS.map((st) => (
+                  <Command.Item
+                    key={st.repo}
+                    value={`copy setup command starter ${st.repo} ${st.title}`}
+                    onSelect={() => run(() => navigator.clipboard?.writeText(setupSteps(st, { name: 'my-app', pm: 'pnpm', method: 'degit' }).join(' && ')))}
+                    className={itemClass}
+                  >
+                    <CopyIcon className='size-4' />
+                    Copy setup: {st.title}
+                    <span className='ml-auto truncate text-xs text-muted-foreground/70'>{st.repo}</span>
+                  </Command.Item>
+                ))}
                 <Command.Item value='download resume cv pdf' onSelect={() => run(() => window.open('/TrieuTienDatCV.pdf', '_blank'))} className={itemClass}>
                   <DownloadIcon className='size-4' />
                   Download resume
