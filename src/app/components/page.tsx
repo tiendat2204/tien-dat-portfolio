@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Suspense } from 'react'
 import { Icon } from '@/components/Icon'
 import { Icons } from '@/components/icons'
@@ -50,6 +51,11 @@ export default async function ComponentsPage () {
           <h1 className='px-4 pt-4 text-3xl font-extrabold font-doto'>Components</h1>
           <p className='px-4 pt-2 pb-4 font-ibm text-sm text-muted-foreground'>
             Open-source React components. Each one installs with a single shadcn CLI command.
+          </p>
+          <p className='border-t border-dashed px-4 py-2 font-ibm text-xs text-muted-foreground'>
+            Need a whole project instead?{' '}
+            <Link href='/starters' className='text-foreground underline-offset-4 hover:underline'>Starters →</Link>{' '}
+            Next.js and React + Vite templates with the stack already wired.
           </p>
         </BlurFade>
       </section>

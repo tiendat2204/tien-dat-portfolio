@@ -10,6 +10,7 @@ const GO_TO: Record<string, { href: string; label: string }> = {
   h: { href: '/', label: 'Home' },
   b: { href: '/blog', label: 'Blog' },
   u: { href: '/uses', label: 'Uses' },
+  s: { href: '/starters', label: 'Starters' },
 }
 
 const TAPS_TO_BURST = 5
