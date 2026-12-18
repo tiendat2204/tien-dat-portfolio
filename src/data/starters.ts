@@ -14,6 +14,8 @@ export type Starter = {
   port: number
   /** Offer a Vercel deploy button (Netlify is offered for all). */
   vercel?: boolean
+  /** Script StackBlitz starts. WebContainers cannot load Turbopack's native binding, so Next uses its webpack script. */
+  stackblitzScript?: string
   scripts: StarterScript[]
   env: StarterEnv[]
   stack: StarterTool[]
@@ -86,13 +88,13 @@ export function setupSteps (
   return [...get, ...lock, INSTALL[opts.pm], `cp .env.example ${starter.envFile}`, runScript(opts.pm, 'dev')]
 }
 
-export function starterLinks (starter: Pick<Starter, 'repo' | 'vercel'>) {
+export function starterLinks (starter: Pick<Starter, 'repo' | 'vercel' | 'stackblitzScript'>) {
   const url = `https://github.com/${GITHUB_USER}/${starter.repo}`
   return {
     github: url,
     template: `${url}/generate`,
     zip: `${url}/archive/refs/heads/main.zip`,
-    stackblitz: `https://stackblitz.com/github/${GITHUB_USER}/${starter.repo}?startScript=dev`,
+    stackblitz: `https://stackblitz.com/github/${GITHUB_USER}/${starter.repo}?startScript=${starter.stackblitzScript ?? 'dev'}`,
     netlify: `https://app.netlify.com/start/deploy?repository=${url}`,
     vercel: starter.vercel ? `https://vercel.com/new/clone?repository-url=${encodeURIComponent(url)}` : undefined,
   }
@@ -105,6 +107,7 @@ const NEXT_STARTER: Starter = {
   envFile: '.env.local',
   port: 3000,
   vercel: true,
+  stackblitzScript: 'dev:webpack',
   scripts: [
     { name: 'dev', note: 'Next dev server with Turbopack' },
     { name: 'build', note: 'Lint, then production build' },

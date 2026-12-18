@@ -51,3 +51,8 @@ test('parseFileOutline nests by indent and keeps notes', () => {
   })
   assert.equal(tree[1].id, 'README.md')
 })
+
+test('starterLinks starts the StackBlitz script the starter asks for', () => {
+  assert.match(starterLinks({ repo: 'r' }).stackblitz, /startScript=dev$/)
+  assert.match(starterLinks({ repo: 'r', stackblitzScript: 'dev:webpack' }).stackblitz, /startScript=dev:webpack$/)
+})
