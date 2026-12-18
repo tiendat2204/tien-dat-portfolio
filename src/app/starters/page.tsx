@@ -54,11 +54,11 @@ function ActionLinks ({ starter }: { starter: Starter }) {
   const links = starterLinks(starter)
   const img = (src: string, className = '') => <Image src={`/icons/skills/${src}`} alt='' width={14} height={14} className={`size-3.5 ${className}`} />
   const items = [
-    { label: 'Use template', href: links.template, icon: <LayoutTemplateIcon className='size-3.5 text-emerald-600 dark:text-emerald-400' /> },
+    { label: 'Use template', href: links.template, icon: <LayoutTemplateIcon className='size-3.5 text-muted-foreground' /> },
     { label: 'StackBlitz', href: links.stackblitz, icon: img('stackblitz.svg') },
     { label: 'Deploy Netlify', href: links.netlify, icon: img('netlify.svg') },
     ...(links.vercel ? [{ label: 'Deploy Vercel', href: links.vercel, icon: <>{img('vercel.svg', 'dark:hidden')}{img('vercel-dark.svg', 'hidden dark:block')}</> }] : []),
-    { label: 'ZIP', href: links.zip, icon: <DownloadIcon className='size-3.5 text-sky-600 dark:text-sky-400' /> },
+    { label: 'ZIP', href: links.zip, icon: <DownloadIcon className='size-3.5 text-muted-foreground' /> },
   ]
   return (
     // Two per row on phones, one even row on wider screens; -mb-px lets the last row share the list's bottom rule.
@@ -127,7 +127,7 @@ export default async function StartersPage () {
                 <span className='flex shrink-0 items-center gap-3'>
                   {meta && (
                     <span className='hidden items-center gap-1 tabular-nums sm:inline-flex'>
-                      updated {meta.pushedAt} · <StarIcon className='size-3 text-amber-500' /> {meta.stars}
+                      updated {meta.pushedAt} · <StarIcon className='size-3' /> {meta.stars}
                     </span>
                   )}
                   <Link href={links.github} target='_blank' rel='noopener noreferrer' className='inline-flex items-center gap-1 underline-offset-4 hover:text-foreground hover:underline'>
@@ -150,11 +150,11 @@ export default async function StartersPage () {
               <StarterGetIt starter={starter} />
 
               <div className='border-b'>
-                <SectionLabel icon={KeyRoundIcon} tone='amber' aside={<code className='text-[11px] text-muted-foreground'>{starter.envFile}</code>}>env</SectionLabel>
+                <SectionLabel icon={KeyRoundIcon} aside={<code className='text-[11px] text-muted-foreground'>{starter.envFile}</code>}>env</SectionLabel>
                 <ul className='divide-y divide-dashed'>
                   {starter.env.map((e) => (
                     <li key={e.key} className='flex flex-col gap-0.5 px-4 py-1.5 sm:flex-row sm:items-center sm:gap-3'>
-                      <code className='shrink-0 text-xs text-amber-700 dark:text-amber-300 sm:w-80'>{e.key}</code>
+                      <code className='shrink-0 text-xs sm:w-80'>{e.key}</code>
                       <span className='min-w-0 text-xs text-muted-foreground'>{e.note}</span>
                     </li>
                   ))}
@@ -162,7 +162,7 @@ export default async function StartersPage () {
               </div>
 
               <div className='border-b'>
-                <SectionLabel icon={LayersIcon} tone='violet'>stack</SectionLabel>
+                <SectionLabel icon={LayersIcon}>stack</SectionLabel>
                 <ul className='grid grid-cols-1 divide-y divide-dashed sm:grid-cols-2 sm:divide-y-0'>
                   {starter.stack.map((tool) => (
                     <li key={tool.name} className='flex items-center gap-2.5 px-4 py-1.5 text-sm sm:border-b sm:border-dashed sm:odd:border-r'>
@@ -175,7 +175,7 @@ export default async function StartersPage () {
               </div>
 
               <div>
-                <SectionLabel icon={FolderTreeIcon} tone='orange'>structure</SectionLabel>
+                <SectionLabel icon={FolderTreeIcon}>structure</SectionLabel>
                 <StarterTree files={starter.files} />
               </div>
             </section>

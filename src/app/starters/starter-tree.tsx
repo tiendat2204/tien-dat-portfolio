@@ -21,18 +21,18 @@ import {
 import { File, Folder, Tree } from '@/components/magicui/file-tree'
 import { parseFileOutline, type FileNode } from '@/data/starters'
 
-// One icon and colour per kind of file, so the tree reads at a glance.
+// One icon per kind of file, all in the muted tone, so the shape tells them apart without extra colour.
 function fileIcon (name: string) {
   const base = name.split('/').pop() ?? name
   const cls = 'size-4 shrink-0'
-  if (/\.(test|spec)\.tsx?$/.test(base)) return <FlaskConicalIcon className={`${cls} text-lime-600 dark:text-lime-400`} />
-  if (base.startsWith('.env')) return <KeyRoundIcon className={`${cls} text-amber-600 dark:text-amber-400`} />
-  if (base === 'Dockerfile' || base.startsWith('docker-compose') || base === 'nginx.conf') return <ContainerIcon className={`${cls} text-sky-600 dark:text-sky-400`} />
-  if (/\.ya?ml$/.test(base)) return <WorkflowIcon className={`${cls} text-rose-600 dark:text-rose-400`} />
-  if (/\.json$/.test(base)) return <BracesIcon className={`${cls} text-yellow-600 dark:text-yellow-400`} />
-  if (/\.css$/.test(base)) return <PaletteIcon className={`${cls} text-pink-600 dark:text-pink-400`} />
-  if (/\.config\.|\.mjs$/.test(base)) return <SettingsIcon className={`${cls} text-violet-600 dark:text-violet-400`} />
-  if (/\.tsx?$/.test(base)) return <FileCode2Icon className={`${cls} text-blue-600 dark:text-blue-400`} />
+  if (/\.(test|spec)\.tsx?$/.test(base)) return <FlaskConicalIcon className={`${cls} text-muted-foreground`} />
+  if (base.startsWith('.env')) return <KeyRoundIcon className={`${cls} text-muted-foreground`} />
+  if (base === 'Dockerfile' || base.startsWith('docker-compose') || base === 'nginx.conf') return <ContainerIcon className={`${cls} text-muted-foreground`} />
+  if (/\.ya?ml$/.test(base)) return <WorkflowIcon className={`${cls} text-muted-foreground`} />
+  if (/\.json$/.test(base)) return <BracesIcon className={`${cls} text-muted-foreground`} />
+  if (/\.css$/.test(base)) return <PaletteIcon className={`${cls} text-muted-foreground`} />
+  if (/\.config\.|\.mjs$/.test(base)) return <SettingsIcon className={`${cls} text-muted-foreground`} />
+  if (/\.tsx?$/.test(base)) return <FileCode2Icon className={`${cls} text-muted-foreground`} />
   if (/\.md$/.test(base)) return <FileTextIcon className={`${cls} text-muted-foreground`} />
   return <FileIcon className={`${cls} text-muted-foreground`} />
 }
@@ -87,8 +87,8 @@ export function StarterTree ({ files }: { files: string }) {
         key={String(expandAll)}
         initialExpandedItems={expanded}
         sort='none'
-        openIcon={<FolderOpenIcon className='size-4 shrink-0 text-amber-500' />}
-        closeIcon={<FolderIcon className='size-4 shrink-0 text-amber-500' />}
+        openIcon={<FolderOpenIcon className='size-4 shrink-0 text-muted-foreground' />}
+        closeIcon={<FolderIcon className='size-4 shrink-0 text-muted-foreground' />}
         aria-label='Project structure'
       >
         {renderNodes(nodes)}
