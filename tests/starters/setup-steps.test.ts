@@ -7,7 +7,7 @@ const next = { repo: 'next-structure-project', envFile: '.env.local' }
 test('setupSteps with pnpm + degit goes from nothing to the dev server', () => {
   assert.deepEqual(setupSteps(next, { name: 'shop', pm: 'pnpm', method: 'degit' }), [
     'pnpm dlx degit tiendat2204/next-structure-project shop',
-    'cd shop',
+    'cd ./shop',
     'pnpm install',
     'cp .env.example .env.local',
     'pnpm dev',
@@ -18,7 +18,7 @@ test('setupSteps drops the pnpm lockfile for other package managers', () => {
   const steps = setupSteps(next, { name: 'shop', pm: 'npm', method: 'clone' })
   assert.deepEqual(steps, [
     'git clone --depth 1 https://github.com/tiendat2204/next-structure-project.git shop',
-    'cd shop',
+    'cd ./shop',
     'rm -rf .git && git init',
     'rm pnpm-lock.yaml',
     'npm install',

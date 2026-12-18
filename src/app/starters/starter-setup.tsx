@@ -24,19 +24,25 @@ const PM_KEY = 'starters:pm'
 // The project name and package manager are chosen once, shared by every starter and remembered between visits.
 // localStorage is read through useSyncExternalStore: the server renders the defaults, the client swaps in saved values.
 const listeners = new Set<() => void>()
+// Fallback when storage is blocked (privacy modes throw on access): choices still work, just not across visits.
+const memory = new Map<string, string>()
+function read (key: string): string | null {
+  try { return localStorage.getItem(key) } catch { return memory.get(key) ?? null }
+}
 function subscribe (listener: () => void) {
   listeners.add(listener)
   window.addEventListener('storage', listener)
   return () => { listeners.delete(listener); window.removeEventListener('storage', listener) }
 }
 function save (key: string, value: string) {
-  localStorage.setItem(key, value)
+  memory.set(key, value)
+  try { localStorage.setItem(key, value) } catch {}
   listeners.forEach((l) => l())
 }
 
 export function SetupProvider ({ children }: { children: ReactNode }) {
-  const name = useSyncExternalStore(subscribe, () => localStorage.getItem(NAME_KEY) ?? 'my-app', () => 'my-app')
-  const savedPm = useSyncExternalStore(subscribe, () => localStorage.getItem(PM_KEY), () => null)
+  const name = useSyncExternalStore(subscribe, () => read(NAME_KEY) ?? 'my-app', () => 'my-app')
+  const savedPm = useSyncExternalStore(subscribe, () => read(PM_KEY), () => null)
   const pm: PackageManager = PACKAGE_MANAGERS.includes(savedPm as PackageManager) ? savedPm as PackageManager : 'pnpm'
 
   const setName = (v: string) => save(NAME_KEY, v)

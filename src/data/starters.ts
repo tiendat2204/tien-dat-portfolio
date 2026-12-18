@@ -52,10 +52,11 @@ export function setupSteps (
 ): string[] {
   const name = sanitizeProjectName(opts.name) || 'my-app'
   const slug = `${GITHUB_USER}/${starter.repo}`
+  // ./ keeps cd from following CDPATH into another folder, which matters before rm -rf .git.
   const get = {
-    degit: [`${DLX[opts.pm]} degit ${slug} ${name}`, `cd ${name}`],
-    template: [`gh repo create ${name} --template ${slug} --private --clone`, `cd ${name}`],
-    clone: [`git clone --depth 1 https://github.com/${slug}.git ${name}`, `cd ${name}`, 'rm -rf .git && git init'],
+    degit: [`${DLX[opts.pm]} degit ${slug} ${name}`, `cd ./${name}`],
+    template: [`gh repo create ${name} --template ${slug} --private --clone`, `cd ./${name}`],
+    clone: [`git clone --depth 1 https://github.com/${slug}.git ${name}`, `cd ./${name}`, 'rm -rf .git && git init'],
   }[opts.method]
   // The repos commit a pnpm lockfile; another package manager should resolve its own.
   const lock = opts.pm === 'pnpm' ? [] : ['rm pnpm-lock.yaml']
