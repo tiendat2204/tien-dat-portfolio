@@ -21,12 +21,14 @@ import { Caveat, Doto, IBM_Plex_Mono as IbmPlexMono } from 'next/font/google'
 
 const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' })
 // Self-hosted by next/font: no render-blocking request to fonts.googleapis.com. Plex needs the
-// Vietnamese subset for the blog posts.
+// Vietnamese subset for the blog posts. Not preloaded: 5 weights x 3 subsets would preload 15 files
+// on every page; without preload the browser fetches only the weights and unicode ranges in use.
 const plexMono = IbmPlexMono({
   subsets: ['latin', 'latin-ext', 'vietnamese'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-plex-mono',
   display: 'swap',
+  preload: false,
 })
 const doto = Doto({ subsets: ['latin'], variable: '--font-doto-face', display: 'swap' })
 
