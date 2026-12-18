@@ -4,6 +4,7 @@ import { Command } from 'cmdk'
 import {
   ArrowRightIcon,
   BlocksIcon,
+  BoxesIcon,
   CopyIcon,
   CpuIcon,
   DownloadIcon,
@@ -153,6 +154,10 @@ export function CommandMenu ({ posts, components }: { posts: CommandLink[]; comp
                 <Command.Item value='uses ai workflow tools setup claude codex' onSelect={() => run(() => router.push('/uses'))} className={itemClass}>
                   <CpuIcon className='size-4' />
                   Uses: how I work with AI
+                </Command.Item>
+                <Command.Item value='starters templates boilerplate next react vite clone' onSelect={() => run(() => router.push('/starters'))} className={itemClass}>
+                  <BoxesIcon className='size-4' />
+                  Starters: clone a project template
                 </Command.Item>
                 <Command.Item value='download resume cv pdf' onSelect={() => run(() => window.open('/TrieuTienDatCV.pdf', '_blank'))} className={itemClass}>
                   <DownloadIcon className='size-4' />

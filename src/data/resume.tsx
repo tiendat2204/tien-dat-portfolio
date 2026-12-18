@@ -919,6 +919,7 @@ export const DATA = {
       { name: 'Education', href: '/#education' },
       { name: 'Awards', href: '/#awards' },
       { name: 'Uses', href: '/uses' },
+      { name: 'Starters', href: '/starters' },
     ],
     legalLinks: [
       { name: 'Privacy Policy', href: '/privacy' },
