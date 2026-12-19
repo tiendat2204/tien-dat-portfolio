@@ -1,6 +1,4 @@
-'use client'
-
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 type ShellPromptProps = {
   command: string
@@ -12,33 +10,17 @@ type ShellPromptProps = {
   className?: string
 }
 
-const REDUCED = '(prefers-reduced-motion: reduce)'
-const subscribeReduced = (onChange: () => void) => {
-  const query = window.matchMedia(REDUCED)
-  query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
-}
-const reducedNow = () => window.matchMedia(REDUCED).matches
-
 // A zsh prompt in the oh-my-zsh "robbyrussell" look (green arrow, cyan directory) that types its command, then
-// prints the output below it and leaves a fresh prompt with a blinking block cursor. With reduced motion, or before
-// scripts run, the finished state is what a reader gets.
-export function ShellPrompt ({ command, dir = '~', children, speed = 90, className }: ShellPromptProps) {
-  const reduced = useSyncExternalStore(subscribeReduced, reducedNow, () => false)
-  const [step, setStep] = useState(0)
-  const typed = reduced ? command.length : step
-  const done = typed >= command.length
-
-  useEffect(() => {
-    if (reduced) return
-    let timer: ReturnType<typeof setTimeout>
-    const advance = (index: number) => {
-      setStep(index)
-      if (index < command.length) timer = setTimeout(() => advance(index + 1), speed + (index % 3) * 18)
-    }
-    timer = setTimeout(() => advance(1), 650)
-    return () => clearTimeout(timer)
-  }, [command, speed, reduced])
+// prints the output below it and leaves a fresh prompt with a blinking block cursor.
+//
+// The typing is pure CSS (globals.css, .shell-*), so it starts at first paint instead of after hydration. The output
+// is usually the page's largest text block, so waiting for JS used to push LCP past 7s on a slow phone. With reduced
+// motion the finished state is what a reader gets.
+export function ShellPrompt ({ command, dir = '~', children, speed = 70, className }: ShellPromptProps) {
+  const style = {
+    '--shell-n': command.length,
+    '--shell-type': `${command.length * speed}ms`,
+  } as CSSProperties
 
   const prompt = (
     <>
@@ -46,21 +28,20 @@ export function ShellPrompt ({ command, dir = '~', children, speed = 90, classNa
       <span className='ml-2 text-cyan-600 dark:text-cyan-400'>{dir}</span>
     </>
   )
-  const cursor = <span aria-hidden='true' className='ml-px inline-block h-[1.05em] w-[0.55em] translate-y-[0.15em] bg-foreground motion-safe:animate-pulse' />
+  const cursor = <span className='ml-px inline-block h-[1.05em] w-[0.55em] translate-y-[0.15em] bg-foreground motion-safe:animate-pulse' />
 
   return (
-    <div className={`font-ibm ${className ?? ''}`}>
+    <div className={`font-ibm ${className ?? ''}`} style={style}>
       <p data-jsx={`<ShellPrompt command="${command}">`} className='whitespace-nowrap text-xs sm:text-sm'>
         {prompt}
-        <span aria-hidden='true' className='ml-2'>{command.slice(0, typed)}</span>
-        <span className='sr-only'>{done ? '' : command}</span>
-        {!done && cursor}
+        <span className='shell-typed ml-2'>{command}</span>
+        <span aria-hidden='true' className='shell-typing-cursor'>{cursor}</span>
       </p>
-      <div className='shell-output' data-shown={done ? '' : undefined}>
+      <div className='shell-output'>
         {children}
         <p data-jsx='</ShellPrompt>' className='whitespace-nowrap text-xs sm:text-sm'>
           {prompt}
-          {done && cursor}
+          <span aria-hidden='true'>{cursor}</span>
         </p>
       </div>
     </div>

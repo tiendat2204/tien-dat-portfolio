@@ -18,8 +18,8 @@ export const DATA = {
   summary:
     'I am a fullstack developer whose strongest side is the frontend. For 2+ years I have built data-heavy web apps with React, Next.js, TypeScript, TanStack Query and Table, and complex validated forms, plus mobile apps with React Native and Flutter. On the backend I work with Node.js (NestJS, Express), Django, PostgreSQL and MySQL, so I can own a feature from the API to the UI. I care about fast, accessible interfaces and tested code.',
   avatarUrl: '/me-avatar.webp',
-  avatarLineArtUrl: '/me-lineart.svg?v=12',
-  avatarLineArtDarkUrl: '/me-lineart-dark.svg?v=4',
+  avatarLineArtUrl: '/me-lineart.webp',
+  avatarLineArtDarkUrl: '/me-lineart-dark.webp',
   skills: {
     // Grouped like the CV. Icons live in /public/icons; `iconDark` is used in dark mode when set.
     languages: [

@@ -246,16 +246,43 @@
     margin-right: -50vw;
     width: 100vw;
   }
+  /* ShellPrompt: type the command, hide the typing cursor, then fade the output in. CSS only, so it runs from first
+     paint; --shell-n (characters) and --shell-type (duration) come from the component. */
+  .shell-typed {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+    width: 0;
+    animation: shell-type var(--shell-type) steps(var(--shell-n), end) 0.3s forwards;
+  }
+  .shell-typing-cursor {
+    animation: shell-hide 0s linear calc(0.3s + var(--shell-type)) forwards;
+  }
   .shell-output {
     opacity: 0;
+    animation: shell-show 0.25s ease-out calc(0.3s + var(--shell-type)) forwards;
   }
-  .shell-output[data-shown] {
-    opacity: 1;
-    transition: opacity 0.25s ease-out;
+  @keyframes shell-type {
+    to { width: calc(var(--shell-n) * 1ch); }
   }
-  @media (scripting: none), (prefers-reduced-motion: reduce) {
+  @keyframes shell-hide {
+    to { visibility: hidden; width: 0; }
+  }
+  @keyframes shell-show {
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shell-typed {
+      width: auto;
+      animation: none;
+    }
+    .shell-typing-cursor {
+      display: none;
+    }
     .shell-output {
       opacity: 1;
+      animation: none;
     }
   }
   .signature {
