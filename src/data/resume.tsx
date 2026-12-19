@@ -14,12 +14,12 @@ export const DATA = {
   locationLink:
     'https://www.google.com/maps/search/?api=1&query=106%2F02%2F07+Quang+Trung,+Go+Vap,+Ho+Chi+Minh+City,+Vietnam',
   description:
-    'Fullstack developer with a strong focus on frontend development and a passion for building scalable, user-centric web applications. I have experience in React, Next.js, Typescript, Node.js, Python, and more. I love to build products that solve real-world problems and help people achieve their goals.',
+    'Fullstack developer, strongest on the frontend. 2+ years building web apps with React, Next.js and TypeScript, mobile apps with React Native and Flutter, and the Node.js and Django APIs behind them.',
   summary:
-    'I am a fullstack developer with a strong focus on frontend development and a passion for building scalable, user-centric web applications. I have experience in React, Next.js, Typescript, Node.js, Python, and more. I love to build products that solve real-world problems and help people achieve their goals. I am always looking for new challenges and opportunities to learn and grow.',
+    'I am a fullstack developer whose strongest side is the frontend. For 2+ years I have built data-heavy web apps with React, Next.js, TypeScript, TanStack Query and Table, and complex validated forms, plus mobile apps with React Native and Flutter. On the backend I work with Node.js (NestJS, Express), Django, PostgreSQL and MySQL, so I can own a feature from the API to the UI. I care about fast, accessible interfaces and tested code.',
   avatarUrl: '/me-avatar.webp',
-  avatarLineArtUrl: '/me-lineart.svg?v=11',
-  avatarLineArtDarkUrl: '/me-lineart-dark.svg?v=3',
+  avatarLineArtUrl: '/me-lineart.svg?v=12',
+  avatarLineArtDarkUrl: '/me-lineart-dark.svg?v=4',
   skills: {
     // Grouped like the CV. Icons live in /public/icons; `iconDark` is used in dark mode when set.
     languages: [

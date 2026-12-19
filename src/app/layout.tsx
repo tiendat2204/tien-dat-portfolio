@@ -135,6 +135,8 @@ export default async function RootLayout ({
             __html: JSON.stringify(getWebSiteJsonLd()).replace(/</g, '\\u003c'),
           }}
         />
+        {/* Umami's script sends events to gateway.umami.is; open that connection early. */}
+        {UMAMI_WEBSITE_ID && <link rel='preconnect' href='https://gateway.umami.is' crossOrigin='anonymous' />}
       </head>
 
       <body

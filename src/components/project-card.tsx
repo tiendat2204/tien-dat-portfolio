@@ -9,6 +9,7 @@ import React from 'react'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { SkillBadge } from '@/app/section/skills-section'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { thumb } from '@/lib/thumb'
 
 const BLUR_FADE_DELAY = 0.1
 
@@ -71,7 +72,7 @@ export function ProjectCard ({
               isExpanded ? 'ring-2 ring-primary/80 ring-offset-1' : 'ring-0'
             )}
           >
-            <AvatarImage src={image} alt={`${title} logo`} className={cn(invertInLight && 'invert dark:invert-0')} />
+            <AvatarImage src={thumb(image)} alt={`${title} logo`} className={cn(invertInLight && 'invert dark:invert-0')} />
             <AvatarFallback>{title.charAt(0)}</AvatarFallback>
           </Avatar>
         </div>

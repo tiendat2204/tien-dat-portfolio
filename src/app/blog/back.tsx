@@ -2,20 +2,39 @@
 
 import { ArrowLeftIcon } from 'lucide-react'
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 
 import { Button } from '@/components/ui/button'
 
+type BackProps = { href?: string; label?: string }
+
 // href/label override the default: Home, or Components when arriving with utm_source=components.
-export function Back ({ href, label }: { href?: string; label?: string }) {
+// useSearchParams() renders nothing on the server, so the link used to pop in after hydration and
+// shift the page (CLS). Render it statically when both props are given, and otherwise show the
+// default link as the Suspense fallback so the server HTML already has the same box.
+export function Back ({ href, label }: BackProps) {
+  if (href && label) return <BackLink target={href} text={label} />
+  return (
+    <Suspense fallback={<BackLink target={href ?? '/'} text={label ?? 'Home'} />}>
+      <BackFromParams href={href} label={label} />
+    </Suspense>
+  )
+}
+
+function BackFromParams ({ href, label }: BackProps) {
   const searchParams = useSearchParams()
+  const isComponents = searchParams.get('utm_source') === 'components'
+  return (
+    <BackLink
+      target={href ?? (isComponents ? '/components' : '/')}
+      text={label ?? (isComponents ? 'Components' : 'Home')}
+    />
+  )
+}
 
-  const source = searchParams.get('utm_source')
-  const isComponents = source === 'components'
-  const target = href ?? (isComponents ? '/components' : '/')
-  const text = label ?? (isComponents ? 'Components' : 'Home')
-
+function BackLink ({ target, text }: { target: string; text: string }) {
   return (
     <Button
       className='px-0 text-muted-foreground gap-2 relative hover:no-underline group hover:text-foreground transition-colors duration-300'

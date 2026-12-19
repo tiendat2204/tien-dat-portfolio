@@ -2,6 +2,7 @@ import React from 'react'
 import { DATA } from '@/data/resume'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { thumb } from '@/lib/thumb'
 import { ResumeCard } from '@/components/resume-card'
 import Link from 'next/link'
 const BLUR_FADE_DELAY = 0.04
@@ -28,7 +29,7 @@ const WorkSection = () => {
                   <Link href={company.href} target='_blank' rel='noopener noreferrer'>
                     <Avatar className='border size-12 m-auto bg-muted-background dark:bg-foreground '>
                       <AvatarImage
-                        src={company.logoUrl}
+                        src={thumb(company.logoUrl, 128)}
                         alt={company.company}
                         className='object-contain'
                       />

@@ -7,7 +7,8 @@ import { componentStatsLine, type StatsCounts } from '@/lib/stats'
 import type { Post } from '@/types/blog'
 
 // One row per open-source component; shared by the homepage section and /components.
-export function ComponentList ({ components, delay, counts }: { components: Post[]; delay: number; counts?: StatsCounts | null }) {
+// headingLevel: h3 under a homepage section head, h2 directly under the /components h1.
+export function ComponentList ({ components, delay, counts, headingLevel: Heading = 'h3' }: { components: Post[]; delay: number; counts?: StatsCounts | null; headingLevel?: 'h2' | 'h3' }) {
   return (
     <ul className='divide-y divide-dashed font-ibm'>
       {components.map((component, index) => (
@@ -29,7 +30,7 @@ export function ComponentList ({ components, delay, counts }: { components: Post
             )}
             <div className='min-w-0 flex-1'>
               <div className='flex items-center gap-2'>
-                <h3 className='truncate text-sm font-semibold'>{component.metadata.title}</h3>
+                <Heading className='truncate text-sm font-semibold'>{component.metadata.title}</Heading>
                 {component.metadata.new && (
                   <Badge variant='default' className='h-4.5 px-1.5 text-[10px]'>NEW</Badge>
                 )}
