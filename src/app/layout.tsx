@@ -20,15 +20,18 @@ import { getGitHubStars } from '@/data/github-stars'
 import { Caveat, Doto, IBM_Plex_Mono as IbmPlexMono } from 'next/font/google'
 
 const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' })
-// Self-hosted by next/font: no render-blocking request to fonts.googleapis.com. Plex needs the
-// Vietnamese subset for the blog posts. Not preloaded: 5 weights x 3 subsets would preload 15 files
-// on every page; without preload the browser fetches only the weights and unicode ranges in use.
+// Self-hosted by next/font: no render-blocking request to fonts.googleapis.com. Only the latin
+// files are preloaded (`subsets` picks what to preload); the latin-ext and Vietnamese faces stay in
+// the CSS and load by unicode-range when a blog post needs them. The fallback is a monospace font:
+// next/font's default fallback is Arial, whose proportional widths re-wrapped the About text when
+// Plex swapped in (CLS ~0.04 on desktop).
 const plexMono = IbmPlexMono({
-  subsets: ['latin', 'latin-ext', 'vietnamese'],
+  subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-plex-mono',
   display: 'swap',
-  preload: false,
+  adjustFontFallback: false,
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
 })
 const doto = Doto({ subsets: ['latin'], variable: '--font-doto-face', display: 'swap' })
 

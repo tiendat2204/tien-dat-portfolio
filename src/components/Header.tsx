@@ -118,7 +118,7 @@ export function Header ({ stars }: { stars: number | null }) {
               </Link>
             ))}
           </div>
-          <Separator orientation='vertical' className='h-10' />
+          <Separator orientation='vertical' className='h-14' />
           <button
             type='button'
             onClick={openCommandMenu}
@@ -128,9 +128,9 @@ export function Header ({ stars }: { stars: number | null }) {
             <SearchIcon className='size-3.5' />
             <kbd className='font-ibm'>⌘K</kbd>
           </button>
-          <Separator orientation='vertical' className='h-10' />
+          <Separator orientation='vertical' className='h-14' />
           <GitHubStars stars={stars} />
-          <Separator orientation='vertical' className='h-10' />
+          <Separator orientation='vertical' className='h-14' />
           <ModeToggle />
         </div>
 
