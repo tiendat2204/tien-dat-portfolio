@@ -2,7 +2,7 @@
 
 import { Card, CardHeader } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { motion } from 'framer-motion'
+import { m } from 'motion/react'
 import { ChevronRightIcon } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
@@ -122,7 +122,7 @@ export function ProjectCard ({
             )}
           </CardHeader>
           {positions[0]?.description && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, height: 0 }}
               animate={{
                 opacity: isExpanded ? 1 : 0,
@@ -134,7 +134,7 @@ export function ProjectCard ({
               }}
               className='text-xs sm:text-sm px-4'
             >
-              <motion.ul
+              <m.ul
                 className={cn('list-disc space-y-2 pl-4', isExpanded ? 'pt-4' : '')}
                 transition={{
                   duration: 0.4,
@@ -147,7 +147,7 @@ export function ProjectCard ({
                                         {item}
                                       </li>
                                     ))}
-              </motion.ul>
+              </m.ul>
 
               {positions[0]?.technologies && positions[0].technologies.length > 0 && (
                 <div className='mt-4 flex flex-wrap gap-2'>
@@ -166,7 +166,7 @@ export function ProjectCard ({
                   ))}
                 </div>
               )}
-            </motion.div>
+            </m.div>
           )}
         </div>
       </Card>

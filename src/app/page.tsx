@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { AgentSwarmLazy } from '@/components/agent-swarm-lazy'
 import { AwardCard } from '@/components/AwardCard'
-import BlurFadeText from '@/components/magicui/blur-fade-text'
+import type { CSSProperties } from 'react'
 import { ShellPrompt } from '@/components/shell-prompt'
 import { ProjectCard } from '@/components/project-card'
 import { ResumeCard } from '@/components/resume-card'
@@ -134,21 +134,14 @@ export default async function Page () {
               </div>
 
               <div className='flex items-center justify-between border-y'>
-                <BlurFadeText
-                  delay={BLUR_FADE_DELAY}
-                  className='truncate text-2xl font-extrabold tracking-tight sm:text-3xl font-doto px-3 sm:px-4'
-                  yOffset={0}
-                  text={DATA.name}
-                  as='h1'
-                />
+                <h1 className='hero-fade truncate text-2xl font-extrabold tracking-tight sm:text-3xl font-doto px-3 sm:px-4'>
+                  {DATA.name}
+                </h1>
                 <div className='size-6 shrink-0 mr-3 sm:mr-4'>
                   <Icons.Logo />
                 </div>
               </div>
-              <BlurFade
-                delay={BLUR_FADE_DELAY}
-                className='bg-lines-pattern-light dark:bg-lines-pattern size-full'
-              >
+              <div className='hero-fade bg-lines-pattern-light dark:bg-lines-pattern size-full'>
                 <TextLoop className='block w-full overflow-hidden' transition={{ duration: 0.8 }} interval={4}>
                   {[DATA.contact.email, DATA.contact.tel].map((text) => (
                     <span
@@ -159,7 +152,7 @@ export default async function Page () {
                     </span>
                   ))}
                 </TextLoop>
-              </BlurFade>
+              </div>
             </div>
           </div>
         </div>
@@ -167,9 +160,9 @@ export default async function Page () {
 
       <section id='about' className='relative  screen-line-after  border-x'>
         <div className='border-b'>
-          <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
+          <div className='hero-fade' style={{ '--hero-delay': '0.1s' } as CSSProperties}>
             <SectionHead index={1} total={10} title='About' />
-          </BlurFade>
+          </div>
         </div>
 
         <div className='p-4'>

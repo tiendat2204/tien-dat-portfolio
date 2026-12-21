@@ -7,7 +7,7 @@ import type {
 } from 'motion/react'
 import {
   AnimatePresence,
-  motion,
+  m,
   useInView
 } from 'motion/react'
 import { useRef } from 'react'
@@ -63,7 +63,7 @@ export function BlurFade ({
     },
   }
   const combinedVariants = variant || defaultVariants
-  const Tag = as === 'li' ? motion.li : motion.div
+  const Tag = as === 'li' ? m.li : m.div
   return (
     <AnimatePresence>
       <Tag

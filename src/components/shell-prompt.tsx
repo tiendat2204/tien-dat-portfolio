@@ -16,7 +16,7 @@ type ShellPromptProps = {
 // The typing is pure CSS (globals.css, .shell-*), so it starts at first paint instead of after hydration. The output
 // is usually the page's largest text block, so waiting for JS used to push LCP past 7s on a slow phone. With reduced
 // motion the finished state is what a reader gets.
-export function ShellPrompt ({ command, dir = '~', children, speed = 70, className }: ShellPromptProps) {
+export function ShellPrompt ({ command, dir = '~', children, speed = 25, className }: ShellPromptProps) {
   const style = {
     '--shell-n': command.length,
     '--shell-type': `${command.length * speed}ms`,

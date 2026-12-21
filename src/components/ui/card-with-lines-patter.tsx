@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { motion } from "framer-motion"
+import { m } from "motion/react"
 
 interface LinesPatternCardProps {
     children: React.ReactNode
@@ -15,7 +15,7 @@ export function LinesPatternCard({
                                      gradientClassName
                                  }: LinesPatternCardProps) {
     return (
-        <motion.div
+        <m.div
             className={cn(
                 "border w-full rounded-md overflow-hidden",
                 "bg-background",
@@ -40,7 +40,7 @@ export function LinesPatternCard({
                     {children}
                 </div>
             </div>
-        </motion.div>
+        </m.div>
     )
 }
 

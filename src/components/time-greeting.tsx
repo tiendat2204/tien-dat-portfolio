@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import { useEffect, useId, useState } from 'react'
 
 import { cn } from '@/lib/utils'
@@ -58,16 +58,16 @@ function MorningIcon (props: IconProps) {
         </clipPath>
       </defs>
       <g clipPath={`url(#${clipId})`}>
-        <motion.path
+        <m.path
           d='M11 29a9 9 0 0 1 18 0'
           initial={props.still ? false : { y: 10 }}
           animate={props.play ? { y: 0 } : undefined}
           transition={{ delay: ICON_DELAY, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         />
       </g>
-      <motion.path d='M4 29.5c4-.6 8 .5 12 0s8-.6 12 0 6 .4 8 0' {...draw(props, 0, 0.5)} />
+      <m.path d='M4 29.5c4-.6 8 .5 12 0s8-.6 12 0 6 .4 8 0' {...draw(props, 0, 0.5)} />
       {SUNRISE_RAYS.map((d, i) => (
-        <motion.path key={d} d={d} {...draw(props, 0.7 + i * 0.08, 0.25)} />
+        <m.path key={d} d={d} {...draw(props, 0.7 + i * 0.08, 0.25)} />
       ))}
     </svg>
   )
@@ -83,17 +83,17 @@ const SUN_RAYS = Array.from({ length: 8 }, (_, i) => {
 function AfternoonIcon (props: IconProps) {
   return (
     <svg {...SVG_PROPS} className={`${props.className ?? 'size-10'} shrink-0 text-amber-500 dark:text-yellow-400`}>
-      <motion.path d='M20 13a7 7 0 1 1 0 14a7 7 0 1 1 0-14z' {...draw(props, 0, 0.7)} />
-      <motion.g
+      <m.path d='M20 13a7 7 0 1 1 0 14a7 7 0 1 1 0-14z' {...draw(props, 0, 0.7)} />
+      <m.g
         // Motion uses fill-box origins on SVG; the rays' box is centred on the sun.
         style={{ originX: 0.5, originY: 0.5 }}
         animate={props.play && !props.still ? { rotate: 360 } : undefined}
         transition={{ delay: ICON_DELAY + 1.4, duration: 24, ease: 'linear', repeat: Infinity }}
       >
         {SUN_RAYS.map((d, i) => (
-          <motion.path key={d} d={d} {...draw(props, 0.5 + i * 0.07, 0.2)} />
+          <m.path key={d} d={d} {...draw(props, 0.5 + i * 0.07, 0.2)} />
         ))}
-      </motion.g>
+      </m.g>
     </svg>
   )
 }
@@ -108,7 +108,7 @@ function EveningIcon (props: IconProps) {
         </clipPath>
       </defs>
       <g clipPath={`url(#${clipId})`}>
-        <motion.circle
+        <m.circle
           cx='20'
           cy='22'
           r='8'
@@ -117,9 +117,9 @@ function EveningIcon (props: IconProps) {
           transition={{ delay: ICON_DELAY, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         />
       </g>
-      <motion.path d='M4 25.5c5-.5 9 .4 16 0s11-.5 16 0' {...draw(props, 0.1, 0.5)} />
-      <motion.path d='M9 30.5c2-1 4 1 6 0s4 1 6 0 4 1 6 0' {...draw(props, 0.5, 0.4)} />
-      <motion.path d='M14 35c2-1 4 1 6 0s4 1 6 0' {...draw(props, 0.7, 0.35)} />
+      <m.path d='M4 25.5c5-.5 9 .4 16 0s11-.5 16 0' {...draw(props, 0.1, 0.5)} />
+      <m.path d='M9 30.5c2-1 4 1 6 0s4 1 6 0 4 1 6 0' {...draw(props, 0.5, 0.4)} />
+      <m.path d='M14 35c2-1 4 1 6 0s4 1 6 0' {...draw(props, 0.7, 0.35)} />
     </svg>
   )
 }
@@ -133,12 +133,12 @@ const STARS = [
 function NightIcon (props: IconProps) {
   return (
     <svg {...SVG_PROPS} className={`${props.className ?? 'size-10'} shrink-0 text-indigo-400`}>
-      <motion.path
+      <m.path
         d='M21 8A12.5 12.5 0 1 0 31 29a10 10 0 0 1-10-21z'
         {...draw(props, 0, 0.9)}
       />
       {STARS.map(({ x, y, s, delay }) => (
-        <motion.path
+        <m.path
           key={`${x}-${y}`}
           // Four-point sparkle: concave edges pulled toward the centre.
           d={`M${x} ${y - 2 * s}Q${x + 0.45 * s} ${y - 0.45 * s} ${x + 2 * s} ${y}Q${x + 0.45 * s} ${y + 0.45 * s} ${x} ${y + 2 * s}Q${x - 0.45 * s} ${y + 0.45 * s} ${x - 2 * s} ${y}Q${x - 0.45 * s} ${y - 0.45 * s} ${x} ${y - 2 * s}z`}
@@ -189,7 +189,7 @@ export function HeroGreeting ({ className }: { className?: string }) {
 
   return (
     <div aria-hidden className={cn('flex h-8 items-center gap-1.5', className)}>
-      <motion.span
+      <m.span
         key={period}
         className='whitespace-nowrap font-caveat text-xl leading-none text-foreground sm:text-2xl'
         initial={still ? false : { clipPath: 'inset(0 100% 0 0)', opacity: 0.4 }}
@@ -197,7 +197,7 @@ export function HeroGreeting ({ className }: { className?: string }) {
         transition={{ delay: 0.4, duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
       >
         {GREETINGS[period]}
-      </motion.span>
+      </m.span>
       <Icon key={`${period}-icon`} play still={still} className='size-6 sm:size-7' />
     </div>
   )

@@ -44,7 +44,6 @@
     "cmdk": "1.1.1",
     "date-fns": "^4.1.0",
     "dayjs": "^1.11.13",
-    "framer-motion": "^11.18.2",
     "fumadocs-core": "^15.5.1",
     "gray-matter": "^4.0.3",
     "gsap": "^3.15.0",

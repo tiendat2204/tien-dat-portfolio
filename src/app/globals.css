@@ -246,6 +246,17 @@
     margin-right: -50vw;
     width: 100vw;
   }
+  /* Above-the-fold blur fade in CSS, so it runs from first paint instead of waiting for motion to hydrate. */
+  .hero-fade {
+    animation: hero-fade 0.4s ease-out var(--hero-delay, 0s) both;
+  }
+  @keyframes hero-fade {
+    from { opacity: 0; filter: blur(6px); }
+    to { opacity: 1; filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-fade { animation: none; }
+  }
   /* ShellPrompt: type the command, hide the typing cursor, then fade the output in. CSS only, so it runs from first
      paint; --shell-n (characters) and --shell-type (duration) come from the component. */
   .shell-typed {
@@ -254,14 +265,14 @@
     vertical-align: bottom;
     white-space: nowrap;
     width: 0;
-    animation: shell-type var(--shell-type) steps(var(--shell-n), end) 0.3s forwards;
+    animation: shell-type var(--shell-type) steps(var(--shell-n), end) forwards;
   }
   .shell-typing-cursor {
-    animation: shell-hide 0s linear calc(0.3s + var(--shell-type)) forwards;
+    animation: shell-hide 0s linear var(--shell-type) forwards;
   }
   .shell-output {
     opacity: 0;
-    animation: shell-show 0.25s ease-out calc(0.3s + var(--shell-type)) forwards;
+    animation: shell-show 0.15s ease-out var(--shell-type) forwards;
   }
   @keyframes shell-type {
     to { width: calc(var(--shell-n) * 1ch); }

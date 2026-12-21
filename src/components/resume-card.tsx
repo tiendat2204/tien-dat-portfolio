@@ -3,7 +3,7 @@
 import { Badge } from '@/components/ui/badge'
 import { Card, CardHeader } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { motion } from 'framer-motion'
+import { m } from 'motion/react'
 import { ChevronRightIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import React from 'react'
@@ -107,7 +107,7 @@ export const ResumeCard = ({
             {subtitle && <div className='font-sans text-[11px] sm:text-xs mt-1'>{subtitle}</div>}
           </CardHeader>
           {description && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, height: 0 }}
               animate={{
                 opacity: isExpanded ? 1 : 0,
@@ -119,7 +119,7 @@ export const ResumeCard = ({
               }}
               className='text-xs px-2 sm:px-4'
             >
-              <motion.ul
+              <m.ul
                 className={cn('list-disc space-y-1 sm:space-y-2 pl-3 sm:pl-4', isExpanded ? 'pt-2 sm:pt-4' : '')}
                 transition={{
                   duration: 0.4,
@@ -131,7 +131,7 @@ export const ResumeCard = ({
                     {item}
                   </li>
                 ))}
-              </motion.ul>
+              </m.ul>
               {items.length > DESCRIPTION_LIMIT && (
                 <button
                   type='button'
@@ -162,7 +162,7 @@ export const ResumeCard = ({
                   ))}
                 </div>
               )}
-            </motion.div>
+            </m.div>
           )}
         </div>
       </Card>

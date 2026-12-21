@@ -11,11 +11,9 @@ import { ArrowRightIcon, DownloadIcon, SearchIcon } from 'lucide-react'
 import { Separator } from '@/components/ui/separator'
 import { useScroll } from '@/hooks/use-scroll'
 import { MenuToggleIcon } from './ui/menu-toggle-icon'
-import BlurFadeText from './magicui/blur-fade-text'
-import { BLUR_FADE_DELAY } from '@/data/config'
 import { Icon } from './Icon'
 import { useLenis } from 'lenis/react'
-import { openCommandMenu } from './command-menu'
+import { openCommandMenu } from './command-menu-events'
 import { GitHubStars } from './github-stars'
 import { sectionHref } from '@/lib/nav'
 
@@ -94,12 +92,7 @@ export function Header ({ stars }: { stars: number | null }) {
               'size-10 dark:hover:bg-transparent  hover:bg-transparent'
             )}
           >
-            <BlurFadeText
-              delay={BLUR_FADE_DELAY}
-              className='text-4xl  font-extrabold  tracking-normal sm:text-4xl font-doto ml-8'
-              yOffset={0}
-              text='TTD'
-            />
+            <span className='hero-fade inline-block text-4xl font-extrabold tracking-normal sm:text-4xl font-doto ml-8'>TTD</span>
 
           </Link>
         </div>
@@ -143,12 +136,7 @@ export function Header ({ stars }: { stars: number | null }) {
             'size-10 hover:bg-transparent md:hidden'
           )}
         >
-          <BlurFadeText
-            delay={BLUR_FADE_DELAY}
-            className='text-3xl   font-extrabold  tracking-normal sm:text-4xl font-doto ml-8'
-            yOffset={0}
-            text='TTD'
-          />
+          <span className='hero-fade inline-block text-3xl font-extrabold tracking-normal sm:text-4xl font-doto ml-8'>TTD</span>
 
         </Link>
         <div className='flex items-center gap-2 justify-center md:hidden'>

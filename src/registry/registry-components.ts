@@ -26,7 +26,7 @@ export const components: Registry['items'] = [
   {
     name: 'dynamic-color-extraction',
     type: 'registry:component',
-    dependencies: ['framer-motion'],
+    dependencies: ['motion'],
     files: [
       {
         path: 'DynamicColorExtraction/ProductCardClient.tsx',

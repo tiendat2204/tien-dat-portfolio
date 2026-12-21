@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, ReactNode, useMemo } from "react";
-import { motion, AnimatePresence, Transition } from "motion/react";
+import { m, AnimatePresence, Transition } from "motion/react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +34,7 @@ function CircleProgress({ percentage }: { percentage: number }) {
   return (
     <svg width={size} height={size} className="-rotate-90 shrink-0">
       <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="hsl(var(--muted))" strokeWidth={strokeWidth} />
-      <motion.circle
+      <m.circle
         cx={size / 2}
         cy={size / 2}
         r={radius}
@@ -169,7 +169,7 @@ export function DynamicIslandTOC({
       {/* Backdrop Blur Overlay */}
       <AnimatePresence>
         {isExpanded && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -181,13 +181,13 @@ export function DynamicIslandTOC({
       </AnimatePresence>
 
       {/* Dynamic Island Wrapper */}
-      <motion.div
+      <m.div
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
         className="fixed bottom-[30px] left-1/2 z-[9999] flex -translate-x-1/2 flex-col items-center"
       >
-        <motion.div
+        <m.div
           onClick={() => {
             if (!isExpanded) setIsExpanded(true);
           }}
@@ -201,7 +201,7 @@ export function DynamicIslandTOC({
           className="relative overflow-hidden border border-foreground/10 bg-background text-foreground shadow-2xl"
         >
           {/* CLOSED PILL CONTENT */}
-          <motion.div
+          <m.div
             initial={false}
             animate={{
               opacity: isExpanded ? 0 : 1,
@@ -215,7 +215,7 @@ export function DynamicIslandTOC({
 
             <div className="relative flex h-full flex-1 items-center overflow-hidden text-left">
               <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
+                <m.span
                   key={activeId || "empty"}
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -224,15 +224,15 @@ export function DynamicIslandTOC({
                   className="block w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium text-foreground"
                 >
                   {activeHeading?.text || "Contents"}
-                </motion.span>
+                </m.span>
               </AnimatePresence>
             </div>
 
             <CircleProgress percentage={progress} />
-          </motion.div>
+          </m.div>
 
           {/* EXPANDED MENU CONTENT */}
-          <motion.div
+          <m.div
             initial={false}
             animate={{
               opacity: isExpanded ? 1 : 0,
@@ -291,7 +291,7 @@ export function DynamicIslandTOC({
                         {h.text}
                       </span>
 
-                      <motion.div
+                      <m.div
                         initial={false}
                         animate={{ scale: isActive ? 1 : 0, opacity: isActive ? 1 : 0 }}
                         transition={{ duration: 0.3, ease: "easeOut" }}
@@ -302,9 +302,9 @@ export function DynamicIslandTOC({
                 })}
               </div>
             </div>
-          </motion.div>
-        </motion.div>
-      </motion.div>
+          </m.div>
+        </m.div>
+      </m.div>
     </>
   );
 }

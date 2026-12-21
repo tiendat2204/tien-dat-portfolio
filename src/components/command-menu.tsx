@@ -23,11 +23,7 @@ import { DATA } from '@/data/resume'
 import { STARTERS, setupSteps } from '@/data/starters'
 import { playSound } from '@/lib/sound'
 
-export const OPEN_COMMAND_MENU = 'open-command-menu'
-
-export function openCommandMenu () {
-  window.dispatchEvent(new Event(OPEN_COMMAND_MENU))
-}
+import { OPEN_COMMAND_MENU, isCommandMenuShortcut } from './command-menu-events'
 
 const SECTIONS = [
   { id: 'about', label: 'About' },
@@ -46,15 +42,15 @@ const itemClass =
 
 type CommandLink = { slug: string; title: string }
 
-export function CommandMenu ({ posts, components }: { posts: CommandLink[]; components: CommandLink[] }) {
-  const [open, setOpen] = useState(false)
+export function CommandMenu ({ posts, components, initialOpen = false }: { posts: CommandLink[]; components: CommandLink[]; initialOpen?: boolean }) {
+  const [open, setOpen] = useState(initialOpen)
   const router = useRouter()
   const { resolvedTheme, setTheme } = useTheme()
   const lenis = useLenis()
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) {
+      if (isCommandMenuShortcut(e)) {
         e.preventDefault()
         setOpen((v) => !v)
       }

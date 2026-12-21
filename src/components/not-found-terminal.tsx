@@ -4,7 +4,7 @@ import { ArrowLeftIcon, NotebookIcon, SearchIcon } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { openCommandMenu } from '@/components/command-menu'
+import { openCommandMenu } from '@/components/command-menu-events'
 
 const ACTION_CLASS = 'flex min-h-12 items-center gap-2 bg-background px-4 text-sm transition-colors hover:bg-muted'
 

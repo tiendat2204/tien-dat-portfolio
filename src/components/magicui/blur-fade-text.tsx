@@ -1,8 +1,8 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import type { Variants } from 'framer-motion'
-import { AnimatePresence, motion } from 'framer-motion'
+import type { Variants } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import { useMemo } from 'react'
 
 interface BlurFadeTextProps {
@@ -42,14 +42,13 @@ const BlurFadeText = ({
       <div className='flex'>
         <AnimatePresence>
           {characters.map((char, i) => (
-            <motion.span
+            <m.span
               key={i}
               initial='hidden'
               animate='visible'
               exit='hidden'
               variants={combinedVariants}
               transition={{
-                yoyo: Infinity,
                 delay: delay + i * characterDelay,
                 ease: 'easeOut',
               }}
@@ -57,7 +56,7 @@ const BlurFadeText = ({
               style={{ width: char.trim() === '' ? '0.2em' : 'auto' }}
             >
               {char}
-            </motion.span>
+            </m.span>
           ))}
         </AnimatePresence>
       </div>
@@ -67,20 +66,19 @@ const BlurFadeText = ({
   return (
     <Wrapper className='flex'>
       <AnimatePresence>
-        <motion.span
+        <m.span
           initial='hidden'
           animate='visible'
           exit='hidden'
           variants={combinedVariants}
           transition={{
-            yoyo: Infinity,
             delay,
             ease: 'easeOut',
           }}
           className={cn('inline-block', className)}
         >
           {text}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </Wrapper>
   )

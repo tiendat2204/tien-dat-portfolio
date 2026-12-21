@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { m, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { PropsWithChildren } from 'react'
 import React, { useRef } from 'react'
 
@@ -47,7 +47,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
     }
 
     return (
-      <motion.div
+      <m.div
         ref={ref}
         onMouseMove={(e) => mousex.set(e.pageX)}
         onMouseLeave={() => mousex.set(Infinity)}
@@ -55,7 +55,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
         className={cn(dockVariants({ className }))}
       >
         {renderChildren()}
-      </motion.div>
+      </m.div>
     )
   }
 )
@@ -101,7 +101,7 @@ const DockIcon = ({
   })
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       style={{ width }}
       className={cn(
@@ -111,7 +111,7 @@ const DockIcon = ({
       {...props}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 

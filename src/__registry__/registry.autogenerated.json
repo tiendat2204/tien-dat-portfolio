@@ -43,7 +43,7 @@
     {
       "name": "dynamic-color-extraction",
       "dependencies": [
-        "framer-motion"
+        "motion"
       ],
       "files": [
         {

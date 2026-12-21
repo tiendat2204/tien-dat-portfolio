@@ -12,7 +12,7 @@ import { SITE_INFO, UMAMI_WEBSITE_ID } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import Script from 'next/script'
 import Section from '@/components/landing/section'
-import { CommandMenu } from '@/components/command-menu'
+import { CommandMenuLazy } from '@/components/command-menu-lazy'
 import { UiEffects } from '@/components/ui-effects'
 import { KeyboardShortcuts } from '@/components/keyboard-shortcuts'
 import { getAllComponents, getAllPosts } from '@/data/blog'
@@ -163,7 +163,7 @@ export default async function RootLayout ({
 
               {children}
               <Footer />
-              <CommandMenu
+              <CommandMenuLazy
                 posts={getAllPosts().map((p) => ({ slug: p.slug, title: p.metadata.title }))}
                 components={getAllComponents().map((c) => ({ slug: c.slug, title: c.metadata.title }))}
               />

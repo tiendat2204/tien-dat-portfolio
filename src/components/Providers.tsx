@@ -3,6 +3,7 @@
 import { ProgressProvider } from '@bprogress/next/app'
 import { Provider as JotaiProvider } from 'jotai'
 import { ThemeProvider } from 'next-themes'
+import { LazyMotion, domAnimation } from 'motion/react'
 
 export function Providers ({ children }: { children: React.ReactNode }) {
   return (
@@ -21,7 +22,7 @@ export function Providers ({ children }: { children: React.ReactNode }) {
           options={{ showSpinner: false }}
           shallowRouting
         >
-          {children}
+          <LazyMotion features={domAnimation}>{children}</LazyMotion>
         </ProgressProvider>
       </ThemeProvider>
     </JotaiProvider>

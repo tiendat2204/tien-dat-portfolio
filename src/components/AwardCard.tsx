@@ -2,7 +2,7 @@
 import { Badge } from '@/components/ui/badge'
 import Link from 'next/link'
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'motion/react'
 import Image from 'next/image'
 import { Award, ChevronRightIcon, ExternalLinkIcon } from 'lucide-react'
 import { ImageZoom } from '@/components/zoomable-image'
@@ -37,7 +37,7 @@ export function AwardCard ({
   const photos = images ?? (image ? [image] : [])
 
   return (
-    <motion.div
+    <m.div
       data-jsx={`<AwardCard title="${title}" />`}
       className='relative ml-12 py-4 cursor-pointer group'
       onClick={() => setIsExpanded(!isExpanded)}
@@ -82,7 +82,7 @@ export function AwardCard ({
           <p className='text-sm text-muted-foreground'>{location}</p>
         )}
 
-        <motion.div
+        <m.div
           initial={false}
           animate={{
             height: isExpanded ? 'auto' : 0,
@@ -134,8 +134,8 @@ export function AwardCard ({
               ))}
             </div>
           )}
-        </motion.div>
+        </m.div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }

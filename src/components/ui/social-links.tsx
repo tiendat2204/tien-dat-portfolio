@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'motion/react';
 import Image from "next/image";
 
 export type Social = {
@@ -74,11 +74,11 @@ const AnimatedSocialLinks = React.forwardRef<
                     )}
                     <AnimatePresence>
                         {hoveredSocial === social.icon && (
-                            <motion.div
+                            <m.div
                                 className="absolute bottom-0 left-0 right-0 flex h-full w-full items-center justify-center"
                                 animate={animation}
                             >
-                                <motion.img
+                                <m.img
                                     key={social.icon}
                                     src={social.image}
                                     alt={social.icon}
@@ -93,7 +93,7 @@ const AnimatedSocialLinks = React.forwardRef<
                                     exit={{ y: -40, opacity: 0, filter: 'blur(2px)' }}
                                     transition={{ duration: 0.2 }}
                                 />
-                            </motion.div>
+                            </m.div>
                         )}
                     </AnimatePresence>
                 </div>

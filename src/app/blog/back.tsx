@@ -4,7 +4,7 @@ import { ArrowLeftIcon } from 'lucide-react'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { motion } from 'framer-motion'
+import { m } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
 
@@ -42,14 +42,14 @@ function BackLink ({ target, text }: { target: string; text: string }) {
       asChild
     >
       <Link href={target}>
-        <motion.div
+        <m.div
           initial={{ x: 0 }}
           whileHover={{ x: -4 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
           className='inline-flex items-center'
         >
           <ArrowLeftIcon className='size-4 mr-1 transition-transform duration-300' />
-        </motion.div>
+        </m.div>
         <span className='relative'>
           {text}
           <span className='absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground group-hover:w-full transition-all duration-300' />
