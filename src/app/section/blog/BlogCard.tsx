@@ -31,23 +31,26 @@ export function BlogCard ({ post, index, views }: BlogCardProps) {
         <Link href={`/blog/${post.slug}`}>
 
           <div className='relative z-20 md:p-4 p-3 flex flex-col h-full'>
-            <div className='flex justify-between items-center mb-2'>
-              <div className='flex items-center gap-2'>
-                <p className='text-sm text-muted-foreground'>
-                  {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-                  {views && <span className='tabular-nums'> · {views}</span>}
-                </p>
-                {post.metadata.new && (
-                  <Badge variant='default' className='bg-primary text-primary-foreground '>
-                    NEW
-                  </Badge>
-                )}
-              </div>
-              {post.metadata.category && (
-                <Badge variant='outline' className='bg-primary/10'>
-                  {post.metadata.category}
-                </Badge>
+            {/* Badges on their own line, date below: side by side the date wrapped in a half-width card. */}
+            <div className='mb-3 flex flex-col gap-1.5'>
+              {(post.metadata.new || post.metadata.category) && (
+                <div className='flex flex-wrap items-center gap-1.5'>
+                  {post.metadata.new && (
+                    <Badge variant='default' className='bg-primary text-primary-foreground'>
+                      NEW
+                    </Badge>
+                  )}
+                  {post.metadata.category && (
+                    <Badge variant='outline' className='bg-primary/10'>
+                      {post.metadata.category}
+                    </Badge>
+                  )}
+                </div>
               )}
+              <p className='text-xs text-muted-foreground'>
+                {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
+                {views && <span className='tabular-nums'> · {views}</span>}
+              </p>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY * (index + 1)} offset={0}>
               <div className='w-full aspect-[5/4] relative mb-3 overflow-hidden'>

@@ -1,5 +1,3 @@
-import Image from 'next/image'
-
 import { HoverPrefetchLink } from '@/components/hover-prefetch-link'
 import { ArrowRightIcon } from '@radix-ui/react-icons'
 import { Badge } from '@/components/ui/badge'
@@ -8,6 +6,7 @@ import { componentStatsLine, type StatsCounts } from '@/lib/stats'
 import type { Post } from '@/types/blog'
 
 // One row per open-source component; shared by the homepage section and /components.
+// Text only: the 64px demo screenshots were unreadable and half the components had none.
 // headingLevel: h3 under a homepage section head, h2 directly under the /components h1.
 export function ComponentList ({ components, delay, counts, headingLevel: Heading = 'h3' }: { components: Post[]; delay: number; counts?: StatsCounts | null; headingLevel?: 'h2' | 'h3' }) {
   return (
@@ -18,20 +17,6 @@ export function ComponentList ({ components, delay, counts, headingLevel: Headin
             href={`/components/${component.slug}`}
             className='group flex items-center gap-4 p-4 transition-colors hover:bg-muted/30'
           >
-            {/* Rows without a picture get the hatch placeholder so every row lines up. */}
-            <div className='relative size-16 shrink-0 overflow-hidden border border-dashed bg-card'>
-              {component.metadata.image
-                ? (
-                  <Image
-                    src={component.metadata.image}
-                    alt={component.metadata.title}
-                    fill
-                    sizes='64px'
-                    className='object-cover transition-transform duration-300 group-hover:scale-105'
-                  />
-                  )
-                : <span aria-hidden='true' className='absolute inset-0 bg-lines-pattern-light opacity-60 dark:bg-lines-pattern' />}
-            </div>
             <div className='min-w-0 flex-1'>
               <div className='flex items-center gap-2'>
                 <Heading className='truncate text-sm font-semibold'>{component.metadata.title}</Heading>
