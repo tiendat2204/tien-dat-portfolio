@@ -97,7 +97,7 @@ export function CommandMenu ({ posts, components, initialOpen = false }: { posts
           onCloseAutoFocus={(e) => {
             if (!returnFocus.current?.isConnected) return
             e.preventDefault()
-            returnFocus.current.focus()
+            returnFocus.current.focus({ preventScroll: true })
           }}
           className='fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 border bg-background font-ibm shadow-2xl outline-none focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'
         >
