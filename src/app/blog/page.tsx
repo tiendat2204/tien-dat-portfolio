@@ -1,5 +1,5 @@
 import { Icon } from '@/components/Icon'
-import Link from 'next/link'
+import { HoverPrefetchLink } from '@/components/hover-prefetch-link'
 import React, { Suspense } from 'react'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { Icons } from '@/components/icons'
@@ -74,7 +74,7 @@ export default function BlogPage () {
 
         <div className='border-b'>
           <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
-            <h2 className='text-2xl font-extrabold px-4 py-2 font-doto'>All Posts</h2>
+            <h1 className='text-2xl font-extrabold px-4 py-2 font-doto'>All Posts</h1>
           </BlurFade>
         </div>
 
@@ -84,7 +84,7 @@ export default function BlogPage () {
               <div className=' font-ibm'>
                 {posts.map((post: Post, index: number) => (
                   <BlurFade key={post.slug} delay={BLUR_FADE_DELAY * (index + 4)} offset={0}>
-                    <Link href={`/blog/${post.slug}`} className='block group'>
+                    <HoverPrefetchLink href={`/blog/${post.slug}`} className='block group'>
                       <div className='p-4 hover:bg-accent/50 transition-colors border-b relative bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.02)_1px,transparent_1px)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:4px_4px]'>
                         <span className='absolute left-0 top-0 bottom-0 w-0 group-hover:w-1 bg-primary transition-all duration-300' />
                         <div className='flex gap-4'>
@@ -95,6 +95,8 @@ export default function BlogPage () {
                                 alt={post.metadata.title}
                                 width={150}
                                 height={120}
+                                // The first thumbnails are the page's LCP element; load them eagerly and first.
+                                priority={index < 2}
                                 className='rounded-none object-cover h-full w-36 md:w-40 lg:w-48'
                               />
                               {post.metadata.new && (
@@ -104,7 +106,7 @@ export default function BlogPage () {
                           )}
                           <div className='flex-1'>
                             <div className='flex items-center gap-3 mb-1'>
-                              <h3 className='text-xl font-bold line-clamp-1'>{post.metadata.title}</h3>
+                              <h2 className='text-base font-bold line-clamp-3 sm:text-xl sm:line-clamp-2'>{post.metadata.title}</h2>
                             </div>
                             <div className='text-sm text-muted-foreground mb-2'>
                               {new Date(post.metadata.publishedAt).toLocaleDateString('en-US', {
@@ -130,7 +132,7 @@ export default function BlogPage () {
                           </div>
                         </div>
                       </div>
-                    </Link>
+                    </HoverPrefetchLink>
                   </BlurFade>
                 ))}
               </div>

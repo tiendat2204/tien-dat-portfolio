@@ -14,3 +14,8 @@ test('svg, remote and empty sources pass through', () => {
   assert.equal(thumb(undefined), undefined)
   assert.equal(thumb(''), '')
 })
+
+test('protocol-relative and query-string sources pass through', () => {
+  assert.equal(thumb('//cdn.example.com/a.png'), '//cdn.example.com/a.png')
+  assert.equal(thumb('/a.png?v=2'), '/a.png?v=2')
+})

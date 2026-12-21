@@ -4,6 +4,7 @@
 const RASTER = /\.(png|jpe?g|webp)$/i
 
 export function thumb (src: string | undefined, width: 64 | 128 | 256 = 64) {
-  if (!src || !src.startsWith('/') || !RASTER.test(src.split('?')[0])) return src
+  // Protocol-relative (//host) URLs are remote; a query string may already carry optimizer params.
+  if (!src || !src.startsWith('/') || src.startsWith('//') || src.includes('?') || !RASTER.test(src)) return src
   return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`
 }

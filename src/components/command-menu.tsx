@@ -17,7 +17,7 @@ import { Dialog } from 'radix-ui'
 import { useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { useLenis } from 'lenis/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { DATA } from '@/data/resume'
 import { STARTERS, setupSteps } from '@/data/starters'
@@ -42,20 +42,32 @@ const itemClass =
 
 type CommandLink = { slug: string; title: string }
 
+function focusedElement () {
+  const el = document.activeElement
+  return el instanceof HTMLElement && el !== document.body ? el : null
+}
+
 export function CommandMenu ({ posts, components, initialOpen = false }: { posts: CommandLink[]; components: CommandLink[]; initialOpen?: boolean }) {
   const [open, setOpen] = useState(initialOpen)
   const router = useRouter()
   const { resolvedTheme, setTheme } = useTheme()
   const lenis = useLenis()
+  // Where focus was when the menu opened (the ⌘K button, or the page for the shortcut), restored on close.
+  const returnFocus = useRef<HTMLElement | null>(initialOpen ? focusedElement() : null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (isCommandMenuShortcut(e)) {
         e.preventDefault()
+        const focused = focusedElement()
+        if (!focused?.closest('[role=dialog]')) returnFocus.current = focused
         setOpen((v) => !v)
       }
     }
-    const onOpen = () => setOpen(true)
+    const onOpen = () => {
+      returnFocus.current = focusedElement()
+      setOpen(true)
+    }
     window.addEventListener('keydown', onKey)
     window.addEventListener(OPEN_COMMAND_MENU, onOpen)
     return () => {
@@ -82,6 +94,11 @@ export function CommandMenu ({ posts, components, initialOpen = false }: { posts
       <Dialog.Portal>
         <Dialog.Overlay className='fixed inset-0 z-50 bg-background/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0' />
         <Dialog.Content
+          onCloseAutoFocus={(e) => {
+            if (!returnFocus.current?.isConnected) return
+            e.preventDefault()
+            returnFocus.current.focus()
+          }}
           className='fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 border bg-background font-ibm shadow-2xl outline-none focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'
         >
           <Dialog.Title className='sr-only'>Command menu</Dialog.Title>

@@ -90,7 +90,7 @@ export default function ProjectsPage () {
           {sections.map(section => (
             <li key={section.id} className='border-r border-b xl:border-b-0'>
               <a href={`#${section.id}`} className='group block h-full px-4 py-3 transition-colors hover:bg-foreground hover:text-background'>
-                <span className='flex items-baseline justify-between'>
+                <span className='flex flex-wrap items-baseline justify-between gap-x-2'>
                   <span className='font-doto text-2xl font-extrabold leading-none'>{String(section.index).padStart(2, '0')}</span>
                   <span className='font-ibm text-[10px] uppercase tracking-wide text-muted-foreground group-hover:text-background/70'>{KIND[section.id]}</span>
                 </span>

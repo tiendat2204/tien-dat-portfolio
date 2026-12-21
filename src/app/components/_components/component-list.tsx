@@ -1,5 +1,6 @@
-import Link from 'next/link'
 import Image from 'next/image'
+
+import { HoverPrefetchLink } from '@/components/hover-prefetch-link'
 import { ArrowRightIcon } from '@radix-ui/react-icons'
 import { Badge } from '@/components/ui/badge'
 import { BlurFade } from '@/components/magicui/blur-fade'
@@ -13,21 +14,24 @@ export function ComponentList ({ components, delay, counts, headingLevel: Headin
     <ul className='divide-y divide-dashed font-ibm'>
       {components.map((component, index) => (
         <BlurFade as='li' key={component.slug} delay={delay + index * 0.05}>
-          <Link
+          <HoverPrefetchLink
             href={`/components/${component.slug}`}
             className='group flex items-center gap-4 p-4 transition-colors hover:bg-muted/30'
           >
-            {component.metadata.image && (
-              <div className='relative size-16 shrink-0 overflow-hidden border border-dashed bg-card'>
-                <Image
-                  src={component.metadata.image}
-                  alt={component.metadata.title}
-                  fill
-                  sizes='64px'
-                  className='object-cover transition-transform duration-300 group-hover:scale-105'
-                />
-              </div>
-            )}
+            {/* Rows without a picture get the hatch placeholder so every row lines up. */}
+            <div className='relative size-16 shrink-0 overflow-hidden border border-dashed bg-card'>
+              {component.metadata.image
+                ? (
+                  <Image
+                    src={component.metadata.image}
+                    alt={component.metadata.title}
+                    fill
+                    sizes='64px'
+                    className='object-cover transition-transform duration-300 group-hover:scale-105'
+                  />
+                  )
+                : <span aria-hidden='true' className='absolute inset-0 bg-lines-pattern-light opacity-60 dark:bg-lines-pattern' />}
+            </div>
             <div className='min-w-0 flex-1'>
               <div className='flex items-center gap-2'>
                 <Heading className='truncate text-sm font-semibold'>{component.metadata.title}</Heading>
@@ -57,7 +61,7 @@ export function ComponentList ({ components, delay, counts, headingLevel: Headin
               )}
             </div>
             <ArrowRightIcon className='size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground' />
-          </Link>
+          </HoverPrefetchLink>
         </BlurFade>
       ))}
     </ul>

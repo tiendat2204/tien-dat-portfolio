@@ -327,15 +327,9 @@ export const ContributionGraphBlock = ({
 
   return (
     <rect
-      className={cn(
-        'data-[level="0"]:fill-muted',
-        // Light mode climbs from the text colour so low levels still read on white.
-        'data-[level="1"]:fill-foreground/20 dark:data-[level="1"]:fill-muted-foreground/20',
-        'data-[level="2"]:fill-foreground/40 dark:data-[level="2"]:fill-muted-foreground/40',
-        'data-[level="3"]:fill-foreground/60 dark:data-[level="3"]:fill-muted-foreground/60',
-        'data-[level="4"]:fill-foreground/85 dark:data-[level="4"]:fill-muted-foreground/80',
-        className
-      )}
+      // Level colours live once in globals.css (.cg-cell); a ~560-byte Tailwind class list on each of the 366 cells
+      // made the home page HTML 235 KB heavier.
+      className={cn('cg-cell', className)}
       data-count={activity.count}
       data-date={activity.date}
       data-level={activity.level}
@@ -495,15 +489,7 @@ export const ContributionGraphLegend = ({
             <svg height={blockSize} key={level} width={blockSize}>
               <title>{`${level} contributions`}</title>
               <rect
-                className={cn(
-                  'stroke-[1px] stroke-border',
-                  'data-[level="0"]:fill-muted',
-                  // Light mode climbs from the text colour so low levels still read on white.
-                  'data-[level="1"]:fill-foreground/20 dark:data-[level="1"]:fill-muted-foreground/20',
-                  'data-[level="2"]:fill-foreground/40 dark:data-[level="2"]:fill-muted-foreground/40',
-                  'data-[level="3"]:fill-foreground/60 dark:data-[level="3"]:fill-muted-foreground/60',
-                  'data-[level="4"]:fill-foreground/85 dark:data-[level="4"]:fill-muted-foreground/80'
-                )}
+                className='cg-cell stroke-[1px] stroke-border'
                 data-level={level}
                 height={blockSize}
                 rx={blockRadius}

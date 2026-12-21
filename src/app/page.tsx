@@ -32,6 +32,7 @@ import { LocalTime } from '@/components/local-time'
 import { HeroGreeting } from '@/components/time-greeting'
 import { HowIBuildSection } from './section/how-i-build-section'
 import { SectionHead } from '@/components/section-head'
+import { HashScroll } from '@/components/hash-scroll'
 
 export const metadata = buildPageMetadata({
   siteUrl: SITE_INFO.url,
@@ -63,6 +64,7 @@ export default async function Page () {
 
   return (
     <main className='relative flex flex-col min-h-dvh mx-auto w-full max-w-3xl'>
+      <HashScroll />
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{
@@ -146,7 +148,7 @@ export default async function Page () {
                   {[DATA.contact.email, DATA.contact.tel].map((text) => (
                     <span
                       key={text}
-                      className='block truncate px-3 text-sm font-normal font-ibm text-left text-muted-foreground sm:px-4 sm:text-base'
+                      className='block truncate px-3 text-xs font-normal font-ibm text-left text-muted-foreground sm:px-4 sm:text-base'
                     >
                       {text}
                     </span>

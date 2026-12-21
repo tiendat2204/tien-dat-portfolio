@@ -26,18 +26,33 @@ const WorkSection = () => {
               </div>
               <div className='flex items-center gap-3 pl-6'>
                 <div className='flex-none '>
-                  <Link href={company.href} target='_blank' rel='noopener noreferrer'>
-                    <Avatar className='border size-12 m-auto bg-muted-background dark:bg-foreground '>
-                      <AvatarImage
-                        src={thumb(company.logoUrl, 128)}
-                        alt={company.company}
-                        className='object-contain'
-                      />
-                      <AvatarFallback>
-                        {company.company.charAt(0).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                  </Link>
+                  {company.href && company.href !== '#'
+                    ? (
+                      <Link href={company.href} target='_blank' rel='noopener noreferrer'>
+                        <Avatar className='border size-12 m-auto bg-muted-background dark:bg-foreground '>
+                          <AvatarImage
+                            src={thumb(company.logoUrl, 128)}
+                            alt={company.company}
+                            className='object-contain'
+                          />
+                          <AvatarFallback>
+                            {company.company.charAt(0).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                      </Link>
+                      )
+                    : (
+                      <Avatar className='border size-12 m-auto bg-muted-background dark:bg-foreground '>
+                        <AvatarImage
+                          src={thumb(company.logoUrl, 128)}
+                          alt={company.company}
+                          className='object-contain'
+                        />
+                        <AvatarFallback>
+                          {company.company.charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      )}
                 </div>
                 <div>
                   <h3 className='font-bold text-lg text-foreground'>

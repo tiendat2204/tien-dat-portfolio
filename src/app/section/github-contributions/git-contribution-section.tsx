@@ -9,12 +9,11 @@ import {
   ContributionGraphLegend,
   ContributionGraphTotalCount,
 } from '@/components/kibo-ui/contribution-graph'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { GITHUB_USERNAME } from '@/data/config'
-import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
 import { LoaderIcon } from 'lucide-react'
-import { use, useEffect, useRef } from 'react'
+import { use, useEffect, useRef, useState } from 'react'
+import type { PointerEvent } from 'react'
 
 interface GitContributionSectionProps {
   contributions: Promise<Activity[] | null>;
@@ -23,6 +22,25 @@ interface GitContributionSectionProps {
 const GitContributionSection = ({ contributions }: GitContributionSectionProps) => {
   const data = use(contributions)
   const ref = useRef<HTMLDivElement>(null)
+  // One tooltip for the whole calendar, positioned over the hovered cell. A Radix Tooltip per cell meant 366
+  // components to hydrate on the home page.
+  const [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(null)
+
+  const onPointerOver = (e: PointerEvent<HTMLDivElement>) => {
+    const cell = (e.target as Element).closest?.('rect[data-date]')
+    const box = ref.current
+    if (!cell || !box) return setTip(null)
+    const count = Number(cell.getAttribute('data-count'))
+    const date = cell.getAttribute('data-date')
+    if (!date) return setTip(null)
+    const r = cell.getBoundingClientRect()
+    const b = box.getBoundingClientRect()
+    setTip({
+      x: r.left - b.left + r.width / 2,
+      y: r.top - b.top,
+      text: `${count} contribution${count > 1 ? 's' : ''} on ${format(new Date(date), 'dd.MM.yyyy')}`,
+    })
+  }
 
   // On narrow screens the calendar scrolls horizontally; start at the latest weeks.
   useEffect(() => {
@@ -39,7 +57,16 @@ const GitContributionSection = ({ contributions }: GitContributionSectionProps) 
   }
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className='relative' onPointerOver={onPointerOver} onPointerLeave={() => setTip(null)}>
+      {tip && (
+        <p
+          role='tooltip'
+          className='pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap bg-foreground px-2 py-1 font-ibm text-xs text-background'
+          style={{ left: tip.x, top: tip.y - 6 }}
+        >
+          {tip.text}
+        </p>
+      )}
       <ContributionGraph
         className='mx-auto p-4 scroll-fade-x no-scrollbar'
         data={data}
@@ -52,32 +79,12 @@ const GitContributionSection = ({ contributions }: GitContributionSectionProps) 
           title='GitHub Contributions'
         >
           {({ activity, dayIndex, weekIndex }) => (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <g>
-                  <ContributionGraphBlock
-                    activity={activity}
-                    className={
-            cn(
-              // Brightening only helps on the dark background; on white it washes the busy days out.
-              activity.level > 2 && 'dark:brightness-120',
-              activity.level > 3 && 'animate-pulse stroke-1 stroke-primary',
-              activity.level === 0 && 'opacity-50'
-            )
-          }
-                    dayIndex={dayIndex}
-                    weekIndex={weekIndex}
-                  />
-                </g>
-              </TooltipTrigger>
-
-              <TooltipContent className='font-ibm text-white dark:text-black'>
-                <p>
-                  {activity.count} contribution{activity.count > 1 ? 's' : null}{' '}
-                  on {format(new Date(activity.date), 'dd.MM.yyyy')}
-                </p>
-              </TooltipContent>
-            </Tooltip>
+            <ContributionGraphBlock
+              activity={activity}
+              className='cg-day'
+              dayIndex={dayIndex}
+              weekIndex={weekIndex}
+            />
           )}
         </ContributionGraphCalendar>
 

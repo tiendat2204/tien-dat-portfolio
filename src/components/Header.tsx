@@ -116,6 +116,7 @@ export function Header ({ stars }: { stars: number | null }) {
             type='button'
             onClick={openCommandMenu}
             aria-label='Open command menu'
+            data-command-menu-trigger
             className='flex h-8 items-center gap-2 border px-2 text-xs text-muted-foreground transition-colors hover:text-foreground'
           >
             <SearchIcon className='size-3.5' />
@@ -167,12 +168,13 @@ export function Header ({ stars }: { stars: number | null }) {
             <button
               type='button'
               onClick={() => { setOpen(false); openCommandMenu() }}
+              data-command-menu-trigger
               className='menu-row m-4 flex items-center gap-2 border px-3 py-2.5 text-sm text-muted-foreground'
               style={{ '--i': 0 } as React.CSSProperties}
             >
               <SearchIcon className='size-4' />
               Search the site…
-              <kbd className='ml-auto border px-1.5 text-[11px]'>⌘K</kbd>
+              <kbd className='ml-auto border px-1.5 text-[11px] pointer-coarse:hidden'>⌘K</kbd>
             </button>
 
             <p className='px-4 pb-1 text-xs text-muted-foreground'># navigate</p>
@@ -211,7 +213,11 @@ export function Header ({ stars }: { stars: number | null }) {
                 target='_blank'
                 rel='noopener noreferrer'
                 download
-                className='menu-row flex min-h-14 items-center gap-2 bg-background px-4 text-sm active:bg-muted'
+                // Fill the row: with 4 pages + Resume in 3 columns the last row had an empty grey cell.
+                className={cn(
+                  'menu-row flex min-h-14 items-center gap-2 bg-background px-4 text-sm active:bg-muted',
+                  { 'col-span-2': (DATA.navbar.length + 1) % 3 === 2, 'col-span-3': (DATA.navbar.length + 1) % 3 === 1 }
+                )}
                 style={{ '--i': MENU_SECTIONS.length + 2 } as React.CSSProperties}
               >
                 <DownloadIcon className='size-4' />
@@ -243,7 +249,6 @@ export function Header ({ stars }: { stars: number | null }) {
                 <span className='text-muted-foreground'>~/</span>tiendat.work
                 <span className='ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-foreground motion-safe:animate-pulse' />
               </span>
-              <ModeToggle />
             </div>
           </div>
         </div>

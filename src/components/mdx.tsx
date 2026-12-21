@@ -34,7 +34,8 @@ import { UTM_PARAMS } from '@/data/config'
 import { ImageZoom } from './zoomable-image'
 
 const components: MDXRemoteProps['components'] = {
-  h1: (props: React.ComponentProps<'h1'>) => <Heading as='h1' {...props} />,
+  // The page already renders the post title as its <h1>; a `# Title` in the MDX body becomes an h2 so a page has one h1.
+  h1: (props: React.ComponentProps<'h1'>) => <Heading as='h2' {...(props as React.ComponentProps<'h2'>)} />,
   h2: (props: React.ComponentProps<'h2'>) => <Heading as='h2' {...props} />,
   h3: (props: React.ComponentProps<'h3'>) => <Heading as='h3' {...props} />,
   h4: (props: React.ComponentProps<'h4'>) => <Heading as='h4' {...props} />,

@@ -18,7 +18,7 @@ function Prose({
         <Comp
             data-slot="prose"
             className={cn(
-                "prose prose-sm max-w-none font-mono text-foreground prose-zinc dark:prose-invert",
+                "prose prose-sm max-w-none font-ibm text-foreground prose-zinc dark:prose-invert prose-h1:font-doto prose-h1:font-extrabold prose-h2:font-doto prose-h2:font-extrabold",
                 "prose-headings:font-heading prose-headings:font-semibold prose-headings:text-balance",
                 "prose-h2:border-b  prose-h2:pb-2 prose-h2:text-2xl",
                 "prose-lead:text-base",

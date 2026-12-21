@@ -24,30 +24,19 @@ const islandTransition: Transition = {
 
 // --- Progress Circle Component ---
 
+// Reading progress in the site's terminal style: a square-edged percentage and a hairline bar along the pill's
+// bottom edge (no rounded ring).
 function CircleProgress({ percentage }: { percentage: number }) {
-  const size = 24;
-  const strokeWidth = 2.5;
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (percentage / 100) * circumference;
-
+  const pct = Math.max(0, Math.min(100, Math.round(percentage)));
   return (
-    <svg width={size} height={size} className="-rotate-90 shrink-0">
-      <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="hsl(var(--muted))" strokeWidth={strokeWidth} />
-      <m.circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill="none"
-        stroke="hsl(var(--foreground))"
-        strokeWidth={strokeWidth}
-        strokeDasharray={circumference}
-        initial={{ strokeDashoffset: circumference }}
-        animate={{ strokeDashoffset: offset }}
-        transition={{ duration: 0.15, ease: "easeOut" }}
-        strokeLinecap="round"
+    <>
+      <span className="shrink-0 font-ibm text-xs tabular-nums text-muted-foreground">{pct}%</span>
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-foreground transition-transform duration-150 ease-out"
+        style={{ transform: `scaleX(${pct / 100})` }}
       />
-    </svg>
+    </>
   );
 }
 
@@ -185,11 +174,21 @@ export function DynamicIslandTOC({
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="fixed bottom-[30px] left-1/2 z-[9999] flex -translate-x-1/2 flex-col items-center"
+        className="fixed bottom-[30px] left-1/2 z-[9999] flex -translate-x-1/2 flex-col items-center font-ibm xl:left-auto xl:right-6 xl:translate-x-0"
       >
         <m.div
           onClick={() => {
             if (!isExpanded) setIsExpanded(true);
+          }}
+          role={isExpanded ? undefined : "button"}
+          tabIndex={isExpanded ? undefined : 0}
+          aria-label={isExpanded ? undefined : "Open table of contents"}
+          aria-expanded={isExpanded}
+          onKeyDown={(e) => {
+            if (!isExpanded && (e.key === "Enter" || e.key === " ")) {
+              e.preventDefault();
+              setIsExpanded(true);
+            }
           }}
           initial={false}
           animate={{
@@ -250,6 +249,7 @@ export function DynamicIslandTOC({
                   e.stopPropagation();
                   setIsExpanded(false);
                 }}
+                aria-label="Close table of contents"
                 className="text-muted-foreground transition-colors hover:text-foreground"
               >
                 <X className="h-5 w-5" />

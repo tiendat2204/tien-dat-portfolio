@@ -2,14 +2,18 @@
 
 import { ArrowLeftIcon, NotebookIcon, SearchIcon } from 'lucide-react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { useSyncExternalStore } from 'react'
 
 import { openCommandMenu } from '@/components/command-menu-events'
 
 const ACTION_CLASS = 'flex min-h-12 items-center gap-2 bg-background px-4 text-sm transition-colors hover:bg-muted'
 
+const noop = () => () => {}
+
 export function NotFoundTerminal () {
-  const pathname = usePathname()
+  // The 404 page is prerendered once, so the server has no idea which URL missed; reading it during render made the
+  // server and client text differ (React #418). Fill the path in after hydration.
+  const pathname = useSyncExternalStore(noop, () => window.location.pathname, () => '')
 
   return (
     <>
@@ -33,10 +37,10 @@ export function NotFoundTerminal () {
           <NotebookIcon className='size-4' />
           read the blog
         </Link>
-        <button type='button' onClick={openCommandMenu} className={ACTION_CLASS}>
+        <button type='button' onClick={openCommandMenu} data-command-menu-trigger className={ACTION_CLASS}>
           <SearchIcon className='size-4' />
           search the site
-          <kbd className='ml-auto border px-1.5 text-[11px] text-muted-foreground'>⌘K</kbd>
+          <kbd className='ml-auto border px-1.5 text-[11px] text-muted-foreground pointer-coarse:hidden'>⌘K</kbd>
         </button>
       </div>
     </>

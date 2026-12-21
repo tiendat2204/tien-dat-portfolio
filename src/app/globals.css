@@ -124,7 +124,8 @@
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    /* 42% (was 46.1%) so 12px muted text clears WCAG AA 4.5:1 on the light background. */
+    --muted-foreground: 240 3.8% 42%;
     --accent: 240 4.8% 95.9%;
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
@@ -246,6 +247,24 @@
     margin-right: -50vw;
     width: 100vw;
   }
+  /* Contribution graph cells (kibo-ui/contribution-graph). Light mode climbs from the text colour so low levels
+     still read on white; dark mode from the muted text colour. One rule set instead of a class list per cell. */
+  .cg-cell[data-level="0"] { fill: var(--color-muted); }
+  .cg-cell[data-level="1"] { fill: color-mix(in srgb, var(--color-foreground) 20%, transparent); }
+  .cg-cell[data-level="2"] { fill: color-mix(in srgb, var(--color-foreground) 40%, transparent); }
+  .cg-cell[data-level="3"] { fill: color-mix(in srgb, var(--color-foreground) 60%, transparent); }
+  .cg-cell[data-level="4"] { fill: color-mix(in srgb, var(--color-foreground) 85%, transparent); }
+  .dark .cg-cell[data-level="1"] { fill: color-mix(in srgb, var(--color-muted-foreground) 20%, transparent); }
+  .dark .cg-cell[data-level="2"] { fill: color-mix(in srgb, var(--color-muted-foreground) 40%, transparent); }
+  .dark .cg-cell[data-level="3"] { fill: color-mix(in srgb, var(--color-muted-foreground) 60%, transparent); }
+  .dark .cg-cell[data-level="4"] { fill: color-mix(in srgb, var(--color-muted-foreground) 80%, transparent); }
+  /* Calendar-only accents: faded empty days, brighter busy days in dark mode, a pulse on the busiest. */
+  .cg-day[data-level="0"] { opacity: 0.5; }
+  .dark .cg-day[data-level="3"], .dark .cg-day[data-level="4"] { filter: brightness(1.2); }
+  .cg-day[data-level="4"] { stroke: var(--color-primary); stroke-width: 1px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cg-day[data-level="4"] { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  }
   /* Above-the-fold blur fade in CSS, so it runs from first paint instead of waiting for motion to hydrate. */
   .hero-fade {
     animation: hero-fade 0.4s ease-out var(--hero-delay, 0s) both;
@@ -264,8 +283,10 @@
     overflow: hidden;
     vertical-align: bottom;
     white-space: nowrap;
-    width: 0;
-    animation: shell-type var(--shell-type) steps(var(--shell-n), end) forwards;
+    /* Final width is the base value and the animation starts from 0, so the command still shows if the
+       animation never runs. */
+    width: calc(var(--shell-n) * 1ch);
+    animation: shell-type var(--shell-type) steps(var(--shell-n), end) backwards;
   }
   .shell-typing-cursor {
     animation: shell-hide 0s linear var(--shell-type) forwards;
@@ -275,7 +296,7 @@
     animation: shell-show 0.15s ease-out var(--shell-type) forwards;
   }
   @keyframes shell-type {
-    to { width: calc(var(--shell-n) * 1ch); }
+    from { width: 0; }
   }
   @keyframes shell-hide {
     to { visibility: hidden; width: 0; }

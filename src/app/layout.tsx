@@ -19,10 +19,10 @@ import { getAllComponents, getAllPosts } from '@/data/blog'
 import { getGitHubStars } from '@/data/github-stars'
 import { Caveat, Doto, IBM_Plex_Mono as IbmPlexMono } from 'next/font/google'
 
-const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' })
-// Self-hosted by next/font: no render-blocking request to fonts.googleapis.com. Only the latin
-// files are preloaded (`subsets` picks what to preload); the latin-ext and Vietnamese faces stay in
-// the CSS and load by unicode-range when a blog post needs them. The fallback is a monospace font:
+// Only the home greeting uses Caveat (75 KB), so it is not preloaded on every page.
+const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap', preload: false })
+// Self-hosted by next/font: no render-blocking request to fonts.googleapis.com. The latin-ext and
+// Vietnamese faces stay in the CSS and load by unicode-range when a blog post needs them. The fallback is a monospace font:
 // next/font's default fallback is Arial, whose proportional widths re-wrapped the About text when
 // Plex swapped in (CLS ~0.04 on desktop).
 const plexMono = IbmPlexMono({
@@ -32,6 +32,8 @@ const plexMono = IbmPlexMono({
   display: 'swap',
   adjustFontFallback: false,
   fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+  // With a monospace fallback the swap no longer re-wraps text, so the five weights need not be preloaded.
+  preload: false,
 })
 const doto = Doto({ subsets: ['latin'], variable: '--font-doto-face', display: 'swap' })
 
@@ -144,7 +146,7 @@ export default async function RootLayout ({
 
       <body
         className={cn(
-          'min-h-screen bg-background antialiased   mt-2 md:mt-0 overflow-x-hidden px-4'
+          'min-h-screen bg-background font-ibm antialiased mt-2 md:mt-0 overflow-x-hidden px-4'
         )}
         suppressHydrationWarning
       >

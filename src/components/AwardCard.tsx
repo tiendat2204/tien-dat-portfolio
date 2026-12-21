@@ -30,8 +30,10 @@ export function AwardCard ({
   image,
   images,
   logo,
-  links,
+  links: allLinks,
 }: Props) {
+  // Placeholder links ('#') have nowhere to go; leave them out instead of rendering dead links.
+  const links = allLinks?.filter((link) => link.href && link.href !== '#')
   const [isExpanded, setIsExpanded] = useState(false)
   // A single `image` is a one-photo gallery; it used to be ignored, so those awards showed no photo.
   const photos = images ?? (image ? [image] : [])
