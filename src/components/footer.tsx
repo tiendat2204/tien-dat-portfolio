@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon, ChartNoAxesColumnIcon, DatabaseIcon } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -37,16 +38,34 @@ function ExternalLink ({ href, children }: { href: string; children: React.React
   )
 }
 
-// One manifest line: key, dotted leader, value.
+// One line of a grouped list, as in iOS Settings: key left, value right.
 function Row ({ k, children }: { k: string; children: React.ReactNode }) {
   return (
-    <div className='flex items-baseline gap-2'>
-      <dt className='shrink-0 text-muted-foreground'>{k}</dt>
-      <span aria-hidden='true' className='min-w-4 flex-1 -translate-y-[3px] border-b border-dotted border-border' />
-      <dd className='shrink-0 text-right'>{children}</dd>
+    <div className='flex min-h-9 items-center justify-between gap-4 border-b px-3 last:border-b-0'>
+      <dt className='text-muted-foreground'>{k}</dt>
+      <dd className='text-right'>{children}</dd>
     </div>
   )
 }
+
+// A service the site runs on. Without a link it is a plain tile.
+function Service ({ name, role, href, icon }: { name: string; role: string; href?: string; icon: React.ReactNode }) {
+  const body = (
+    <>
+      <span className='flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.07]'>{icon}</span>
+      <span className='min-w-0'>
+        <span className='block truncate text-[13px] text-foreground'>{name}</span>
+        <span className='block text-xs text-muted-foreground'>{role}</span>
+      </span>
+    </>
+  )
+  const box = 'flex items-center gap-2.5 rounded-xl bg-foreground/[0.04] p-2'
+  return href
+    ? <a href={href} target='_blank' rel='noreferrer' className={`${box} transition-colors hover:bg-foreground/[0.08]`}>{body}</a>
+    : <div className={box}>{body}</div>
+}
+
+const LABEL = 'mb-2 text-xs text-muted-foreground'
 
 export function Footer () {
   // Netlify sets COMMIT_REF at build time; locally it is unset.
@@ -69,69 +88,62 @@ export function Footer () {
         </Status>
       </div>
 
-      <div className='grid sm:grid-cols-2'>
-        <div className='border-b p-4 sm:border-r'>
-          <div className='mb-3 text-xs text-muted-foreground'># manifest</div>
-          <dl className='space-y-0.5 [&>div]:min-h-6'>
+      <div className='grid gap-x-4 gap-y-5 border-b p-4 sm:grid-cols-2'>
+        <div className='flex flex-col'>
+          <div className={LABEL}># manifest</div>
+          <dl className='flex flex-1 flex-col rounded-xl bg-foreground/[0.04] text-[13px] [&>div]:flex-1'>
             <Row k='crafted_by'>
               <ExternalLink href={DATA.contact.social.GitHub.url}>@tiendat2204</ExternalLink>
+            </Row>
+            <Row k='source'>
+              <ExternalLink href={REPO_URL}>GitHub</ExternalLink>
             </Row>
             <Row k='build'>
               {sha ? <ExternalLink href={`${REPO_URL}/commit/${sha}`}>{sha.slice(0, 7)}</ExternalLink> : 'local'}
             </Row>
             <Row k='date'>{buildDate}</Row>
             <Row k='registry'>{registry.items.length} items</Row>
-            <Row k='deployed_on'>
-              <span className='inline-flex items-center gap-1.5'>
-                <Image src='/icons/netlify-icon.svg' alt='' width={12} height={12} className='size-3' />Netlify
-              </span>
-            </Row>
-            <Row k='dns'>
-              <span className='inline-flex items-center gap-1.5'>
-                <Image src='/icons/cloudflare-icon.svg' alt='' width={12} height={12} className='size-3' />Cloudflare
-              </span>
-            </Row>
-            <Row k='counters'>
-              <ExternalLink href='https://developers.cloudflare.com/d1/'>Workers · D1</ExternalLink>
-            </Row>
-            <Row k='source'>
-              <ExternalLink href={REPO_URL}>GitHub</ExternalLink>
-            </Row>
             <Row k='license'>
               <ExternalLink href={`${REPO_URL}/blob/main/LICENSE`}>MIT</ExternalLink>
             </Row>
-            <Row k='typeface'>IBM Plex Mono · Doto</Row>
-            <Row k='analytics'>
-              <ExternalLink href='https://umami.is'>Umami</ExternalLink>
-            </Row>
+            <Row k='typeface'>IBM Plex Mono · <span className='font-doto text-sm font-extrabold'>Doto</span></Row>
           </dl>
         </div>
 
-        <div className='flex flex-col border-b'>
-          <div className='border-b p-4'>
-            <div className='mb-3 text-xs text-muted-foreground'># stack</div>
+        <div className='flex flex-col gap-5'>
+          <div>
+            <div className={LABEL}># runs on</div>
+            <div className='grid grid-cols-2 gap-2'>
+              <Service name='Netlify' role='hosting' icon={<Image src='/icons/netlify-icon.svg' alt='' width={16} height={16} className='size-4' />} />
+              <Service name='Cloudflare' role='dns' icon={<Image src='/icons/cloudflare-icon.svg' alt='' width={16} height={16} className='size-4' />} />
+              <Service name='Workers · D1' role='counters' href='https://developers.cloudflare.com/d1/' icon={<DatabaseIcon aria-hidden='true' className='size-4' />} />
+              <Service name='Umami' role='analytics' href='https://umami.is' icon={<ChartNoAxesColumnIcon aria-hidden='true' className='size-4' />} />
+            </div>
+          </div>
+          <div>
+            <div className={LABEL}># stack</div>
             <ul className='flex flex-wrap gap-1.5'>
               {STACK.map(({ name, icon }) => version(name) && (
-                <li key={name} className='flex items-center gap-1.5 rounded-md bg-muted px-2 py-1 text-xs'>
+                <li key={name} className='flex h-7 items-center gap-1.5 rounded-full bg-foreground/[0.06] px-2.5 text-xs'>
                   <Image src={`/icons/${icon}`} alt='' width={12} height={12} className='size-3' />
-                  {name}<span className='text-muted-foreground'>@{version(name)}</span>
+                  {name}<span className='text-muted-foreground'>{version(name)}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className='p-4'>
-            <div className='mb-3 text-xs text-muted-foreground'># credits</div>
-            <ul className='grid grid-cols-2 gap-x-4 gap-y-1.5'>
+          <div>
+            <div className={LABEL}># credits</div>
+            <ul className='flex flex-wrap gap-1.5'>
               {DATA.footer.inspiredBy.map((item) => (
                 <li key={item.name}>
                   <a
                     href={item.url}
                     target='_blank'
                     rel='noreferrer'
-                    className='group inline-flex min-h-6 items-center gap-1 transition-colors hover:text-foreground'
+                    className='group flex h-7 items-center gap-1 rounded-full px-2.5 text-xs text-foreground/80 shadow-[inset_0_0_0_1px_hsl(var(--border))] transition-colors hover:bg-foreground/[0.06] hover:text-foreground'
                   >
                     {item.name}
-                    <span className='text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5'>↗</span>
+                    <ArrowUpRightIcon aria-hidden='true' className='size-3 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5' />
                   </a>
                 </li>
               ))}
@@ -140,17 +152,13 @@ export function Footer () {
         </div>
       </div>
 
-      <div className='flex items-end justify-between gap-4 border-b px-4 py-3'>
-        <span className='text-xs text-muted-foreground'># signed</span>
-        <Signature className='h-28 w-auto text-foreground' />
-      </div>
-
-      <div className='flex items-center justify-between gap-4 px-4 py-3'>
+      <div className='flex items-center gap-4 px-4 py-2'>
         <Link href='/' aria-label={DATA.footer.brandName} className='flex items-center gap-2'>
           <span className='size-6'><Icons.Logo /></span>
           <span className='font-doto text-base font-extrabold'>{DATA.footer.brandName}</span>
         </Link>
-        <ul className='flex items-center gap-1'>
+        <Signature className='ml-auto h-14 w-auto text-foreground' />
+        <ul className='flex items-center gap-1 border-l pl-3'>
           {DATA.footer.socialLinks.map((link) => (
             <li key={link.url}>
               <a

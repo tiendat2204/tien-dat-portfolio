@@ -1,5 +1,6 @@
 'use client'
 
+import { ReactLenis, useLenis } from 'lenis/react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
@@ -18,6 +19,48 @@ function snapTarget (under: Element | null) {
   return width <= 300 && height <= 56 ? el : null
 }
 
+// The page's smooth scroll. Lenis on its own asks for animation frames forever; here it gets them only while it glides.
+export function SmoothScroll () {
+  const lenis = useLenis()
+
+  useEffect(() => {
+    if (!lenis) return
+    let frame = 0
+    const tick = (now: number) => {
+      frame = 0
+      lenis.raf(now)
+      if (lenis.isScrolling === 'smooth') frame ||= requestAnimationFrame(tick)
+    }
+    const { scrollTo } = lenis
+    Object.assign(lenis, {
+      // The wheel comes through here too.
+      scrollTo: (...args: Parameters<typeof scrollTo>) => {
+        scrollTo.apply(lenis, args)
+        if (frame || lenis.isScrolling !== 'smooth') return
+        // As if the last frame had just passed, so the glide starts at once and without a leap.
+        lenis.time = performance.now() - 16
+        frame = requestAnimationFrame(tick)
+      },
+      // It would put its state on <html> as classes. Nothing here uses them, and a class change there restyles the whole
+      // page: the typography plugin's rules all depend on [class~="not-prose"] ancestors.
+      updateClassName: () => {},
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      Object.assign(lenis, { scrollTo })
+    }
+  }, [lenis])
+
+  return <ReactLenis root autoRaf={false} />
+}
+
+// Endless decorations (globals.css). They restyle the page many times a second, also where nobody sees them.
+const ENDLESS = new Set(['ping', 'pulse', 'workflow-flow'])
+
+function endlessAnimations (animations: Animation[]) {
+  return animations.filter((a) => a instanceof CSSAnimation && ENDLESS.has(a.animationName))
+}
+
 // Site-wide polish: click sounds, terminal-style scroll reveal and a glass cursor.
 export function UiEffects () {
   const pathname = usePathname()
@@ -30,6 +73,43 @@ export function UiEffects () {
     }
     document.addEventListener('click', onClick, true)
     return () => document.removeEventListener('click', onClick, true)
+  }, [])
+
+  // Endless animations rest while they are off screen.
+  useEffect(() => {
+    // Going on from the original start keeps those that pulse together in step.
+    const starts = new WeakMap<Animation, Animation['startTime']>()
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        for (const animation of endlessAnimations(target.getAnimations())) {
+          if (isIntersecting) {
+            const start = starts.get(animation)
+            if (start == null) continue
+            animation.startTime = start
+            starts.delete(animation)
+          } else if (animation.startTime !== null) {
+            starts.set(animation, animation.startTime)
+            animation.pause()
+          }
+        }
+      }
+    })
+    const watch = (target: Element) => {
+      // Again for one already watched, whose animation is new.
+      observer.unobserve(target)
+      observer.observe(target)
+    }
+    const onStart = (e: AnimationEvent) => {
+      if (ENDLESS.has(e.animationName) && e.target instanceof Element) watch(e.target)
+    }
+    document.addEventListener('animationstart', onStart)
+    for (const { effect } of endlessAnimations(document.getAnimations())) {
+      if (effect instanceof KeyframeEffect && effect.target) watch(effect.target)
+    }
+    return () => {
+      document.removeEventListener('animationstart', onStart)
+      observer.disconnect()
+    }
   }, [])
 
   // Sections below the fold fade up, and their headings type out like a terminal.

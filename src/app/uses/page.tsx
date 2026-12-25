@@ -1,9 +1,8 @@
 import Image from 'next/image'
-import { Suspense } from 'react'
 
-import { Back } from '@/app/blog/back'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { HashScroll } from '@/components/hash-scroll'
+import { PageHead } from '@/components/page-head'
 import { SectionBar } from '@/components/section-bar'
 import { BLUR_FADE_DELAY, SITE_INFO } from '@/data/config'
 import { USES_SECTIONS } from '@/data/page-sections'
@@ -161,19 +160,7 @@ export default function UsesPage () {
     <main className='flex w-full flex-col gap-4 font-ibm'>
       <HashScroll />
       <SectionBar items={USES_SECTIONS} />
-      <section className='tile relative'>
-        <div className='border-b px-4 py-2'>
-          <Suspense>
-            <Back />
-          </Suspense>
-        </div>
-        <BlurFade delay={BLUR_FADE_DELAY}>
-          <h1 className='px-4 pt-6 font-doto text-4xl font-extrabold'>Uses</h1>
-          <p className='px-4 pt-2 pb-6 text-sm text-muted-foreground'>
-            How I build with AI coding agents: Claude Code writes, Codex reviews, and I decide what ships.
-          </p>
-        </BlurFade>
-      </section>
+      <PageHead id='uses-header' title='Uses' description='How I build with AI coding agents: Claude Code writes, Codex reviews, and I decide what ships.' />
 
       <section id='workflow' className='tile relative'>
         <div className='border-b px-4 py-2 text-xs text-muted-foreground'># workflow</div>
@@ -192,19 +179,17 @@ export default function UsesPage () {
               {group.items.map((item, i) => {
                 const a = ACCENTS[item.accent ?? group.accent]
                 return (
-                  <BlurFade key={item.name} delay={BLUR_FADE_DELAY * (gi * 2 + i + 2)}>
-                    <li className={`flex gap-3 px-4 py-3 transition-colors ${a.row}`}>
-                      <span className='mt-0.5 flex size-5 shrink-0 items-center justify-center'>
-                        <ItemIcon icon={item.icon} iconDark={item.iconDark} dot={a.dot} />
-                      </span>
-                      <div className='min-w-0'>
-                        <p className='flex flex-wrap items-center gap-2 text-sm font-semibold'>
-                          {item.name}
-                          {item.tag && <span className={`rounded-md border px-1.5 text-[11px] font-normal ${a.tag}`}>{item.tag}</span>}
-                        </p>
-                        <p className='mt-0.5 text-sm text-muted-foreground'>{item.note}</p>
-                      </div>
-                    </li>
+                  <BlurFade as='li' key={item.name} delay={BLUR_FADE_DELAY * (gi * 2 + i + 2)} className={`flex gap-3 px-4 py-3 transition-colors ${a.row}`}>
+                    <span className='mt-0.5 flex size-5 shrink-0 items-center justify-center'>
+                      <ItemIcon icon={item.icon} iconDark={item.iconDark} dot={a.dot} />
+                    </span>
+                    <div className='min-w-0'>
+                      <p className='flex flex-wrap items-center gap-2 text-sm font-semibold'>
+                        {item.name}
+                        {item.tag && <span className={`rounded-md border px-1.5 text-[11px] font-normal ${a.tag}`}>{item.tag}</span>}
+                      </p>
+                      <p className='mt-0.5 text-sm text-muted-foreground'>{item.note}</p>
+                    </div>
                   </BlurFade>
                 )
               })}

@@ -903,6 +903,7 @@ export const DATA = {
       { name: 'Fumadocs', url: 'https://fumadocs.dev' },
       { name: 'Tailwind CSS', url: 'https://tailwindcss.com' },
       { name: 'Vercel', url: 'https://vercel.com' },
+      { name: 'Open-Meteo', url: 'https://open-meteo.com' },
     ],
     socialLinks: [
       {

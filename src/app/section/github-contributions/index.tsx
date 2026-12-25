@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 
 import GitContributionSection, { GitHubContributionFallback } from './git-contribution-section'
+import { PauseOffscreen } from '@/components/magicui/pause-offscreen'
 import { getGitHubContributions } from '@/data/github-contributions'
 
 export function GitHubContributions () {
@@ -9,7 +10,10 @@ export function GitHubContributions () {
   return (
     <section id='github-contributions' className='tile relative'>
       <Suspense fallback={<GitHubContributionFallback />}>
-        <GitContributionSection contributions={contributions} />
+        {/* The busiest days pulse for ever. */}
+        <PauseOffscreen>
+          <GitContributionSection contributions={contributions} />
+        </PauseOffscreen>
       </Suspense>
     </section>
   )

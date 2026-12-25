@@ -12,17 +12,17 @@ const PAD = 5
 const sum = (from: number, steps: string[]) => `calc(${[`${from}px`, ...steps].join(' + ')})`
 
 // The thumb of the stack strip. The edge in front leaves first and the edge behind catches up, so it stretches on the
-// way to the next cell (the home panel's nav does the same).
+// way to the next cell (the home panel's nav does the same). It is quick: scrolling rarely stops with it between two.
 function thumbStyle (stops: { x: number, a: number, b: number }[], w: number) {
   const run = [...stops].sort((p, q) => p.a - q.a)
   const left: string[] = []
   const right: string[] = []
   for (let i = 1; i < run.length; i++) {
     const dx = run[i]!.x - run[i - 1]!.x
-    const start = (run[i - 1]!.b + run[i]!.a) / 2 - 0.035
-    const lag = 0.025 * w / Math.abs(dx) // less over a long way, so it never covers half the strip
-    const lead = `${seg(start, start + 0.045)} * ${dx}px`
-    const trail = `${seg(start + lag, start + 0.045 + lag)} * ${dx}px`
+    const start = (run[i - 1]!.b + run[i]!.a) / 2 - 0.013
+    const lag = 0.01 * w / Math.abs(dx) // less over a long way, so it never covers half the strip
+    const lead = `${seg(start, start + 0.016)} * ${dx}px`
+    const trail = `${seg(start + lag, start + 0.016 + lag)} * ${dx}px`
     left.push(dx > 0 ? trail : lead)
     right.push(dx > 0 ? lead : trail)
   }
@@ -89,14 +89,16 @@ export function Lights ({ x, y }: { x: number, y: number }) {
   )
 }
 
-// Paint shared by every diagram, once per page: diagram.css points at these ids and sets the stops per theme.
-export function DiagramDefs () {
-  const gradients = ['face', 'rim', 'thumb', 'accent', 'wall']
+const GRADIENTS = ['face', 'rim', 'thumb', 'accent', 'wall'] as const
+
+// Paint of the diagrams: diagram.css points at these ids and sets the stops per theme. The whole set goes once on a page;
+// a figure with its own hues adds its `accent` and `wall` under a suffix (diagram-slot.tsx).
+export function DiagramDefs ({ only = GRADIENTS, suffix = '' }: { only?: readonly (typeof GRADIENTS[number])[], suffix?: string }) {
   return (
     <svg width={0} height={0} aria-hidden='true' className='dg-defs absolute'>
       <defs>
-        {gradients.map((name) => (
-          <linearGradient key={name} id={`dg-${name}`} x1={0} y1={0} x2={name === 'wall' ? 1 : 0} y2={1}>
+        {only.map((name) => (
+          <linearGradient key={name} id={`dg-${name}${suffix}`} x1={0} y1={0} x2={name === 'wall' ? 1 : 0} y2={1}>
             <stop offset={0} style={{ stopColor: `var(--dg-${name}-0)` }} />
             <stop offset={name === 'rim' ? 0.35 : 1} style={{ stopColor: `var(--dg-${name}-1)` }} />
           </linearGradient>

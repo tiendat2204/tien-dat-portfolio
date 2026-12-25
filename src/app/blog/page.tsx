@@ -1,16 +1,12 @@
 import { HoverPrefetchLink } from '@/components/hover-prefetch-link'
-import React, { Suspense } from 'react'
 import { BlurFade } from '@/components/magicui/blur-fade'
-import { Icons } from '@/components/icons'
+import { PageHead } from '@/components/page-head'
 import { getAllPosts } from '@/data/blog'
 import type { Post } from '@/types/blog'
 import { BLUR_FADE_DELAY, SITE_INFO } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import { buildPageMetadata } from '@/lib/seo/metadata'
-import { Badge } from '@/components/ui/badge'
 import Image from 'next/image'
-import { Back } from '@/app/blog/back'
-import { BackgroundHero } from '@/components/landing/background-hero'
 export const metadata = buildPageMetadata({
   siteUrl: SITE_INFO.url,
   siteName: SEO_PROFILE.name,
@@ -23,30 +19,13 @@ export default function BlogPage () {
   const posts: Post[] = getAllPosts()
   return (
     <main className='flex w-full flex-col gap-4'>
-      <section id='blog-header' className='tile relative'>
-        <div className='flex w-full items-center justify-between border-b'>
-          <Suspense>
-            <div className='px-4'>
-              <Back />
-            </div>
-          </Suspense>
-          <div className='mr-4 size-6'>
-            <Icons.Logo />
-          </div>
-        </div>
-        <div className='relative border-b'>
-          <BackgroundHero />
-        </div>
-        <BlurFade delay={BLUR_FADE_DELAY}>
-          <p className='px-4 py-3 text-sm text-muted-foreground'>Thoughts, ideas, and reflections</p>
-        </BlurFade>
-      </section>
+      <PageHead id='blog-header' title='Blog' description='Thoughts, ideas, and reflections.' />
 
       <section id='blog-posts' className='tile relative'>
 
         <div className='border-b'>
           <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
-            <h1 className='text-2xl font-extrabold px-4 py-2 font-doto'>All Posts</h1>
+            <h2 className='text-2xl font-extrabold px-4 py-2 font-doto'>All Posts</h2>
           </BlurFade>
         </div>
 
@@ -71,13 +50,13 @@ export default function BlogPage () {
                                 className='rounded-xl object-cover h-full w-20 min-[380px]:w-36 md:w-40 lg:w-48'
                               />
                               {post.metadata.new && (
-                                <Badge variant='default' className='bg-primary absolute top-2 left-2 text-primary-foreground text-xs h-4.5 px-2 py-1'>NEW</Badge>
+                                <span className='glass-bar absolute left-2 top-2 flex h-6 items-center px-2.5 text-[11px] font-medium'>New</span>
                               )}
                             </div>
                           )}
                           <div className='min-w-0 flex-1 break-words'>
                             <div className='flex items-center gap-3 mb-1'>
-                              <h2 className='text-base font-bold line-clamp-3 sm:text-xl sm:line-clamp-2'>{post.metadata.title}</h2>
+                              <h3 className='text-base font-bold line-clamp-3 sm:text-xl sm:line-clamp-2'>{post.metadata.title}</h3>
                             </div>
                             <div className='text-sm text-muted-foreground mb-2'>
                               {new Date(post.metadata.publishedAt).toLocaleDateString('en-US', {
@@ -88,17 +67,7 @@ export default function BlogPage () {
                             </div>
                             <p className='text-sm text-muted-foreground line-clamp-2'>{post.metadata.description || post.metadata.summary}</p>
                             {post.metadata.tags && post.metadata.tags.length > 0 && (
-                              <div className='flex flex-wrap gap-1.5 mt-2'>
-                                {post.metadata.tags.map((tag: string) => (
-                                  <Badge
-                                    key={tag}
-                                    variant='outline'
-                                    className='text-xs hover:bg-primary/10 hover:border-primary/20 transition-colors'
-                                  >
-                                    # {tag}
-                                  </Badge>
-                                ))}
-                              </div>
+                              <p className='mt-2 truncate text-xs text-muted-foreground'>{post.metadata.tags.slice(0, 3).join(' · ')}</p>
                             )}
                           </div>
                         </div>

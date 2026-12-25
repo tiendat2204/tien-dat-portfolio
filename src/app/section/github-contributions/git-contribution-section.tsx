@@ -12,12 +12,60 @@ import {
 import { GITHUB_USERNAME } from '@/data/config'
 import { format } from 'date-fns'
 import { LoaderIcon } from 'lucide-react'
-import { use, useEffect, useRef, useState } from 'react'
+import { memo, use, useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 
 interface GitContributionSectionProps {
   contributions: Promise<Activity[] | null>;
 }
+
+// Apart from the tooltip, which moves from cell to cell as the page scrolls under the pointer: 366 cells need not follow.
+const Calendar = memo(function Calendar ({ data }: { data: Activity[] }) {
+  return (
+    <ContributionGraph
+      className='mx-auto p-4 scroll-fade-x no-scrollbar'
+      data={data}
+      blockSize={11}
+      blockMargin={4}
+      blockRadius={3}
+    >
+      <ContributionGraphCalendar
+        className='hidden-scrollbar '
+        title='GitHub Contributions'
+      >
+        {({ activity, dayIndex, weekIndex }) => (
+          <ContributionGraphBlock
+            activity={activity}
+            className='cg-day'
+            dayIndex={dayIndex}
+            weekIndex={weekIndex}
+          />
+        )}
+      </ContributionGraphCalendar>
+
+      <ContributionGraphFooter className=''>
+        <ContributionGraphTotalCount>
+          {({ totalCount, year }) => (
+            <div className='text-muted-foreground'>
+              {totalCount.toLocaleString('en')} contributions in {year} on{' '}
+              <a
+                className='font-medium underline underline-offset-4'
+                href={`https://github.com/${GITHUB_USERNAME}`}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                GitHub
+              </a>
+              .
+            </div>
+          )}
+        </ContributionGraphTotalCount>
+
+        <ContributionGraphLegend />
+      </ContributionGraphFooter>
+    </ContributionGraph>
+  )
+})
 
 const GitContributionSection = ({ contributions }: GitContributionSectionProps) => {
   const data = use(contributions)
@@ -67,48 +115,7 @@ const GitContributionSection = ({ contributions }: GitContributionSectionProps) 
           {tip.text}
         </p>
       )}
-      <ContributionGraph
-        className='mx-auto p-4 scroll-fade-x no-scrollbar'
-        data={data}
-        blockSize={11}
-        blockMargin={4}
-        blockRadius={3}
-      >
-        <ContributionGraphCalendar
-          className='hidden-scrollbar '
-          title='GitHub Contributions'
-        >
-          {({ activity, dayIndex, weekIndex }) => (
-            <ContributionGraphBlock
-              activity={activity}
-              className='cg-day'
-              dayIndex={dayIndex}
-              weekIndex={weekIndex}
-            />
-          )}
-        </ContributionGraphCalendar>
-
-        <ContributionGraphFooter className=''>
-          <ContributionGraphTotalCount>
-            {({ totalCount, year }) => (
-              <div className='text-muted-foreground'>
-                {totalCount.toLocaleString('en')} contributions in {year} on{' '}
-                <a
-                  className='font-medium underline underline-offset-4'
-                  href={`https://github.com/${GITHUB_USERNAME}`}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  GitHub
-                </a>
-                .
-              </div>
-            )}
-          </ContributionGraphTotalCount>
-
-          <ContributionGraphLegend />
-        </ContributionGraphFooter>
-      </ContributionGraph>
+      <Calendar data={data} />
     </div>
   )
 }

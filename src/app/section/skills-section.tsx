@@ -1,50 +1,9 @@
-'use client'
-
 import { Badge } from '@/components/ui/badge'
 import { DATA } from '@/data/resume'
 import { BlurFade } from '@/components/magicui/blur-fade'
-import Image from 'next/image'
+import { SkillBadge, SkillIcon } from './skill-badge'
 
 const BLUR_FADE_DELAY = 0.04
-
-interface SkillBadgeProps {
-  name: string;
-  icon?: string;
-  iconDark?: string;
-  variant?: 'secondary' | 'outline';
-}
-
-function SkillIcon ({ name, icon, iconDark }: { name: string; icon?: string; iconDark?: string }) {
-  if (!icon) {
-    return (
-      <span aria-hidden='true' className='flex size-3.5 shrink-0 items-center justify-center'>
-        <span className='size-1.5 bg-foreground' />
-      </span>
-    )
-  }
-  const img = (src: string, className: string) => (
-    <Image src={`/icons/${src}`} alt={name} width={14} height={14} className={`size-3.5 shrink-0 ${className}`} />
-  )
-  if (!iconDark) return img(icon, '')
-  return (
-    <>
-      {img(icon, 'dark:hidden')}
-      {img(iconDark, 'hidden dark:block')}
-    </>
-  )
-}
-
-export function SkillBadge ({ name, icon, iconDark, variant = 'secondary' }: SkillBadgeProps) {
-  return (
-    <Badge
-      variant={variant}
-      className='text-xs font-medium py-2.5'
-    >
-      <SkillIcon name={name} icon={icon} iconDark={iconDark} />
-      {name}
-    </Badge>
-  )
-}
 
 type Skill = { readonly name: string; readonly icon?: string; readonly iconDark?: string }
 

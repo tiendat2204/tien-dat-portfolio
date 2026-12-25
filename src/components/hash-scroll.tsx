@@ -8,7 +8,7 @@ const SETTLE_MS = 8000
 
 // Page position ignoring transforms: a section that has not faded in yet is shifted down (ui-effects.tsx), and
 // getBoundingClientRect would aim that much too low, cutting off the heading.
-function layoutTop (el: HTMLElement) {
+export function layoutTop (el: HTMLElement) {
   let top = 0
   for (let node: HTMLElement | null = el; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop
   return top

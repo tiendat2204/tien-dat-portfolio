@@ -2,13 +2,18 @@
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 
 import { RUN_EVENT, STATUS_EVENT, storeOn, usePrefs, useTabHidden } from '@/components/agent-shared'
+import { useNearAtRest } from '@/components/magicui/at-rest'
 import { AGENTS, BUILD_STEPS, type AgentId } from '@/data/agents'
 
 // The avatars draw on a canvas with a sizeable library behind them, so they load after the page, on their own.
-const AgentDot = dynamic(() => import('@/registry/AgentDot/agent-dot').then((m) => m.AgentDot), { ssr: false })
+// Memoised because an avatar is drawn again on every render.
+const AgentDot = memo(dynamic(() => import('@/registry/AgentDot/agent-dot').then((m) => m.AgentDot), { ssr: false }))
+
+// The build itself (agent-swarm-lazy.tsx) loads when asked for; fetching it as the button is approached hides the wait.
+const preloadBuild = () => { import('@/components/agent-swarm').catch(() => {}) }
 
 // The same cast as real controls in "How I build": who each agent is, the build as text, and the switches.
 export function AgentCast () {
@@ -16,10 +21,11 @@ export function AgentCast () {
   const hidden = useTabHidden()
   const [open, setOpen] = useState<AgentId | null>(null)
   const [status, setStatus] = useState('')
-  const [seen, setSeen] = useState(false)
   // The plush avatars are costly to animate: only the one under the pointer, or the open one, moves.
   const [near, setNear] = useState<AgentId | null>(null)
   const ref = useRef<HTMLDivElement>(null)
+  // Once drawn they stay: drawing the fur again each time the block scrolled back into view froze the scroll.
+  const seen = useNearAtRest(ref, '200px 0px')
   const current = AGENTS.find((a) => a.id === open)
 
   // Each line of a running build is announced from here.
@@ -27,14 +33,6 @@ export function AgentCast () {
     const onStatus = (e: Event) => setStatus((e as CustomEvent<string>).detail)
     window.addEventListener(STATUS_EVENT, onStatus)
     return () => window.removeEventListener(STATUS_EVENT, onStatus)
-  }, [])
-
-  // The avatars only draw while this block is on screen.
-  useEffect(() => {
-    if (!ref.current) return
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting))
-    observer.observe(ref.current)
-    return () => observer.disconnect()
   }, [])
 
   return (
@@ -66,7 +64,7 @@ export function AgentCast () {
         ))}
         {!still && (
           <span className='ml-auto flex gap-3 text-xs text-muted-foreground'>
-            <button type='button' className='min-h-6 transition-colors hover:text-foreground' onClick={() => window.dispatchEvent(new CustomEvent(RUN_EVENT, { detail: { section: 'how-i-build' } }))}>
+            <button type='button' className='min-h-6 transition-colors hover:text-foreground' onPointerEnter={preloadBuild} onFocus={preloadBuild} onClick={() => window.dispatchEvent(new CustomEvent(RUN_EVENT, { detail: { section: 'how-i-build' } }))}>
               [▶ run build]
             </button>
             {roomy && (

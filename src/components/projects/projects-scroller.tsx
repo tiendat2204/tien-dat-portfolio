@@ -5,21 +5,24 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLenis } from 'lenis/react'
 import { useEffect, useRef, type ReactNode } from 'react'
 
-import { createFrameThrottle } from '@/lib/projects/frame-throttle'
 import { PIN_MIN_WIDTH, PIN_START, PIN_VIEWPORTS, scrollPlan } from '@/lib/projects/scroll-plan'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Figures read progress from these two outputs, so no React re-render is involved.
+// Two outputs, so no React re-render is involved: `data-progress` for the header's section row, and `--p` for the drawing.
+// `--p` is inherited, so every write restyles all that is under it: it goes on the drawing alone, and only when it changed.
 function writeProgress (section: HTMLElement, progress: number) {
-  section.dataset.progress = progress.toFixed(4)
-  section.style.setProperty('--p', progress.toFixed(4))
+  const value = progress.toFixed(4)
+  if (section.dataset.progress === value) return
+  section.dataset.progress = value
+  section.querySelector<SVGElement>('svg.dg')?.style.setProperty('--p', value)
 }
 
 export function ProjectsScroller ({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null)
 
-  // Keep ScrollTrigger in step with the global Lenis instance (never create another one).
+  // Keep ScrollTrigger in step with the global Lenis instance (never create another one). Its own scroll listener runs a
+  // frame later, which would show as a jump where a figure pins.
   useLenis(() => ScrollTrigger.update())
 
   useEffect(() => {
@@ -28,15 +31,24 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
     const sections = gsap.utils.toArray<HTMLElement>('section', root)
     const mm = gsap.matchMedia()
     const touch = new AbortController()
-    // Lazy figures and fonts change heights after mount, so triggers must be re-measured (never in static mode).
+    // Late fonts change heights after mount, so triggers must be re-measured (never in static mode). Only the copy and the
+    // figures are watched: the root also holds the pin spacers, so a refresh would set off the next one.
     let hasTriggers = false
-    const throttle = createFrameThrottle(
-      () => { if (hasTriggers) ScrollTrigger.refresh() },
-      cb => requestAnimationFrame(cb),
-      id => cancelAnimationFrame(id)
-    )
-    const observer = new ResizeObserver(() => throttle.request())
-    observer.observe(root)
+    const sizes = new Map<Element, DOMRectReadOnly>()
+    const observer = new ResizeObserver((entries) => {
+      let changed = false
+      for (const { target, contentRect } of entries) {
+        const last = sizes.get(target)
+        // Pinning rounds a figure's size up to whole pixels: that is not a change.
+        if (last && Math.abs(last.width - contentRect.width) <= 1 && Math.abs(last.height - contentRect.height) <= 1) continue
+        sizes.set(target, contentRect)
+        // The first report is the size the triggers were created with.
+        if (last) changed = true
+      }
+      // `true`: debounced together with ScrollTrigger's own window resize, and held back until scrolling stops.
+      if (changed && hasTriggers) ScrollTrigger.refresh(true)
+    })
+    root.querySelectorAll('section > :not([data-pin]), [data-pin] > *').forEach(element => observer.observe(element))
 
     mm.add(
       // matchMedia only runs the callback when a condition matches, so `narrow` keeps the stacked mode reachable.
@@ -55,8 +67,9 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
           return
         }
 
+        // All writes before the first trigger, which measures the page.
+        sections.forEach(section => writeProgress(section, 0))
         sections.forEach((section) => {
-          writeProgress(section, 0)
           if (mode === 'pinned') {
             ScrollTrigger.create({
               trigger: section.querySelector('[data-pin]'),
@@ -97,7 +110,6 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
 
     return () => {
       observer.disconnect()
-      throttle.cancel()
       touch.abort()
       mm.revert()
     }

@@ -8,7 +8,7 @@ import { ChevronRightIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import React from 'react'
 import { Icon } from '@/components/Icon'
-import { SkillBadge } from '@/app/section/skills-section'
+import { SkillBadge } from '@/app/section/skill-badge'
 import { BlurFade } from '@/components/magicui/blur-fade'
 
 const DESCRIPTION_LIMIT = 6
@@ -108,7 +108,8 @@ export const ResumeCard = ({
           </CardHeader>
           {description && (
             <m.div
-              initial={{ opacity: 0, height: 0 }}
+              // Starts as it is: growing open on load moved the page and made every frame a layout.
+              initial={false}
               animate={{
                 opacity: isExpanded ? 1 : 0,
                 height: isExpanded ? 'auto' : 0,
@@ -119,19 +120,13 @@ export const ResumeCard = ({
               }}
               className='text-xs px-2 sm:px-4'
             >
-              <m.ul
-                className={cn('list-disc space-y-1 sm:space-y-2 pl-3 sm:pl-4', isExpanded ? 'pt-2 sm:pt-4' : '')}
-                transition={{
-                  duration: 0.4,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
+              <ul className={cn('list-disc space-y-1 sm:space-y-2 pl-3 sm:pl-4', isExpanded ? 'pt-2 sm:pt-4' : '')}>
                 {visibleItems.map((item, index) => (
                   <li key={index} className='text-muted-foreground'>
                     {item}
                   </li>
                 ))}
-              </m.ul>
+              </ul>
               {items.length > DESCRIPTION_LIMIT && (
                 <button
                   type='button'

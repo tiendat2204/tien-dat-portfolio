@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
@@ -17,33 +17,33 @@ type WorkTimelineProps = {
   end?: TimelineStop & { href: string }
 }
 
-// The rail runs across the row from `sm` up, and down the left edge on phones.
-const STOP = 'group relative flex min-w-0 flex-1 items-center gap-3 py-3 pl-7 text-left sm:flex-col sm:items-start sm:gap-2 sm:py-0 sm:pl-0 sm:pr-4 sm:pt-8 focus-visible:outline-none focus-visible:ring-0'
+// Cards side by side from `sm` up, rows on phones. The line after each logo is the rail: it leads back in time.
+const STOP = 'group relative flex min-w-0 flex-1 items-center gap-3 rounded-xl p-3 text-left sm:flex-col sm:items-stretch focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
 
-function StopBody ({ stop, active }: { stop: TimelineStop, active: boolean }) {
+function StopBody ({ stop, active, last }: { stop: TimelineStop, active: boolean, last?: boolean }) {
+  const now = stop.period.endsWith('Now')
   return (
     <>
-      <span aria-hidden='true' className='absolute bottom-0 left-[5px] top-0 w-px bg-border sm:bottom-auto sm:left-0 sm:right-0 sm:top-[5px] sm:h-px sm:w-auto' />
-      <span
-        aria-hidden='true'
-        className={cn(
-          'absolute left-[5px] top-1/2 h-1/2 w-px origin-top bg-gradient-to-b from-foreground to-transparent transition-transform duration-500 ease-out motion-reduce:transition-none sm:left-0 sm:right-0 sm:top-[5px] sm:h-px sm:w-auto sm:origin-left sm:bg-gradient-to-r',
-          active ? 'scale-100' : 'scale-y-0 sm:scale-x-0 sm:scale-y-100'
-        )}
-      />
-      <span aria-hidden='true' className='absolute left-0 top-1/2 size-[11px] -translate-y-1/2 rounded-full bg-background p-0.5 ring-2 ring-background sm:top-0 sm:translate-y-0'>
-        {active && <span className='absolute inset-0 rounded-full bg-foreground/50 motion-safe:animate-ping' />}
-        <span className={cn('relative block size-full rounded-full transition-colors', active ? 'bg-foreground' : 'bg-muted-foreground/40 group-hover:bg-foreground')} />
-      </span>
-      <span className='flex min-w-0 flex-1 items-center gap-2 sm:flex-none'>
-        <span className='flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-white text-xs font-medium text-black'>
+      <span className='flex shrink-0 items-center gap-3'>
+        <span
+          className={cn(
+            'flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white text-sm font-medium text-black shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_2px_6px_-1px_rgb(0_0_0/0.25)] transition-[filter,opacity] duration-300',
+            !active && 'opacity-70 saturate-50 group-hover:opacity-100 group-hover:saturate-100'
+          )}
+        >
           {stop.logo
-            ? <Image src={stop.logo} alt='' width={28} height={28} className='size-full object-contain' />
+            ? <Image src={stop.logo} alt='' width={40} height={40} className='size-full object-contain' />
             : stop.name.charAt(0)}
         </span>
-        <span className={cn('truncate text-sm transition-colors group-hover:text-foreground group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4', active ? 'font-semibold text-foreground' : 'text-muted-foreground')}>{stop.name}</span>
+        {!last && <span aria-hidden='true' className={cn('hidden h-px flex-1 bg-gradient-to-r to-transparent transition-colors duration-300 sm:block', active ? 'from-foreground/50' : 'from-foreground/20')} />}
       </span>
-      <span className='shrink-0 text-xs tabular-nums text-muted-foreground'>{stop.period}</span>
+      <span className='min-w-0 flex-1'>
+        <span className={cn('block truncate text-[13px] font-medium transition-colors', active ? 'text-foreground' : 'text-foreground/75 group-hover:text-foreground')}>{stop.name}</span>
+        <span className='mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-xs tabular-nums text-muted-foreground'>
+          {now && <span aria-hidden='true' className='size-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400' />}
+          {stop.period}
+        </span>
+      </span>
     </>
   )
 }
@@ -72,8 +72,13 @@ export function WorkTimeline ({ stops, end }: WorkTimelineProps) {
 
   return (
     <div>
-      <div className='flex flex-col border-b px-4 py-3 sm:flex-row sm:py-6'>
-        <div role='tablist' aria-label='Work history' onKeyDown={onKeyDown} className='flex min-w-0 flex-col sm:flex-row' style={{ flex: stops.length }}>
+      <div className='mx-4 mt-4 flex flex-col rounded-2xl bg-foreground/[0.05] p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/0.1)] sm:flex-row'>
+        <div role='tablist' aria-label='Work history' onKeyDown={onKeyDown} className='relative flex min-w-0 flex-col sm:flex-row' style={{ flex: stops.length, '--n': stops.length, '--i': active } as CSSProperties}>
+          {/* One raised card that slides to the chosen stop. */}
+          <span
+            aria-hidden='true'
+            className='absolute left-0 top-0 h-[calc(100%/var(--n))] w-full translate-y-[calc(var(--i)*100%)] rounded-xl bg-(image:--pill) shadow-(--pill-shadow) transition-transform duration-500 ease-[cubic-bezier(0.3,1.2,0.4,1)] motion-reduce:transition-none sm:h-full sm:w-[calc(100%/var(--n))] sm:translate-x-[calc(var(--i)*100%)] sm:translate-y-0'
+          />
           {stops.map((stop, i) => (
             <button
               key={stop.id}
@@ -93,7 +98,7 @@ export function WorkTimeline ({ stops, end }: WorkTimelineProps) {
         </div>
         {end && (
           <a href={end.href} className={STOP}>
-            <StopBody stop={end} active={false} />
+            <StopBody stop={end} active={false} last />
           </a>
         )}
       </div>

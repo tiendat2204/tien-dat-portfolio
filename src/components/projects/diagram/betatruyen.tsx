@@ -122,10 +122,10 @@ export function BetatruyenDiagram () {
       <g style={ghost(0.06, 0.18)}>
         <rect x={ITEMS.x} y={ITEMS.y} width={ITEMS.w} height={ITEMS.h} className='dg-fill dg-win' />
         <text x={368} y={204}>sưu tầm</text>
-        <Item x={476} y={204} kind='củ hành' r={5} />
-        <text x={490} y={204}>củ hành</text>
-        <Item x={552} y={204} kind='vật bảo' r={5} />
-        <text x={566} y={204}>vật bảo</text>
+        <Item x={462} y={204} kind='củ hành' r={5} />
+        <text x={474} y={204}>củ hành</text>
+        <Item x={536} y={204} kind='vật bảo' r={5} />
+        <text x={549} y={204}>vật bảo</text>
       </g>
       {SLOTS.map(({ x, y }, i) => (
         <rect key={i} x={x} y={y} width={SLOT} height={SLOT} className='dg-edge dg-dash' style={ghost(0.14 + i * 0.01, 0.22 + i * 0.01)} />

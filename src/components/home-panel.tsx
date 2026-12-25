@@ -3,11 +3,14 @@ import { DotDisplay } from '@/components/dot-display'
 import { PanelDrawing, PanelName } from '@/components/home-nav'
 import { Status, StatusIndicator, StatusLabel } from '@/components/kibo-ui/status'
 import { LocalTime } from '@/components/local-time'
+import { getGitHubContributions } from '@/data/github-contributions'
 import { DATA } from '@/data/resume'
 
 // Who this is and how to reach them. From xl up it stays pinned beside the page, under the header
 // (page-frame.tsx); below that it is the top of the home page.
 export function HomePanel () {
+  // Not awaited: a slow contributions API must not hold up every page.
+  const days = getGitHubContributions().then((all) => (all ?? []).slice(-7).map(({ date, count }) => ({ date, count })))
   return (
     <aside
       aria-label='Profile'
@@ -56,7 +59,7 @@ export function HomePanel () {
         </div>
 
         {/* Takes whatever height the window has left, so the panel reaches the bottom at every size. */}
-        <DotDisplay className='relative mx-3 mt-3 hidden min-h-0 flex-1 cursor-pointer overflow-hidden rounded-xl bg-foreground/[0.04] shadow-[inset_0_1px_3px_rgb(0_0_0/0.12)] outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring xl:block [@media(max-height:40rem)]:hidden' />
+        <DotDisplay days={days} className='relative mx-3 mt-3 hidden min-h-0 flex-1 cursor-pointer overflow-hidden rounded-xl bg-foreground/[0.04] shadow-[inset_0_1px_3px_rgb(0_0_0/0.12)] outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring xl:block [@media(max-height:40rem)]:hidden' />
 
         <div className='grid shrink-0 grid-cols-2 gap-2 p-3 text-sm'>
           <a href='/TrieuTienDatCV.pdf' target='_blank' rel='noopener noreferrer' className='flex h-9 items-center justify-center glass-dark rounded-full font-medium transition-transform active:scale-[0.97]'>Resume</a>

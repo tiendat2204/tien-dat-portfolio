@@ -34,17 +34,17 @@ const NECK = 'M376 26C382 32 386 32 392 26V46C386 40 382 40 376 46Z'
 const pill = (x: number, y: number, w: number, h: number, r: number) =>
   `M${x} ${y}H${x + w}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}Z`
 
-// Callouts: one column on the right; each leader runs left, then up to the part it names. Ordered so leaders nest
-// without crossing; `late` leaders wait until their part exists.
+// Callouts: one column on the right; each leader runs left, then up to the part it names. A leader shows only
+// while its part is on.
 const CALLOUT = { x: 464, w: 140, h: 34 }
 const LEAD_Y = 54
 const CALLOUTS = [
-  { label: 'usage ring', sub: 'claude · codex quota', y: 84, tx: BUBBLE.cx, a: 0.84, b: 0.99, late: true },
-  { label: 'split island', sub: 'a second activity buds', y: 128, tx: 384, a: 0.5, b: 0.6, late: true },
-  { label: 'allow / deny', sub: 'agent asks to run', y: 172, tx: CX, a: 0.6, b: 0.83, late: false },
-  { label: 'now playing', sub: 'art · synced lyrics', y: 216, tx: 274, a: 0.2, b: 0.43, late: false },
+  { label: 'usage ring', sub: 'claude · codex quota', y: 84, tx: BUBBLE.cx, a: 0.84, b: 0.99 },
+  { label: 'split island', sub: 'a second activity buds', y: 128, tx: 384, a: 0.5, b: 0.6 },
+  { label: 'allow / deny', sub: 'agent asks to run', y: 172, tx: CX, a: 0.6, b: 0.83 },
+  { label: 'now playing', sub: 'art · synced lyrics', y: 216, tx: 274, a: 0.2, b: 0.43 },
 ] as const
-const leader = (y: number, tx: number) => `M${CALLOUT.x} ${y}H${tx}V${LEAD_Y}`
+const leader = (y: number, tx: number) => `M${CALLOUT.x} ${y}H${tx + 10}Q${tx} ${y} ${tx} ${y - 10}V${LEAD_Y}`
 
 // The Rex terminal on the desktop, running Claude Code.
 const TERM = { x: 40, y: 148, w: 200, h: 136 }
@@ -115,12 +115,6 @@ export function TwentySecondDynamicDiagram () {
             <rect x={CALLOUT.x} y={c.y - CALLOUT.h / 2} width={CALLOUT.w} height={CALLOUT.h} className='dg-fill' />
             <text x={CALLOUT.x + 10} y={c.y - 7} style={SMALL}>{c.label}</text>
             <text x={CALLOUT.x + 10} y={c.y + 8} className='dg-dim dg-small'>{c.sub}</text>
-            {!c.late && (
-              <g>
-                <path d={leader(c.y, c.tx)} className='dg-edge' />
-                <rect x={c.tx - 2} y={LEAD_Y - 2} width={4} height={4} className='dg-ink' />
-              </g>
-            )}
           </g>
         ))}
 
@@ -129,19 +123,13 @@ export function TwentySecondDynamicDiagram () {
         <Prompt id='22nd-dynamic-type' cmd={CMD} y={424} from={0.04} to={0.16} />
       </g>
 
-      {/* leaders to the neck and the bubble appear once those exist */}
-      {CALLOUTS.filter(c => c.late).map(c => (
-        <g key={c.label} style={fade(0.52, 0.56)}>
-          <path d={leader(c.y, c.tx)} className='dg-edge' />
-          <rect x={c.tx - 2} y={LEAD_Y - 2} width={4} height={4} className='dg-ink' />
-        </g>
-      ))}
-      {/* each callout and its leader light in its beat */}
+      {/* each callout lights in its beat, and only then points at its part: four leaders at once were a tangle */}
       {CALLOUTS.map(c => (
         <g key={c.label} style={pulse(c.a, c.b, 0.03)}>
           <rect x={CALLOUT.x} y={c.y - CALLOUT.h / 2} width={CALLOUT.w} height={CALLOUT.h} className='dg-wash' />
           <rect x={CALLOUT.x} y={c.y - CALLOUT.h / 2} width={CALLOUT.w} height={CALLOUT.h} className='dg-accent' />
-          <path d={leader(c.y, c.tx)} className='dg-accent' />
+          <path d={leader(c.y, c.tx)} style={ON_LINE} />
+          <circle cx={c.tx} cy={LEAD_Y} r={2.5} style={ON_FILL} />
         </g>
       ))}
 

@@ -39,13 +39,10 @@ export function AwardCard ({
   const photos = images ?? (image ? [image] : [])
 
   return (
-    <m.div
+    <div
       data-jsx={`<AwardCard title="${title}" />`}
       className='relative ml-12 py-4 cursor-pointer group'
       onClick={() => setIsExpanded(!isExpanded)}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3 }}
     >
       <div className='absolute -left-17 top-2 flex items-center justify-center'>
         <Badge
@@ -138,6 +135,6 @@ export function AwardCard ({
           )}
         </m.div>
       </div>
-    </m.div>
+    </div>
   )
 }

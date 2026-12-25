@@ -10,7 +10,8 @@ export async function InsightsSection () {
   const insights = await getUmamiInsights()
   const { range, metrics, daily } = insights ?? { range: '', metrics: [], daily: [] }
   const source = INSIGHTS_SOURCE
-  // Without analytics data (no env vars or API error) the chart shows its loading skeleton.
+  // Without analytics data (no env vars or API error) there is nothing to wait for: a still line, not the chart's loading
+  // skeleton, whose endless shimmer repaints an SVG mask on every frame.
   const empty = daily.length === 0
 
   return (
@@ -59,7 +60,13 @@ export async function InsightsSection () {
       )}
 
       <div className='border-b px-2 py-4'>
-        <InsightsChartLazy data={daily} />
+        {empty
+          ? (
+            <div aria-hidden='true' className='flex h-56 w-full items-end px-4 pb-8'>
+              <div className='w-full border-t border-dashed border-foreground/20' />
+            </div>
+            )
+          : <InsightsChartLazy data={daily} />}
       </div>
 
       <p className='px-4 py-3 text-xs text-muted-foreground'>

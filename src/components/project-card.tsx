@@ -7,7 +7,7 @@ import { ChevronRightIcon } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 import { BlurFade } from '@/components/magicui/blur-fade'
-import { SkillBadge } from '@/app/section/skills-section'
+import { SkillBadge } from '@/app/section/skill-badge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { thumb } from '@/lib/thumb'
 
@@ -127,7 +127,8 @@ export function ProjectCard ({
           </CardHeader>
           {positions[0]?.description && (
             <m.div
-              initial={{ opacity: 0, height: 0 }}
+              // Starts as it is: growing open on load moved the page and made every frame a layout.
+              initial={false}
               animate={{
                 opacity: isExpanded ? 1 : 0,
                 height: isExpanded ? 'auto' : 0,
@@ -138,20 +139,14 @@ export function ProjectCard ({
               }}
               className='text-xs sm:text-sm px-4'
             >
-              <m.ul
-                className={cn('list-disc space-y-2 pl-4', isExpanded ? 'pt-4' : '')}
-                transition={{
-                  duration: 0.4,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
+              <ul className={cn('list-disc space-y-2 pl-4', isExpanded ? 'pt-4' : '')}>
                 {positions[0]?.description && Array.isArray(positions[0].description) &&
                                     positions[0].description.map((item, index) => (
                                       <li key={index} className='text-muted-foreground'>
                                         {item}
                                       </li>
                                     ))}
-              </m.ul>
+              </ul>
 
               {positions[0]?.technologies && positions[0].technologies.length > 0 && (
                 <div className='mt-4 flex flex-wrap gap-2'>

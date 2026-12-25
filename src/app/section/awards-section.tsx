@@ -49,7 +49,7 @@ export function AwardsSection () {
         </div>
         <div className='grid grid-cols-3 gap-2'>
           <div className='col-span-3'>
-            <ImageZoom src={stage} alt='On stage at the HUIT Startup 2026 award ceremony' width={1600} height={900} className='aspect-video w-full rounded-lg border object-cover' />
+            <ImageZoom src={stage} alt='On stage at the HUIT Startup 2026 award ceremony' width={1600} height={900} sizes='(max-width: 768px) 100vw, (max-width: 1024px) 736px, 440px' className='aspect-video w-full rounded-lg border object-cover' />
           </div>
           {rest.map((src, i) => (
             <ImageZoom key={src} src={src} alt={`HUIT Startup 2026, photo ${i + 2}`} width={800} height={533} sizes='(max-width: 1024px) 33vw, 160px' className='aspect-[3/2] w-full rounded-lg border object-cover' />

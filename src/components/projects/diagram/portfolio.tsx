@@ -12,8 +12,8 @@ import { Lights, Prompt, StackStrip } from '@/components/projects/diagram/parts'
   0.66-0.8 the post's component block renders (registry); 0.8-0.95 the theme wash sweeps the window (deploy).
 */
 
-const WIN = { x: 24, y: 24, w: 536, h: 300 }
-const SLOT = { x: 300, y: 96, w: 244, h: 212 }
+const WIN = { x: 24, y: 24, w: 592, h: 300 }
+const SLOT = { x: 300, y: 96, w: 300, h: 212 }
 const CARDS = [0, 1].flatMap(c => [0, 1].map(r => [40 + c * 96, 152 + r * 76] as const))
 const NAV = [['about', 40], ['skills', 100], ['experience', 160], ['awards', 250], ['articles', 316]] as const
 const URL = 'tiendat.work'
@@ -27,7 +27,7 @@ const LAYERS: [string, string, number, number][] = [
   ['deploy', 'Vercel', 0.8, 1.2],
 ]
 
-// The mdx file: starts outside the window on the right, lands in the centre of the post slot.
+// The mdx file: dragged in from the window's right edge, lands in the centre of the post slot.
 const FILE = { x: 576, y: 180, w: 40, h: 52 }
 const FILE_D = [SLOT.x + SLOT.w / 2 - FILE.x - FILE.w / 2, SLOT.y + SLOT.h / 2 - FILE.y - FILE.h / 2]
 
@@ -50,8 +50,8 @@ export function PortfolioDiagram () {
         <rect x={96} y={30} width={224} height={16} className='dg-well' />
         <text x={104} y={38} className='dg-dim'>{URL}</text>
         <text x={104 + URL.length * 6.6} y={38} style={fade(0.58, 0.66)}>/blog/post</text>
-        <circle cx={540} cy={38} r={5} className='dg-well' />
-        <circle cx={540} cy={38} r={5} className='dg-solid' style={fade(0.9, 0.95)} />
+        <circle cx={600} cy={38} r={5} className='dg-well' />
+        <circle cx={600} cy={38} r={5} className='dg-solid' style={fade(0.9, 0.95)} />
         <rect x={32} y={57} width={49} height={18} className='dg-thumb dg-r-9' style={fade(0.06, 0.12)} />
         {NAV.map(([label, x]) => <text key={label} x={x} y={66} className='dg-dim'>{label}</text>)}
 
@@ -79,16 +79,16 @@ export function PortfolioDiagram () {
         </g>
         <g style={rise(0.46, 0.52, 0, 8)}>
           <path d='M316 120H440' style={{ ...INK, ...bar(8) }} />
-          <path d='M316 142H528M316 154H500M316 166H516M316 178H420' className='dg-edge' style={bar(4)} />
+          <path d='M316 142H584M316 154H556M316 166H572M316 178H476' className='dg-edge' style={bar(4)} />
         </g>
         <g style={rise(0.68, 0.78, 0, 8)}>
-          <rect x={316} y={200} width={212} height={84} className='dg-fill' style={{ stroke: 'var(--dg-accent)' }} />
-          <path d='M332 220H380M344 236H472M344 252H432M332 268H368' className='dg-accent' style={bar(4)} />
+          <rect x={316} y={200} width={268} height={84} className='dg-fill' style={{ stroke: 'var(--dg-accent)' }} />
+          <path d='M332 220H380M344 236H512M344 252H456M332 268H368' className='dg-accent' style={bar(4)} />
         </g>
 
-        {/* ---- deploy: the theme wash sweeps across half the window ---- */}
-        <rect x={WIN.x + 1} y={81} height={WIN.h - 58} className='dg-ink' style={{ width: `calc(${seg(0.82, 0.94)} * ${WIN.w / 2 - 1}px)`, opacity: 0.1 }} />
-        <path d={`M${WIN.x + 1} 81V${WIN.y + WIN.h - 1}`} className='dg-accent' style={{ ...travel(0.82, 0.94, WIN.w / 2 - 1), ...pulse(0.82, 0.97, 0.02) }} />
+        {/* ---- deploy: the theme wash sweeps across the window and lifts ---- */}
+        <rect x={WIN.x + 1} y={81} height={WIN.h - 58} className='dg-ink' style={{ width: `calc(${seg(0.82, 0.94)} * ${WIN.w - 2}px)`, opacity: `calc(0.1 * (1 - ${seg(0.94, 1)}))` }} />
+        <path d={`M${WIN.x + 1} 81V${WIN.y + WIN.h - 1}`} className='dg-accent' style={{ ...travel(0.82, 0.94, WIN.w - 2), ...pulse(0.82, 0.97, 0.02) }} />
 
         {/* ---- the stack strip: one cell per layer, lit while the scene touches it ---- */}
         <StackStrip layers={LAYERS.map(([label, tech, a, b]) => ({ label, tech, lit: [[a, b]] }))} y={356} />

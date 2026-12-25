@@ -28,6 +28,8 @@ export function Header ({ stars }: { stars: number | null }) {
   const pathname = usePathname()
   const lenis = useLenis()
   React.useEffect(() => {
+    // Hides the tab bar (globals.css).
+    document.body.toggleAttribute('data-menu-open', open)
     // Lock the page (and its smooth scroll) behind the open menu.
     if (open) {
       document.body.style.overflow = 'hidden'
@@ -38,6 +40,7 @@ export function Header ({ stars }: { stars: number | null }) {
     }
 
     return () => {
+      document.body.removeAttribute('data-menu-open')
       document.body.style.overflow = ''
       lenis?.start()
     }
@@ -177,35 +180,18 @@ export function Header ({ stars }: { stars: number | null }) {
             </ul>
 
             <p className='px-4 pt-5 pb-1 text-xs text-muted-foreground'># actions</p>
-            <div className='grid grid-cols-3 gap-2'>
-              {DATA.navbar.map((item, i) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className='menu-row flex min-h-14 items-center gap-2 rounded-2xl bg-foreground/5 px-3 text-sm active:bg-muted'
-                  style={{ '--i': MENU_SECTIONS.length + 1 + i } as React.CSSProperties}
-                >
-                  <item.icon className='size-4' />
-                  {item.label}
-                </Link>
-              ))}
-              <Link
-                href='/TrieuTienDatCV.pdf'
-                target='_blank'
-                rel='noopener noreferrer'
-                download
-                // Fill the row: with 4 pages + Resume in 3 columns the last row had an empty grey cell.
-                className={cn(
-                  'menu-row flex min-h-14 items-center gap-2 rounded-2xl bg-foreground/5 px-3 text-sm active:bg-muted',
-                  { 'col-span-2': (DATA.navbar.length + 1) % 3 === 2, 'col-span-3': (DATA.navbar.length + 1) % 3 === 1 }
-                )}
-                style={{ '--i': MENU_SECTIONS.length + 2 } as React.CSSProperties}
-              >
-                <DownloadIcon className='size-4' />
-                Resume
-              </Link>
-            </div>
+            {/* The pages themselves are in the tab bar (tab-bar.tsx). */}
+            <Link
+              href='/TrieuTienDatCV.pdf'
+              target='_blank'
+              rel='noopener noreferrer'
+              download
+              className='menu-row flex min-h-14 items-center gap-2 rounded-2xl bg-foreground/5 px-4 text-sm active:bg-muted'
+              style={{ '--i': MENU_SECTIONS.length + 2 } as React.CSSProperties}
+            >
+              <DownloadIcon className='size-4' />
+              Resume
+            </Link>
 
             <p className='px-4 pt-5 pb-1 text-xs text-muted-foreground'># connect</p>
             <div className='grid grid-cols-4 gap-2'>

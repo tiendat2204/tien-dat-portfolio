@@ -59,7 +59,7 @@ html:not(.dark) .iso {
   line-height: 1;
 }
 
-/* A hint of the ribbon's green, so the drawing's cards sit on something softer than flat grey. */
+/* A little light from above, so the drawing's cards sit on something softer than flat grey. */
 .figure-frame-body {
   flex: 1 1 auto;
   min-height: 0;
@@ -68,8 +68,7 @@ html:not(.dark) .iso {
   justify-content: center;
   padding: 8px;
   background:
-    radial-gradient(70% 60% at 85% 10%, color-mix(in srgb, var(--ribbon-b) 16%, transparent), transparent),
-    radial-gradient(60% 50% at 10% 95%, color-mix(in srgb, var(--ribbon-b) 10%, transparent), transparent),
+    radial-gradient(80% 60% at 50% 0%, hsl(var(--foreground) / 0.05), transparent),
     hsl(var(--foreground) / 0.025);
 }
 

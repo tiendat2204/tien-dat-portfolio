@@ -3,7 +3,6 @@ import { DATA, META_THEME_COLORS } from '@/data/resume'
 import { cn } from '@/lib/utils'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { ReactLenis } from 'lenis/react'
 import { Footer } from '@/components/footer'
 import { Providers } from '@/components/Providers'
 import { Header } from '@/components/Header'
@@ -11,12 +10,12 @@ import { buildWebSiteJsonLd } from '@/lib/seo/jsonld'
 import { SITE_INFO, UMAMI_WEBSITE_ID } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import Script from 'next/script'
-import { GlassScene } from '@/components/glass-scene'
 import { CommandMenuLazy } from '@/components/command-menu-lazy'
-import { UiEffects } from '@/components/ui-effects'
+import { SmoothScroll, UiEffects } from '@/components/ui-effects'
 import { KeyboardShortcuts } from '@/components/keyboard-shortcuts'
 import { HomePanel } from '@/components/home-panel'
 import { PageFrame } from '@/components/page-frame'
+import { TabBar } from '@/components/tab-bar'
 import { getAllComponents, getAllPosts } from '@/data/blog'
 import { getGitHubStars } from '@/data/github-stars'
 import { Caveat, Doto, IBM_Plex_Mono as IbmPlexMono } from 'next/font/google'
@@ -152,10 +151,9 @@ export default async function RootLayout ({
         )}
         suppressHydrationWarning
       >
-        <GlassScene />
         <div id='hero' className='relative w-full overflow-x-clip'>
 
-          <ReactLenis root />
+          <SmoothScroll />
           <TooltipProvider delayDuration={0}>
 
             <Providers>
@@ -163,6 +161,7 @@ export default async function RootLayout ({
 
               <PageFrame panel={<HomePanel />}>{children}</PageFrame>
               <Footer />
+              <TabBar />
               <CommandMenuLazy
                 posts={getAllPosts().map((p) => ({ slug: p.slug, title: p.metadata.title }))}
                 components={getAllComponents().map((c) => ({ slug: c.slug, title: c.metadata.title }))}

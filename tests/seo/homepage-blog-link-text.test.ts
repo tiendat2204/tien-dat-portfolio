@@ -4,11 +4,12 @@ import { dirname, resolve } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-test('BlogCard keeps visible "Read more" text and adds descriptive sr-only text', () => {
+// The whole card is one link, so its text is the link text: the title must be in it, and the arrow must not be read out.
+test('BlogCard is a single link named by the post title', () => {
   const testDir = dirname(fileURLToPath(import.meta.url))
-  const blogCardPath = resolve(testDir, '../../src/app/section/blog/BlogCard.tsx')
-  const source = readFileSync(blogCardPath, 'utf8')
+  const source = readFileSync(resolve(testDir, '../../src/app/section/blog/BlogCard.tsx'), 'utf8')
 
-  assert.match(source, /Read more/)
-  assert.match(source, /Read more\s*<span className='sr-only'>\s*about \{post\.metadata\.title\}\s*<\/span>/)
+  assert.equal([...source.matchAll(/<Link\b/g)].length, 1)
+  assert.match(source, /<Link\b[\s\S]*<h3[\s\S]*\{metadata\.title\}[\s\S]*<\/h3>[\s\S]*<\/Link>/)
+  assert.match(source, /<span aria-hidden='true'[^>]*>\s*<ArrowUpRightIcon/)
 })

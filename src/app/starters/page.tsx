@@ -1,11 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Suspense } from 'react'
 import { ArrowUpRightIcon, DownloadIcon, FolderTreeIcon, KeyRoundIcon, LayersIcon, LayoutTemplateIcon, StarIcon } from 'lucide-react'
 
-import { Back } from '@/app/blog/back'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { HashScroll } from '@/components/hash-scroll'
+import { PageHead } from '@/components/page-head'
 import { SectionBar } from '@/components/section-bar'
 import { BLUR_FADE_DELAY, SITE_INFO } from '@/data/config'
 import { STARTER_SECTIONS } from '@/data/page-sections'
@@ -89,18 +88,11 @@ export default async function StartersPage () {
       <main className='flex w-full flex-col gap-4 font-ibm'>
         <HashScroll />
         <SectionBar items={STARTER_SECTIONS} />
-        <section className='tile relative'>
-          <div className='border-b px-4 py-2'>
-            <Suspense>
-              <Back />
-            </Suspense>
-          </div>
-          <BlurFade delay={BLUR_FADE_DELAY}>
-            <h1 className='px-4 pt-6 font-doto text-4xl font-extrabold'>Starters</h1>
-            <p className='px-4 pt-2 pb-6 text-sm text-muted-foreground'>
-              The projects I clone instead of running init. Each one has the stack, lint rules, tests and Docker setup I use at work already wired, plus one small example feature to copy from.
-            </p>
-          </BlurFade>
+        <PageHead
+          id='starters-header'
+          title='Starters'
+          description='The projects I clone instead of running init. Each one has the stack, lint rules, tests and Docker setup I use at work already wired, plus one small example feature to copy from.'
+        >
           {/* Set once: every command below uses this folder name and package manager. */}
           <div className='border-t'>
             <SetupControls />
@@ -112,7 +104,7 @@ export default async function StartersPage () {
               </a>
             ))}
           </nav>
-        </section>
+        </PageHead>
 
         {STARTERS.map((starter, si) => {
           const meta = metas[si]

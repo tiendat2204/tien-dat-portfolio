@@ -61,6 +61,7 @@ const components: MDXRemoteProps['components'] = {
         )}
         width={typeof width === 'string' ? parseInt(width) || 800 : width || 800}
         height={typeof height === 'string' ? parseInt(height) || 600 : height || 600}
+        sizes='(max-width: 768px) 100vw, 736px'
         {...props}
       />
     )

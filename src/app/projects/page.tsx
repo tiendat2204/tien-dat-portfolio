@@ -1,9 +1,8 @@
+import { HashScroll } from '@/components/hash-scroll'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Suspense } from 'react'
 
-import { Back } from '@/app/blog/back'
-import { Icons } from '@/components/icons'
+import { PageHead } from '@/components/page-head'
 
 import { DiagramSlot } from '@/components/projects/diagram/diagram-slot'
 import { DiagramDefs } from '@/components/projects/diagram/parts'
@@ -55,23 +54,7 @@ export default function ProjectsPage () {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
-      <section id='projects-header' className='tile relative'>
-        <div className='flex items-center justify-between border-b'>
-          <div className='px-4'>
-            <Suspense>
-              <Back />
-            </Suspense>
-          </div>
-          <div className='mr-4 size-6'>
-            <Icons.Logo />
-          </div>
-        </div>
-        <div className='px-4 pt-10 pb-6'>
-          <p className='font-ibm text-sm text-muted-foreground'>Selected work</p>
-          <h1 className='font-doto text-5xl font-extrabold leading-tight md:text-6xl'>projects</h1>
-          <p className='mt-2 max-w-2xl font-ibm text-sm text-muted-foreground'>What each project is and the stack behind it, one scroll at a time.</p>
-        </div>
-      </section>
+      <PageHead id='projects-header' title='Projects' description='What each project is and the stack behind it, one scroll at a time.' />
       <nav id='project-index' aria-label='Projects' className='tile relative mt-4'>
         <ol className='-mr-px grid grid-cols-2 sm:grid-cols-5'>
           {sections.map(section => (
@@ -87,6 +70,7 @@ export default function ProjectsPage () {
           ))}
         </ol>
       </nav>
+      <HashScroll />
       <SectionBar replaces after='project-index' items={PROJECT_SECTIONS} />
       <DiagramDefs />
       <ProjectsScroller>
