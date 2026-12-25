@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRightIcon } from '@radix-ui/react-icons'
-import { Icon } from '@/components/Icon'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { ComponentList } from '@/app/components/_components/component-list'
 import { getAllComponents } from '@/data/blog'
@@ -18,11 +17,7 @@ export default async function ComponentsSection () {
   if (components.length === 0) return null
 
   return (
-    <section id='components' className='relative screen-line-after border-x font-ibm'>
-      <Icon className='absolute z-20 h-6 w-6 -top-3 -left-3 dark:text-white text-black' />
-      <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-      <Icon className='absolute z-20 h-6 w-6 -top-3 -right-3 dark:text-white text-black' />
-      <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+    <section id='components' className='tile relative font-ibm'>
       <div className='border-b'>
         <div className='flex items-center justify-between'>
           <BlurFade delay={BLUR_FADE_DELAY * 13} offset={0}>
@@ -52,7 +47,7 @@ export default async function ComponentsSection () {
             const steps = setupSteps(st, { name: 'my-app', pm: 'pnpm', method: 'degit' })
             return (
               <li key={st.repo} className='flex items-center gap-3 px-4 py-2.5'>
-                <span className='flex size-7 shrink-0 items-center justify-center border bg-muted/50'>
+                <span className='flex size-7 shrink-0 items-center justify-center rounded-md border bg-muted/50'>
                   {logo.icon && <Image src={`/icons/${logo.icon}`} alt='' width={16} height={16} className={`size-4 ${logo.iconDark ? 'dark:hidden' : ''}`} />}
                   {logo.iconDark && <Image src={`/icons/${logo.iconDark}`} alt='' width={16} height={16} className='hidden size-4 dark:block' />}
                 </span>

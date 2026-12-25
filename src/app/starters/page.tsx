@@ -4,9 +4,11 @@ import { Suspense } from 'react'
 import { ArrowUpRightIcon, DownloadIcon, FolderTreeIcon, KeyRoundIcon, LayersIcon, LayoutTemplateIcon, StarIcon } from 'lucide-react'
 
 import { Back } from '@/app/blog/back'
-import { Icon } from '@/components/Icon'
 import { BlurFade } from '@/components/magicui/blur-fade'
+import { HashScroll } from '@/components/hash-scroll'
+import { SectionBar } from '@/components/section-bar'
 import { BLUR_FADE_DELAY, SITE_INFO } from '@/data/config'
+import { STARTER_SECTIONS } from '@/data/page-sections'
 import { SEO_PROFILE } from '@/data/seo'
 import { GITHUB_USER, STARTERS, starterLinks, type Starter, type StarterTool } from '@/data/starters'
 import { buildPageMetadata } from '@/lib/seo/metadata'
@@ -84,12 +86,10 @@ export default async function StartersPage () {
 
   return (
     <SetupProvider>
-      <main className='flex flex-col mx-auto w-full max-w-3xl font-ibm'>
-        <section className='relative screen-line-before screen-line-after border-x'>
-          <Icon className='absolute z-20 h-6 w-6 -top-3 -left-3 dark:text-white text-black' />
-          <Icon className='absolute z-20 h-6 w-6 -top-3 -right-3 dark:text-white text-black' />
-          <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-          <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+      <main className='flex w-full flex-col gap-4 font-ibm'>
+        <HashScroll />
+        <SectionBar items={STARTER_SECTIONS} />
+        <section className='tile relative'>
           <div className='border-b px-4 py-2'>
             <Suspense>
               <Back />
@@ -118,9 +118,7 @@ export default async function StartersPage () {
           const meta = metas[si]
           const links = starterLinks(starter)
           return (
-            <section key={starter.repo} id={starter.repo} className='relative scroll-mt-16 screen-line-after border-x'>
-              <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-              <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+            <section key={starter.repo} id={starter.repo} className='tile relative'>
 
               <div className='flex items-center justify-between gap-2 border-b px-4 py-2 text-xs text-muted-foreground'>
                 <span className='min-w-0 truncate'><span className='text-emerald-600 dark:text-emerald-400'>#</span> {starter.repo}</span>
@@ -139,7 +137,7 @@ export default async function StartersPage () {
               <BlurFade delay={BLUR_FADE_DELAY * (si * 3 + 2)}>
                 <div className='border-b px-4 py-4'>
                   <h2 className='flex items-center gap-2.5 font-doto text-2xl font-extrabold'>
-                    <span className='flex size-7 shrink-0 items-center justify-center border bg-muted/50'><ToolIcon tool={starter.stack[0]} /></span>
+                    <span className='flex size-7 shrink-0 items-center justify-center rounded-md border bg-muted/50'><ToolIcon tool={starter.stack[0]} /></span>
                     {starter.title}
                   </h2>
                   <p className='mt-1 text-sm text-muted-foreground'>{starter.tagline}</p>

@@ -72,7 +72,7 @@ const GitContributionSection = ({ contributions }: GitContributionSectionProps) 
         data={data}
         blockSize={11}
         blockMargin={4}
-        blockRadius={0}
+        blockRadius={3}
       >
         <ContributionGraphCalendar
           className='hidden-scrollbar '

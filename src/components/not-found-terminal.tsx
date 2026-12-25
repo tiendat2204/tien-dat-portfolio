@@ -40,7 +40,7 @@ export function NotFoundTerminal () {
         <button type='button' onClick={openCommandMenu} data-command-menu-trigger className={ACTION_CLASS}>
           <SearchIcon className='size-4' />
           search the site
-          <kbd className='ml-auto border px-1.5 text-[11px] text-muted-foreground pointer-coarse:hidden'>⌘K</kbd>
+          <kbd className='ml-auto rounded-md border px-1.5 text-[11px] text-muted-foreground pointer-coarse:hidden'>⌘K</kbd>
         </button>
       </div>
     </>

@@ -2,9 +2,11 @@ import Image from 'next/image'
 import { Suspense } from 'react'
 
 import { Back } from '@/app/blog/back'
-import { Icon } from '@/components/Icon'
 import { BlurFade } from '@/components/magicui/blur-fade'
+import { HashScroll } from '@/components/hash-scroll'
+import { SectionBar } from '@/components/section-bar'
 import { BLUR_FADE_DELAY, SITE_INFO } from '@/data/config'
+import { USES_SECTIONS } from '@/data/page-sections'
 import { SEO_PROFILE } from '@/data/seo'
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import { WorkflowExplorer } from './workflow-explorer'
@@ -156,12 +158,10 @@ function ItemIcon ({ icon, iconDark, dot }: { icon?: string; iconDark?: string; 
 
 export default function UsesPage () {
   return (
-    <main className='flex flex-col mx-auto w-full max-w-3xl font-ibm'>
-      <section className='relative screen-line-before screen-line-after border-x'>
-        <Icon className='absolute z-20 h-6 w-6 -top-3 -left-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -top-3 -right-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+    <main className='flex w-full flex-col gap-4 font-ibm'>
+      <HashScroll />
+      <SectionBar items={USES_SECTIONS} />
+      <section className='tile relative'>
         <div className='border-b px-4 py-2'>
           <Suspense>
             <Back />
@@ -175,9 +175,7 @@ export default function UsesPage () {
         </BlurFade>
       </section>
 
-      <section id='workflow' className='relative scroll-mt-16 screen-line-after border-x'>
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+      <section id='workflow' className='tile relative'>
         <div className='border-b px-4 py-2 text-xs text-muted-foreground'># workflow</div>
         <WorkflowExplorer />
       </section>
@@ -185,9 +183,7 @@ export default function UsesPage () {
       {GROUPS.map((group, gi) => {
         const g = ACCENTS[group.accent]
         return (
-          <section key={group.id} id={group.id} className='relative screen-line-after border-x'>
-            <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-            <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+          <section key={group.id} id={group.id} className='tile relative'>
             <div className='border-b px-4 py-2 text-xs text-muted-foreground'>
               <span className={g.text}>#</span> {group.title}
             </div>
@@ -204,7 +200,7 @@ export default function UsesPage () {
                       <div className='min-w-0'>
                         <p className='flex flex-wrap items-center gap-2 text-sm font-semibold'>
                           {item.name}
-                          {item.tag && <span className={`border px-1.5 text-[11px] font-normal ${a.tag}`}>{item.tag}</span>}
+                          {item.tag && <span className={`rounded-md border px-1.5 text-[11px] font-normal ${a.tag}`}>{item.tag}</span>}
                         </p>
                         <p className='mt-0.5 text-sm text-muted-foreground'>{item.note}</p>
                       </div>

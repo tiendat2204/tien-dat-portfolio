@@ -75,7 +75,7 @@ export function KeyboardShortcuts () {
     // Touch screens have no arrow keys: tapping the TD hero 5 times quickly does the same.
     let taps: number[] = []
     const onTap = (e: PointerEvent) => {
-      if (!(e.target as Element | null)?.closest?.('#background')) return
+      if (!(e.target as Element | null)?.closest?.('[data-td-hero]')) return
       const now = Date.now()
       taps = [...taps.filter((t) => now - t < TAP_WINDOW_MS), now]
       if (taps.length >= TAPS_TO_BURST) {
@@ -105,7 +105,7 @@ export function KeyboardShortcuts () {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
         <Dialog.Overlay className='fixed inset-0 z-50 bg-background/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0' />
-        <Dialog.Content className='fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 border bg-background font-ibm shadow-2xl outline-none focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'>
+        <Dialog.Content className='fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[20px] bg-background/75 font-ibm ring-4 ring-white/40 backdrop-blur-2xl dark:ring-white/10 shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:ring-offset-0 dark:focus-visible:ring-white/10 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'>
           <div className='border-b px-4 py-2 text-xs text-muted-foreground'>
             <Dialog.Title className='inline'># keyboard shortcuts</Dialog.Title>
           </div>
@@ -115,7 +115,7 @@ export function KeyboardShortcuts () {
               <li key={row.label} className='flex items-center justify-between gap-4 px-4 py-2.5 text-sm'>
                 <span className='text-muted-foreground'>{row.label}</span>
                 <span className='flex gap-1'>
-                  {row.keys.map((k) => <kbd key={k} className='min-w-6 border px-1.5 py-0.5 text-center text-xs'>{k}</kbd>)}
+                  {row.keys.map((k) => <kbd key={k} className='min-w-6 rounded-md border px-1.5 py-0.5 text-center text-xs'>{k}</kbd>)}
                 </span>
               </li>
             ))}

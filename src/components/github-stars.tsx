@@ -1,3 +1,6 @@
+'use client'
+
+// Client component: rendered from the server, its <a> reached TooltipTrigger's Slot too late and hydration failed.
 import { GitHub } from '@/components/icons/github-icon'
 import { buttonVariants } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

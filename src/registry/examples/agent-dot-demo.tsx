@@ -37,7 +37,7 @@ export default function AgentDotDemo () {
             type='button'
             aria-pressed={mood === m}
             onClick={() => setMood(m)}
-            className={`border px-2 py-1 font-mono text-xs transition-colors hover:bg-muted ${mood === m ? 'border-foreground bg-muted' : ''}`}
+            className={`rounded-full border px-2 py-1 font-mono text-xs transition-colors hover:bg-muted ${mood === m ? 'border-foreground bg-muted' : ''}`}
           >
             {m}
           </button>

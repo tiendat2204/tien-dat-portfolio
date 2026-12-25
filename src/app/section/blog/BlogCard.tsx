@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-// import { ArrowRightIcon } from '@radix-ui/react-icons'
-import { formatDate } from '@/lib/utils'
+import { cn, formatDate } from '@/lib/utils'
 import { getBlogCardImageProps } from '@/lib/performance/blog-card-image'
 import { Badge } from '@/components/ui/badge'
 import { BlurFade } from '@/components/magicui/blur-fade'
@@ -13,103 +12,58 @@ interface BlogCardProps {
   index: number
   // "312 views"; hidden when unknown.
   views?: string | null
+  // Takes the whole row, photo beside the text.
+  wide?: boolean
 }
 
-export function BlogCard ({ post, index, views }: BlogCardProps) {
+export function BlogCard ({ post, index, views, wide = false }: BlogCardProps) {
+  const { metadata } = post
   const imageProps = getBlogCardImageProps()
+  // The category is usually a tag too; say it once.
+  const tags = [...new Set([metadata.category, ...(metadata.tags ?? [])].filter(Boolean))]
 
   return (
-    <div className='group relative flex cursor-pointer flex-col border border-dashed border-border/50 p-2'>
-      <div className='pointer-events-none absolute inset-0 z-10 -m-px border border-dashed border-white/15 bg-muted/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100'>
-        <div className='absolute -left-px -top-px h-2 w-2 border-l border-t border-white/90' />
-        <div className='absolute -right-px -top-px h-2 w-2 border-r border-t border-white/90' />
-        <div className='absolute -bottom-px -right-px h-2 w-2 border-b border-r border-white/90' />
-        <div className='absolute -bottom-px -left-px h-2 w-2 border-b border-l border-white/90' />
+    <Link
+      href={`/blog/${post.slug}`}
+      className={cn(
+        'group flex flex-col rounded-xl p-2 transition-colors duration-300 hover:bg-foreground/[0.05] active:bg-foreground/[0.08]',
+        wide && 'md:col-span-2 md:flex-row md:items-center md:gap-4'
+      )}
+    >
+      <BlurFade delay={BLUR_FADE_DELAY * (index + 1)} offset={0} className={cn(wide && 'md:w-[55%] md:shrink-0')}>
+        <div className='relative aspect-[16/10] w-full overflow-hidden rounded-lg'>
+          <Image
+            src={metadata.image || '/images/default-blog-image.jpg'}
+            alt={metadata.title}
+            fill
+            loading={imageProps.loading}
+            sizes={imageProps.sizes}
+            className='object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]'
+          />
+          {metadata.new && (
+            <span className='absolute left-2 top-2 rounded-full bg-background/80 px-2.5 py-1 text-[11px] font-medium leading-none backdrop-blur-md'>NEW</span>
+          )}
+        </div>
+      </BlurFade>
+      <div className='min-w-0 px-1 pt-3 pb-1'>
+        <p className='text-xs text-muted-foreground'>
+          {metadata.publishedAt && formatDate(metadata.publishedAt)}
+          {views && <span className='tabular-nums'> · {views}</span>}
+        </p>
+        <h3 className={cn('mt-1.5 line-clamp-2 text-balance font-semibold leading-snug', wide ? 'text-lg md:line-clamp-3 md:text-xl' : 'text-base')}>
+          {metadata.title}
+        </h3>
+        <p className={cn('mt-2 line-clamp-2 text-sm text-muted-foreground', wide && 'md:line-clamp-3')}>{metadata.description}</p>
+        <div className='mt-3 flex items-center justify-between gap-3'>
+          <span className='flex min-w-0 flex-wrap gap-1.5'>
+            {tags.slice(0, 2).map((tag) => <Badge key={tag} variant='outline'># {tag}</Badge>)}
+          </span>
+          <span className='shrink-0 text-xs text-muted-foreground transition-colors group-hover:text-foreground'>
+            Read more <span className='sr-only'>about {post.metadata.title}</span>
+            <span aria-hidden='true' className='inline-block transition-transform duration-300 group-hover:translate-x-0.5'>→</span>
+          </span>
+        </div>
       </div>
-
-      <div className='relative flex flex-col overflow-hidden bg-lines-pattern-light dark:bg-lines-pattern size-full bg-repeat bg-card bg-[length:30px_30px] h-full'>
-        <Link href={`/blog/${post.slug}`}>
-
-          <div className='relative z-20 md:p-4 p-3 flex flex-col h-full'>
-            {/* Badges on their own line, date below: side by side the date wrapped in a half-width card. */}
-            <div className='mb-3 flex flex-col gap-1.5'>
-              {(post.metadata.new || post.metadata.category) && (
-                <div className='flex flex-wrap items-center gap-1.5'>
-                  {post.metadata.new && (
-                    <Badge variant='default' className='bg-primary text-primary-foreground'>
-                      NEW
-                    </Badge>
-                  )}
-                  {post.metadata.category && (
-                    <Badge variant='outline' className='bg-primary/10'>
-                      {post.metadata.category}
-                    </Badge>
-                  )}
-                </div>
-              )}
-              <p className='text-xs text-muted-foreground'>
-                {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-                {views && <span className='tabular-nums'> · {views}</span>}
-              </p>
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY * (index + 1)} offset={0}>
-              <div className='w-full aspect-[5/4] relative mb-3 overflow-hidden'>
-                <Image
-                  src={post.metadata.image || '/images/default-blog-image.jpg'}
-                  alt={post.metadata.title}
-                  fill
-                  loading={imageProps.loading}
-                  sizes={imageProps.sizes}
-                  className='object-cover transition-transform group-hover:scale-105 duration-500'
-                />
-              </div>
-            </BlurFade>
-            <h3 className='text-lg font-semibold mb-2 group-hover:underline transition-colors line-clamp-1'>
-              {post.metadata.title}
-            </h3>
-
-            <p className='text-sm text-muted-foreground line-clamp-2 mb-4'>
-              {post.metadata.description}
-            </p>
-
-            <div className='mt-auto'>
-              {post.metadata.tags && post.metadata.tags.length > 0 && (
-                <div className='flex flex-wrap gap-1.5 mb-3'>
-                  {post.metadata.tags.slice(0, 2).map((tag: string) => (
-                    <Badge
-                      key={tag}
-                      variant='outline'
-                      className='text-xs hover:bg-primary/10 hover:border-primary/20 transition-colors'
-                    >
-                      # {tag}
-                    </Badge>
-                  ))}
-                  {post.metadata.tags.length > 2 && (
-                    <Badge
-                      variant='outline'
-                      className='text-xs hover:bg-primary/10 hover:border-primary/20 transition-colors'
-                    >
-                      +{post.metadata.tags.length - 2} more
-                    </Badge>
-                  )}
-                </div>
-              )}
-
-              {/* <div className='pt-2 flex items-center'>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className='text-sm font-medium text-primary flex items-center'
-                >
-                  Read more
-                  <span className='sr-only'> about {post.metadata.title}</span>
-                  <ArrowRightIcon className='ml-1 h-3 w-3 transition-transform group-hover:translate-x-1' />
-                </Link>
-
-              </div> */}
-            </div>
-          </div>
-        </Link>
-      </div>
-    </div>
+    </Link>
   )
 }

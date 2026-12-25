@@ -7,7 +7,18 @@ import { playSound } from '@/lib/sound'
 
 const INTERACTIVE = 'a[href], button, [role="button"], input, summary, [cmdk-item]'
 
-// Site-wide polish: click sounds, terminal-style scroll reveal and a pixel cursor.
+const DOT = 10
+// Small controls only: cards and rows have their own hover, and the mascots are dragged around.
+const NO_SNAP = 'input, [data-agent-home], [data-no-snap]'
+
+function snapTarget (under: Element | null) {
+  const el = under?.closest?.(INTERACTIVE) ?? null
+  if (!el || el.matches(NO_SNAP) || el.getClientRects().length !== 1) return null
+  const { width, height } = el.getBoundingClientRect()
+  return width <= 300 && height <= 56 ? el : null
+}
+
+// Site-wide polish: click sounds, terminal-style scroll reveal and a glass cursor.
 export function UiEffects () {
   const pathname = usePathname()
   const cursorRef = useRef<HTMLDivElement>(null)
@@ -52,7 +63,8 @@ export function UiEffects () {
     }
   }, [pathname])
 
-  // Pixel cursor that trails the pointer and frames links and buttons.
+  // Glass cursor, after iPadOS: a small dot trails the pointer, flows into the button or link under it and takes its
+  // shape. The edge in front moves faster than the edge behind, so it stretches between neighbours.
   useEffect(() => {
     const el = cursorRef.current
     if (!el) return
@@ -60,43 +72,104 @@ export function UiEffects () {
 
     let x = -100
     let y = -100
-    let cx = x
-    let cy = y
+    let target: Element | null = null
+    let shape = { padX: 0, padY: 0, radius: 0 }
+    let box = { left: x, top: y, right: x, bottom: y, radius: DOT / 2 }
     let frame = 0
+    let last = 0
+
+    const aim = (under: Element | null) => {
+      const next = snapTarget(under)
+      if (next && next !== target) {
+        const radius = parseFloat(getComputedStyle(next).borderTopLeftRadius) || 0
+        // Bare text links get a little room around the words; buttons are covered exactly.
+        shape = radius > 0 ? { padX: 0, padY: 0, radius } : { padX: 6, padY: 3, radius: 8 }
+      }
+      target = next
+      el.toggleAttribute('data-snap', target !== null)
+      frame ||= requestAnimationFrame(tick)
+    }
+
+    const goal = () => {
+      if (!target?.isConnected) {
+        target = null
+        el.removeAttribute('data-snap')
+        return { left: x + 10, top: y + 12, right: x + 10 + DOT, bottom: y + 12 + DOT, radius: DOT / 2 }
+      }
+      const r = target.getBoundingClientRect()
+      return {
+        left: r.left - shape.padX,
+        top: r.top - shape.padY,
+        right: r.right + shape.padX,
+        bottom: r.bottom + shape.padY,
+        radius: Math.min(shape.radius, r.height / 2 + shape.padY),
+      }
+    }
+
+    const tick = (now: number) => {
+      const dt = last ? Math.min(now - last, 50) : 16
+      last = now
+      const to = goal()
+      const lead = 1 - Math.exp(-dt / 45)
+      // Stretch between neighbours only: over a long way both edges keep pace, or the pane would cover half the screen.
+      const far = Math.hypot(to.left - box.left, to.top - box.top)
+      const trail = 1 - Math.exp(-dt / (45 + 50 * Math.max(0, 1 - far / 240)))
+      const rightward = to.left + to.right > box.left + box.right
+      const downward = to.top + to.bottom > box.top + box.bottom
+      const step = {
+        left: (to.left - box.left) * (rightward ? trail : lead),
+        right: (to.right - box.right) * (rightward ? lead : trail),
+        top: (to.top - box.top) * (downward ? trail : lead),
+        bottom: (to.bottom - box.bottom) * (downward ? lead : trail),
+      }
+      box = {
+        left: box.left + step.left,
+        right: box.right + step.right,
+        top: box.top + step.top,
+        bottom: box.bottom + step.bottom,
+        radius: box.radius + (to.radius - box.radius) * lead,
+      }
+      const speed = Math.max(...Object.values(step).map(Math.abs))
+      el.toggleAttribute('data-moving', speed > 0.5)
+      el.style.transform = `translate3d(${box.left}px, ${box.top}px, 0)`
+      el.style.width = `${box.right - box.left}px`
+      el.style.height = `${box.bottom - box.top}px`
+      el.style.borderRadius = `${box.radius}px`
+      // Keep following a target (it may scroll or animate); at rest over nothing, stop.
+      if (target || speed > 0.05) {
+        frame = requestAnimationFrame(tick)
+      } else {
+        frame = 0
+        last = 0
+      }
+    }
 
     const onMove = (e: PointerEvent) => {
       x = e.clientX
       y = e.clientY
       el.dataset.visible = ''
-      el.dataset.active = (e.target as Element | null)?.closest?.(INTERACTIVE) ? 'true' : 'false'
+      aim(e.target as Element | null)
     }
+    // Scrolling moves the page under a still pointer.
+    const onScroll = () => { if ('visible' in el.dataset) aim(document.elementFromPoint(x, y)) }
     const onLeave = () => { delete el.dataset.visible }
     const onDown = () => { el.dataset.pressed = '' }
     const onUp = () => { delete el.dataset.pressed }
-    const tick = () => {
-      cx += (x - cx) * 0.25
-      cy += (y - cy) * 0.25
-      el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`
-      frame = requestAnimationFrame(tick)
-    }
 
     window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
     window.addEventListener('pointerdown', onDown)
     window.addEventListener('pointerup', onUp)
-    frame = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('scroll', onScroll)
       document.documentElement.removeEventListener('pointerleave', onLeave)
       window.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointerup', onUp)
     }
   }, [])
 
-  return (
-    <div ref={cursorRef} aria-hidden='true' className='pixel-cursor'>
-      <span />
-    </div>
-  )
+  return <div ref={cursorRef} aria-hidden='true' className='glass-cursor' />
 }

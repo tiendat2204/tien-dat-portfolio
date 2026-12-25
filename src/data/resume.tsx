@@ -662,6 +662,8 @@ export const DATA = {
   awards: [
     {
       title: 'Consolation Prize & Most Favorite Project Award - HUIT Startup 2026',
+      headline: 'Two prizes at HUIT Startup 2026',
+      summary: 'Consolation Prize and Most Favorite Project for AGRITA, among 37 finalists from 244 projects.',
       dates: 'October 18, 2026',
       location: 'Ho Chi Minh City University of Industry and Trade (HUIT)',
       description:

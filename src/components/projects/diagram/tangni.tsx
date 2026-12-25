@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 
-import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diagram/anim'
+import { draw, fade, rise, seg, travel } from '@/components/projects/diagram/anim'
+import { Prompt, StackStrip } from '@/components/projects/diagram/parts'
 
 /*
   TangNi Web, one wireframe over a stack strip. Scene: three gates (member, secretary, admin) and one profile card
@@ -34,11 +35,8 @@ const LAYERS = [
   { label: 'forms', tech: 'React Hook Form', lit: [[0.2, 0.34]] },
   { label: 'api', tech: 'Axios', lit: [[0.34, 0.46], [0.58, 0.7]] },
 ] as const
-const CELL = { y: 392, w: 108, h: 64, gap: 5 }
-const cellX = (i: number) => 40 + i * (CELL.w + CELL.gap)
 
 const CMD = '$ npx vitest run'
-const CMD_W = CMD.length * 6.6
 const TYPE: [number, number] = [0.9, 0.97]
 
 // Ghosted at p=0 (hairlines at 0.3), full strength from `b`.
@@ -52,7 +50,7 @@ function Bar ({ x, y, w, strong, style }: { x: number, y: number, w: number, str
 export function TangniDiagram () {
   return (
     <svg
-      viewBox='0 0 640 520'
+      viewBox='0 2 640 512'
       role='img'
       aria-label='TangNi wireframe: a profile card with rank, congregation, monastery and an identity document crosses the member, secretary and admin gates, gets the level 1 tick and the level 2 stamp, then shows up as an approved row in the public lookup; below, the frontend layers ui, routes, data, forms and api light up in turn'
       className='dg'
@@ -62,7 +60,7 @@ export function TangniDiagram () {
         const x = colX(i)
         return (
           <g key={who} style={ghost(0.02 + i * 0.03, 0.12 + i * 0.03)}>
-            <rect x={x} y={COL.y} width={COL.w} height={COL.h} className='dg-fill' />
+            <rect x={x} y={COL.y} width={COL.w} height={COL.h} className='dg-well' />
             <path d={`M${x} ${COL.y + 34}H${x + COL.w}`} className='dg-edge' />
             <text x={x + 14} y={COL.y + 17}>{who}</text>
           </g>
@@ -73,8 +71,8 @@ export function TangniDiagram () {
       <g style={travel(0.34, 0.46, HOP)}>
         <g style={travel(0.58, 0.7, HOP)}>
           <g style={ghost(0.14, 0.24)}>
-            <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} className='dg-fill' />
-            <rect x={CARD.x + 12} y={CARD.y + 12} width={32} height={32} className='dg-ink' />
+            <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} className='dg-fill dg-win' />
+            <rect x={CARD.x + 12} y={CARD.y + 12} width={32} height={32} className='dg-solid dg-r-btn' />
             <Bar x={CARD.x + 54} y={CARD.y + 20} w={56} strong />
             <Bar x={CARD.x + 54} y={CARD.y + 34} w={40} />
             <path d={`M${CARD.x} ${CARD.y + 56}H${CARD.x + CARD.w}`} className='dg-edge' />
@@ -95,7 +93,7 @@ export function TangniDiagram () {
             <text x={CARD.x + 42} y={CARD.y + 160} className='dg-dim'>identity</text>
           </g>
           {/* the admin's approval washes the card */}
-          <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} className='dg-wash' style={fade(0.74, 0.8)} />
+          <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} className='dg-wash dg-r-win' style={fade(0.74, 0.8)} />
         </g>
       </g>
 
@@ -110,50 +108,28 @@ export function TangniDiagram () {
 
       {/* ---- the public lookup: URL search state, then the approved profile as one row ---------------------------- */}
       <g style={ghost(0.08, 0.2)}>
-        <rect x={LOOKUP.x} y={LOOKUP.y} width={LOOKUP.w} height={LOOKUP.h} className='dg-fill' />
-        <rect x={LOOKUP.x + LOOKUP.w - 48} y={LOOKUP.y + 5} width={42} height={22} className='dg-solid' />
+        <rect x={LOOKUP.x} y={LOOKUP.y} width={LOOKUP.w} height={LOOKUP.h} className='dg-fill dg-r-17' />
+        <rect x={LOOKUP.x + LOOKUP.w - 48} y={LOOKUP.y + 5} width={42} height={22} className='dg-solid dg-r-11' />
+        <path d={`M${LOOKUP.x + LOOKUP.w - 24} ${LOOKUP.y + 19}l-3.4 -3.4m0 0a4 4 0 1 0 -5.6 -5.6a4 4 0 1 0 5.6 5.6`} fill='none' stroke='var(--dg-on)' strokeWidth={1.5} strokeLinecap='round' />
       </g>
       <g style={rise(0.84, 0.9, -8, 0)}>
-        <rect x={LOOKUP.x + 8} y={LOOKUP.y + 6} width={CHIP.length * 6.6 + 16} height={20} className='dg-wash dg-accent' />
+        <rect x={LOOKUP.x + 8} y={LOOKUP.y + 6} width={CHIP.length * 6.6 + 16} height={20} className='dg-wash dg-accent dg-r-10' />
         <text x={LOOKUP.x + 16} y={LOOKUP.y + 16}>{CHIP}</text>
       </g>
       <rect x={ROW.x} y={ROW.y} width={ROW.w} height={ROW.h} className='dg-fill' style={ghost(0.1, 0.22)} />
       <g style={rise(0.88, 0.94, 0, 6)}>
-        <rect x={ROW.x + 12} y={ROW.y + 7} width={22} height={22} className='dg-ink' />
+        <rect x={ROW.x + 12} y={ROW.y + 7} width={22} height={22} className='dg-solid dg-r-btn' />
         <Bar x={ROW.x + 46} y={ROW.y + 12} w={120} strong />
         <Bar x={ROW.x + 46} y={ROW.y + 26} w={72} />
-        <rect x={ROW.x + ROW.w - 76} y={ROW.y + 8} width={64} height={20} className='dg-solid' />
+        <rect x={ROW.x + ROW.w - 76} y={ROW.y + 8} width={64} height={20} className='dg-solid dg-r-10' />
         <text x={ROW.x + ROW.w - 44} y={ROW.y + 18} textAnchor='middle' className='dg-on'>approved</text>
       </g>
 
       {/* ---- the stack strip: one cell per layer, lit while the scene touches it ------------------------------- */}
-      {LAYERS.map(({ label, tech, lit }, i) => {
-        const x = cellX(i)
-        return (
-          <g key={label}>
-            <g style={ghost(0.04 + i * 0.02, 0.16 + i * 0.02)}>
-              <rect x={x} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-fill' />
-              <text x={x + CELL.w / 2} y={CELL.y + 20} textAnchor='middle' className='dg-dim' style={{ fontSize: 10 }}>{label}</text>
-              <text x={x + CELL.w / 2} y={CELL.y + 44} textAnchor='middle'>{tech}</text>
-            </g>
-            {lit.map(([a, b]) => (
-              <g key={a}>
-                <rect x={x} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-wash dg-accent' style={{ ...pulse(a, b), strokeWidth: 1.6 }} />
-                <rect x={x + 4} y={CELL.y + CELL.h - 8} width={CELL.w - 8} height={4} className='dg-solid' style={fade(b - 0.02, b)} />
-              </g>
-            ))}
-          </g>
-        )
-      })}
+      <g style={ghost(0.04, 0.2)}><StackStrip layers={LAYERS} x={40} y={388} w={560} /></g>
 
       {/* ---- the signature line, typed with the scroll ---------------------------------------------------------- */}
-      <text x={40} y={486} textLength={CMD_W} lengthAdjust='spacingAndGlyphs' clipPath='url(#tn-type)' style={fade(0.88, 0.9)}>{CMD}</text>
-      <rect x={40} y={479} width={7} height={14} className='dg-solid' style={{ ...travel(...TYPE, CMD_W), ...pulse(0.88, 1.02) }} />
-      <defs>
-        <clipPath id='tn-type'>
-          <rect x={40} y={474} width={CMD_W} height={24} style={{ transformOrigin: '40px 0', transform: `scaleX(${seg(...TYPE)})` }} />
-        </clipPath>
-      </defs>
+      <Prompt id='tangni-type' cmd={CMD} x={40} y={456} w={560} from={TYPE[0]} to={TYPE[1]} />
     </svg>
   )
 }

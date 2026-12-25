@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 
-import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diagram/anim'
+import { draw, fade, pulse, rise, seg } from '@/components/projects/diagram/anim'
+import { Prompt, StackStrip } from '@/components/projects/diagram/parts'
 
 /*
   22nd Dynamic, the island: a screen with its menu bar and a notch-sized island centred at the top, a Rex terminal
@@ -17,7 +18,6 @@ import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diag
 
 const SCREEN = { x: 24, y: 24, w: 592, h: 276 }
 const R = SCREEN.x + SCREEN.w
-const BAR_Y = 46
 const CX = 320
 
 // The resting island (a compact activity) and the notch it grows from before the first track; square top, round foot.
@@ -50,8 +50,6 @@ const leader = (y: number, tx: number) => `M${CALLOUT.x} ${y}H${tx}V${LEAD_Y}`
 const TERM = { x: 40, y: 148, w: 200, h: 136 }
 
 // The stack strip: label / main tech per layer, and the progress window in which the scene touches that layer.
-const CELL = { y: 352, w: 112, h: 64, gap: 8 }
-const cellX = (i: number) => SCREEN.x + i * (CELL.w + CELL.gap)
 const LAYERS: [string, string, number, number][] = [
   ['media', 'dyn-media', 0.18, 0.32],
   ['lyrics', 'dyn-lyrics', 0.28, 0.42],
@@ -61,9 +59,6 @@ const LAYERS: [string, string, number, number][] = [
 ]
 
 const CMD = '$ cargo build --release'
-const CMD_X = 24
-const CMD_Y = 456
-const CMD_W = CMD.length * 6.6
 
 // How far a card is open (0..1) over [a, c], plus a small spring overshoot just after it opens.
 const openness = (a: number, c: number) => `min(${seg(a, a + 0.05)}, 1 - ${seg(c, c + 0.04)})`
@@ -89,27 +84,25 @@ const AGENT: [number, number] = [0.6, 0.8]
 const GHOST: CSSProperties = { opacity: `calc(0.3 + 0.7 * ${seg(0, 0.18)})` }
 const bar = (w: number): CSSProperties => ({ strokeWidth: w })
 const SMALL: CSSProperties = { fontSize: 10 }
-const NONE: CSSProperties = { fill: 'none' }
 // Line art drawn on the island's ink.
-const ON_LINE: CSSProperties = { fill: 'none', stroke: 'hsl(var(--primary-foreground) / 0.75)', strokeWidth: 1.2 }
-const ON_FILL: CSSProperties = { fill: 'hsl(var(--primary-foreground))' }
+const ON_LINE: CSSProperties = { fill: 'none', stroke: 'rgb(255 255 255 / 0.8)', strokeWidth: 1.2 }
+const ON_FILL: CSSProperties = { fill: 'white' }
 
 export function TwentySecondDynamicDiagram () {
   return (
     <svg
-      viewBox='0 0 640 520'
+      viewBox='0 0 640 482'
       role='img'
       aria-label='22nd Dynamic: a screen with a notch-sized island at the top and a Rex terminal running Claude Code; a track starts and the island springs open into a now-playing card with artwork and a synced lyric line, then settles into a compact activity; a second activity buds off as a bubble joined by a gooey neck; the agent asks to run cargo test and the island opens into Allow and Deny, Allow is pressed and the command runs; the usage ring draws in the bubble; callouts name the usage ring, the split island, Allow / Deny and now playing; below, the stack cells media dyn-media, lyrics dyn-lyrics, split Core Animation, agents dyn-notify and quota dyn-quota light up in turn'
       className='dg'
     >
       <g style={GHOST}>
         {/* ---- the screen and its menu bar ---- */}
-        <rect x={SCREEN.x} y={SCREEN.y} width={SCREEN.w} height={SCREEN.h} className='dg-fill' />
-        <path d={`M${SCREEN.x} ${BAR_Y}H${R}`} className='dg-edge' />
+        <rect x={SCREEN.x} y={SCREEN.y} width={SCREEN.w} height={SCREEN.h} className='dg-wall' />
         <path d={`M36 35H48M60 35H92M104 35H128M${R - 108} 35H${R - 84}M${R - 72} 35H${R - 12}`} className='dg-edge' style={bar(4)} />
 
         {/* ---- the Rex terminal: Claude Code at work ---- */}
-        <rect x={TERM.x} y={TERM.y} width={TERM.w} height={TERM.h} className='dg-fill' />
+        <rect x={TERM.x} y={TERM.y} width={TERM.w} height={TERM.h} className='dg-fill dg-win' />
         <path d={`M${TERM.x} ${TERM.y + 20}H${TERM.x + TERM.w}`} className='dg-edge' />
         <text x={TERM.x + 10} y={TERM.y + 10} className='dg-dim dg-small'>rex</text>
         <text x={TERM.x + TERM.w - 10} y={TERM.y + 10} textAnchor='end' className='dg-dim dg-small'>~/web</text>
@@ -132,16 +125,8 @@ export function TwentySecondDynamicDiagram () {
         ))}
 
         {/* ---- the stack strip ---- */}
-        {LAYERS.map(([label, tech, a, b], i) => (
-          <g key={label}>
-            <rect x={cellX(i)} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-wash' style={pulse(a, b, 0.03)} />
-            <rect x={cellX(i)} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-edge' style={NONE} />
-            <rect x={cellX(i)} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-accent' style={pulse(a + 0.01, b - 0.01, 0.02)} />
-            <text x={cellX(i) + CELL.w / 2} y={CELL.y + 20} textAnchor='middle' className='dg-dim' style={SMALL}>{label}</text>
-            <text x={cellX(i) + CELL.w / 2} y={CELL.y + 42} textAnchor='middle' className='dg-small'>{tech}</text>
-          </g>
-        ))}
-        <text x={CMD_X} y={CMD_Y} textLength={CMD_W} lengthAdjust='spacing'>{CMD}</text>
+        <StackStrip layers={LAYERS.map(([label, tech, a, b]) => ({ label, tech, lit: [[a, b]] }))} y={352} />
+        <Prompt id='22nd-dynamic-type' cmd={CMD} y={424} from={0.04} to={0.16} />
       </g>
 
       {/* leaders to the neck and the bubble appear once those exist */}
@@ -163,18 +148,18 @@ export function TwentySecondDynamicDiagram () {
       {/* ---- the island: a notch until the first track, then a compact activity (art left, waveform right) ---- */}
       <path
         d={pill(ISLAND.x, ISLAND.y, ISLAND.w, ISLAND.h, 12)}
-        className='dg-ink'
+        className='dg-island'
         style={{ transform: `scale(calc(${NOTCH_W / ISLAND.w} + ${1 - NOTCH_W / ISLAND.w} * ${seg(0.38, 0.42)}), 1)`, transformOrigin: `${CX}px ${ISLAND.y}px` }}
       />
       <g style={fade(0.41, 0.44)}>
-        <rect x={268} y={30} width={12} height={12} style={ON_LINE} />
+        <rect x={267} y={29} width={14} height={14} className='dg-solid' />
         <path d='M356 33v6M361 30v12M366 34v4M371 31v10' style={{ ...ON_LINE, ...bar(2) }} />
       </g>
 
       {/* ---- split: a bubble buds off to the right, joined by a gooey neck ---- */}
-      <path d={NECK} className='dg-ink' style={{ transform: `scale(${seg(0.46, 0.54)}, 1)`, transformOrigin: '376px 36px', opacity: seg(0.45, 0.47) }} />
+      <path d={NECK} className='dg-island' style={{ transform: `scale(${seg(0.46, 0.54)}, 1)`, transformOrigin: '376px 36px', opacity: seg(0.45, 0.47) }} />
       <g style={{ transform: `translate(calc((${seg(0.46, 0.54)} - 1) * ${SPLIT_DX}px), 0)`, opacity: seg(0.45, 0.47) }}>
-        <circle cx={BUBBLE.cx} cy={BUBBLE.cy} r={BUBBLE.r} className='dg-ink' />
+        <circle cx={BUBBLE.cx} cy={BUBBLE.cy} r={BUBBLE.r} className='dg-island' />
         <circle cx={BUBBLE.cx} cy={BUBBLE.cy} r={2.5} style={{ ...ON_FILL, ...pulse(0.52, 0.86, 0.03) }} />
         <circle cx={BUBBLE.cx} cy={BUBBLE.cy} r={7} style={{ ...ON_LINE, opacity: 0.35 }} />
         <circle
@@ -187,27 +172,26 @@ export function TwentySecondDynamicDiagram () {
       </g>
 
       {/* ---- media: a track starts, the island springs open into the now-playing card ---- */}
-      <path d={pill(CARD.x, CARD.y, CARD.w, CARD.h, 22)} className='dg-ink' style={grow(...MUSIC)} />
+      <path d={pill(CARD.x, CARD.y, CARD.w, CARD.h, 22)} className='dg-island' style={grow(...MUSIC)} />
       <g style={inside(...MUSIC)}>
-        <rect x={216} y={40} width={44} height={44} style={ON_LINE} />
+        <rect x={216} y={40} width={44} height={44} className='dg-solid dg-r-btn' />
         <path d='M222 76l10-12 8 8 6-6 8 10' style={ON_LINE} />
         <path d='M272 52h120M272 66h72' style={{ ...ON_LINE, ...bar(4) }} />
         <path d='M216 98H424' style={{ ...ON_LINE, opacity: 0.4 }} />
         <path d='M216 98H424' pathLength={1} style={{ ...ON_LINE, ...bar(2), ...draw(0.24, 0.38) }} />
-        <text x={216} y={116} className='dg-on dg-small' style={rise(0.28, 0.32, 0, 6)}>♪ a synced lyric line</text>
+        <text x={216} y={116} className='dg-white dg-small' style={rise(0.28, 0.32, 0, 6)}>♪ a synced lyric line</text>
       </g>
 
       {/* ---- agents: the island opens into Allow / Deny; Allow is pressed ---- */}
-      <path d={pill(CARD.x, CARD.y, CARD.w, CARD.h, 22)} className='dg-ink' style={grow(...AGENT)} />
+      <path d={pill(CARD.x, CARD.y, CARD.w, CARD.h, 22)} className='dg-island' style={grow(...AGENT)} />
       <g style={inside(...AGENT)}>
-        <text x={216} y={44} className='dg-on'>claude</text>
-        <text x={216} y={62} className='dg-on dg-small' style={{ opacity: 0.75 }}>wants to run: cargo test</text>
-        <rect x={216} y={78} width={96} height={26} style={{ ...ON_FILL, ...fade(0.72, 0.74) }} />
-        <rect x={216} y={78} width={96} height={26} style={ON_LINE} />
-        <text x={264} y={91} textAnchor='middle' className='dg-on' style={SMALL}>Allow</text>
-        <text x={264} y={91} textAnchor='middle' style={{ ...SMALL, fill: 'hsl(var(--primary))', ...fade(0.72, 0.74) }}>Allow</text>
-        <rect x={324} y={78} width={96} height={26} style={ON_LINE} />
-        <text x={372} y={91} textAnchor='middle' className='dg-on' style={{ ...SMALL, opacity: 0.75 }}>Deny</text>
+        <text x={216} y={44} className='dg-white'>claude</text>
+        <text x={216} y={62} className='dg-white dg-small' style={{ opacity: 0.75 }}>wants to run: cargo test</text>
+        <rect x={216} y={78} width={96} height={26} rx={13} fill='rgb(255 255 255 / 0.16)' />
+        <rect x={216} y={78} width={96} height={26} className='dg-solid dg-r-pill' style={fade(0.72, 0.74)} />
+        <text x={264} y={91} textAnchor='middle' className='dg-white' style={SMALL}>Allow</text>
+        <rect x={324} y={78} width={96} height={26} rx={13} fill='rgb(255 255 255 / 0.16)' />
+        <text x={372} y={91} textAnchor='middle' className='dg-white' style={{ ...SMALL, opacity: 0.75 }}>Deny</text>
       </g>
 
       {/* allowed: the command runs in the terminal */}
@@ -220,11 +204,7 @@ export function TwentySecondDynamicDiagram () {
       <text x={24} y={322} className='dg-dim' style={pulse(0.44, 0.6, 0.02)}>two activities: a bubble splits off</text>
       <text x={24} y={322} style={pulse(0.6, 0.83, 0.02)}>an agent asks: Allow / Deny from the island</text>
       <text x={24} y={322} style={rise(0.86, 0.92, 0, 6)}>rest: one island on macOS and Windows</text>
-      <text x={616} y={CMD_Y} textAnchor='end' className='dg-dim' style={fade(0.92, 0.97)}>idle ≈ 0 % CPU · no web view</text>
-
-      {/* the typed build command: a paper rect slides off it, the block cursor rides its edge */}
-      <rect x={CMD_X - 1} y={CMD_Y - 8} width={CMD_W + 2} height={16} style={{ fill: 'hsl(var(--card))', transform: `translate(calc(${seg(0.04, 0.16)} * ${CMD_W + 2}px), 0)` }} />
-      <rect x={CMD_X} y={CMD_Y - 7} width={6} height={14} className='dg-ink' style={{ ...travel(0.04, 0.16, CMD_W), ...pulse(0.03, 0.2, 0.02) }} />
+      <text x={602} y={441} textAnchor='end' className='dg-dim' style={fade(0.92, 0.97)}>idle ≈ 0 % CPU · no web view</text>
     </svg>
   )
 }

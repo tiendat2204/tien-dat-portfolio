@@ -149,7 +149,7 @@ export function SelectSingleInfiniteScroll<T extends SelectItemType> ({
           aria-invalid={error || undefined}
           aria-expanded={isOpen}
           className={cn(
-            'w-full justify-between px-3 py-2 font-normal',
+            'w-full justify-between rounded-lg px-3 py-2 font-normal',
             error && 'border-destructive focus-visible:ring-destructive',
             className
           )}

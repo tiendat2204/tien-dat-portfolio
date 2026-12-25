@@ -50,7 +50,7 @@ export function AwardCard ({
       <div className='absolute -left-17 top-2 flex items-center justify-center'>
         <Badge
           variant='outline'
-          className='size-10 rounded-none p-1 border-0 flex items-center justify-center bg-background '
+          className='size-10 p-1 border-0 flex items-center justify-center bg-background '
         >
           {logo
             ? (

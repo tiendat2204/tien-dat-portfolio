@@ -8,13 +8,15 @@ import type { CSSProperties } from 'react'
 export const seg = (a: number, b: number) => `clamp(0, calc((var(--p) - ${a}) / ${b - a}), 1)`
 
 // A path drawn in from its start (needs no pathLength: set by the caller via `pathLength={1}`).
-export const draw = (a: number, b: number): CSSProperties => ({ strokeDasharray: 1, strokeDashoffset: `calc(1 - ${seg(a, b)})` })
+export const draw = (a: number, b: number): CSSProperties => ({ strokeDasharray: 1, strokeDashoffset: `calc(1 - ${seg(a, b)})`, strokeLinecap: 'butt' })
 
-export const fade = (a: number, b: number): CSSProperties => ({ opacity: seg(a, b) })
+// Comes into focus: fades in out of a blur.
+export const fade = (a: number, b: number): CSSProperties => ({ opacity: seg(a, b), filter: `blur(calc((1 - ${seg(a, b)}) * 5px))` })
 
 // Fades in while sliding from (dx, dy) to its place.
 export const rise = (a: number, b: number, dx = 0, dy = 12): CSSProperties => ({
   opacity: seg(a, b),
+  filter: `blur(calc((1 - ${seg(a, b)}) * 5px))`,
   transform: `translate(calc((1 - ${seg(a, b)}) * ${dx}px), calc((1 - ${seg(a, b)}) * ${dy}px))`,
 })
 

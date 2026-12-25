@@ -28,7 +28,7 @@ export default function ProductCardDemo () {
       {booksData.map((book) => (
         <ProductCardClient key={book.id} data={book}>
           <div className='p-4'>
-            <Image src={book.coverImage} alt={book.title} width={500} height={500} />
+            <Image src={book.coverImage} alt={book.title} width={500} height={500} className='rounded-md' />
             <h3 className='mt-2 font-bold'>{book.title}</h3>
             <p className='text-sm text-gray-600'>{book.author}</p>
           </div>

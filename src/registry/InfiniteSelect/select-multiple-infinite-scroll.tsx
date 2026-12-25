@@ -298,7 +298,7 @@ export function SelectMultipleInfiniteScroll<T extends SelectItemType> ({
           aria-expanded={isOpen}
           aria-invalid={error || undefined}
           className={cn(
-            'h-auto min-h-8 w-full justify-between px-3 py-1.5 font-normal',
+            'h-auto min-h-8 w-full justify-between rounded-lg px-3 py-1.5 font-normal',
             error && 'border-destructive focus-visible:ring-destructive',
             className
           )}

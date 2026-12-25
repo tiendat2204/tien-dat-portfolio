@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diagram/anim'
+import { Lights, Prompt, StackStrip } from '@/components/projects/diagram/parts'
 
 /*
   22nd, the architecture: the app window (gpui) on the left with its sidebar of worktrees, two tab groups and their
@@ -20,9 +21,9 @@ const SIDE = 144
 const SPLIT = 264
 const TAB_Y = 70
 const ROWS = [
-  { name: 'web', dirty: '+2', state: 'RUN' },
-  { name: 'web/auth', dirty: '↑1', state: 'WAIT' },
-  { name: 'api', dirty: '', state: 'IDLE' },
+  { name: 'web', dirty: '+2', state: 'RUN', color: 'var(--dg-accent)' },
+  { name: 'web/auth', dirty: '↑1', state: 'WAIT', color: 'var(--dg-wait)' },
+  { name: 'api', dirty: '', state: 'IDLE', color: 'hsl(var(--muted-foreground))' },
 ] as const
 const rowY = (i: number) => 84 + i * 26
 const TABS = [
@@ -52,8 +53,6 @@ const PTYS = [
 ] as const
 
 // The stack strip: label / main tech per layer, and the progress window in which the scene touches that layer.
-const CELL = { y: 352, w: 112, h: 64, gap: 8 }
-const cellX = (i: number) => 24 + i * (CELL.w + CELL.gap)
 const LAYERS: [string, string, number, number][] = [
   ['ui', 'gpui', 0.18, 0.32],
   ['git', 'git CLI', 0.26, 0.38],
@@ -63,9 +62,6 @@ const LAYERS: [string, string, number, number][] = [
 ]
 
 const CMD = '$ cargo build --release'
-const CMD_X = 24
-const CMD_Y = 456
-const CMD_W = CMD.length * 6.6
 
 // The quit window: 0 outside, 1 while the app is closed (0.83-0.88), with short ramps on both sides.
 const GAP = `min(${seg(0.8, 0.83)}, 1 - ${seg(0.88, 0.91)})`
@@ -76,56 +72,56 @@ const GHOST: CSSProperties = { opacity: `calc(0.3 + 0.7 * ${seg(0, 0.18)})` }
 const bar = (w: number): CSSProperties => ({ strokeWidth: w })
 const SMALL: CSSProperties = { fontSize: 10 }
 const NONE: CSSProperties = { fill: 'none' }
-const PRIMARY: CSSProperties = { fill: 'hsl(var(--primary))' }
 
 export function TwentySecondDiagram () {
   return (
     <svg
-      viewBox='0 0 640 520'
+      viewBox='0 0 640 482'
       role='img'
       aria-label='22nd: the app window (gpui) with a sidebar of worktrees showing dirty counts and RUN, WAIT and IDLE agent states, two tab groups (claude and zsh, codex) and their terminal panes; it runs the git CLI and talks over a Unix socket to 22nd-daemon, which owns three PTYs (zsh running claude, zsh running codex, a plain zsh); the app quits while the shells keep running, then reopens with its tabs and scrollback; below, the stack cells ui gpui, git CLI, ipc unix socket, pty portable-pty and term libghostty-vt light up in turn'
       className='dg'
     >
       {/* ---- the app window: chrome, sidebar, tab groups, panes ---- */}
       <g style={APP}>
-        <rect x={WIN.x} y={WIN.y} width={WIN.w} height={WIN.h} className='dg-fill' />
-        <path d={`M${WIN.x} 46H${R}M${SIDE} 46V${BOTTOM}M${SIDE} ${TAB_Y}H${R}M${SPLIT} 46V${BOTTOM}`} className='dg-edge' />
-        {[38, 50, 62].map(x => <circle key={x} cx={x} cy={35} r={3} className='dg-edge' style={NONE} />)}
-        <text x={WIN.x + WIN.w / 2} y={35} textAnchor='middle' className='dg-dim'>22nd</text>
+        <rect x={WIN.x} y={WIN.y} width={WIN.w} height={WIN.h} className='dg-fill dg-win' />
+        <rect x={WIN.x + 5} y={WIN.y + 5} width={SIDE - WIN.x - 9} height={WIN.h - 10} className='dg-well' />
+        <Lights x={40} y={41} />
+        <text x={(SIDE + R) / 2} y={36} textAnchor='middle' className='dg-dim dg-small'>22nd</text>
 
         {/* sidebar: worktrees, their dirty counts (git) and agent states (once the PTYs run) */}
-        <text x={34} y={60} className='dg-dim dg-small'>repos</text>
-        <rect x={WIN.x + 1} y={rowY(0) - 11} width={SIDE - WIN.x - 2} height={22} className='dg-wash' style={fade(0.2, 0.26)} />
+        <text x={38} y={61} className='dg-dim dg-small'>repos</text>
+        <rect x={WIN.x + 9} y={rowY(0) - 11} width={SIDE - WIN.x - 17} height={22} className='dg-wash dg-r-11' style={fade(0.2, 0.26)} />
         {ROWS.map((row, i) => (
           <g key={row.name}>
-            <text x={34} y={rowY(i)} style={SMALL}>{row.name}</text>
-            <text x={98} y={rowY(i)} className='dg-dim dg-small' style={fade(0.28 + i * 0.02, 0.32 + i * 0.02)}>{row.dirty}</text>
-            <text x={SIDE - 8} y={rowY(i)} textAnchor='end' className='dg-small' style={{ ...(i === 0 ? PRIMARY : {}), ...fade(0.6 + i * 0.01, 0.64 + i * 0.01) }}>{row.state}</text>
+            <text x={39} y={rowY(i)} style={SMALL}>{row.name}</text>
+            <text x={92} y={rowY(i)} className='dg-dim dg-small' style={fade(0.28 + i * 0.02, 0.32 + i * 0.02)}>{row.dirty}</text>
+            <text x={SIDE - 12} y={rowY(i)} textAnchor='end' className='dg-small' style={{ fill: row.color, ...fade(0.6 + i * 0.01, 0.64 + i * 0.01) }}>{row.state}</text>
           </g>
         ))}
-        <path d={`M34 ${rowY(3) + 4}H110M34 ${rowY(3) + 18}H92`} className='dg-edge' style={bar(4)} />
+        <path d={`M41 ${rowY(3) + 4}H114M41 ${rowY(3) + 18}H96`} className='dg-edge' style={bar(4)} />
 
-        {/* tab bar: one group per side of the split, the active tab underlined */}
+        {/* tab bar: one group per side of the split, the active tab raised */}
         {TABS.map(tab => (
           <g key={tab.label}>
-            <path d={`M${tab.x + tab.w} 46V${TAB_Y}`} className='dg-edge' />
+            {tab.active && <rect x={tab.x} y={49} width={tab.w} height={18} className='dg-thumb dg-r-9' />}
             <text x={tab.x + tab.w / 2} y={58} textAnchor='middle' className={tab.active ? undefined : 'dg-dim'} style={SMALL}>{tab.label}</text>
-            {tab.active && <path d={`M${tab.x + 6} ${TAB_Y - 2}H${tab.x + tab.w - 6}`} className='dg-accent' style={{ ...bar(2), ...fade(0.2, 0.26) }} />}
           </g>
         ))}
 
         {/* panes: the agent command once its PTY exists, then its output */}
         {PANES.map(pane => (
           <g key={pane.prompt}>
+            <rect x={pane.x - 8} y={TAB_Y + 2} width={114} height={BOTTOM - TAB_Y - 8} className='dg-term' />
+            <path d={pane.bars.map((w, i) => `M${pane.x + 2} ${barY(i)}h${w - 6}`).join('')} className='dg-edge' style={{ ...bar(4), opacity: 0.4 }} />
             <text x={pane.x} y={86} style={{ ...SMALL, ...fade(0.55, 0.6) }}>{pane.prompt}</text>
             {pane.bars.map((w, i) => (
-              <path key={i} d={`M${pane.x} ${barY(i)}h${w}`} className={i % 3 === 2 ? 'dg-accent' : 'dg-edge'} style={{ ...bar(4), ...fade(0.66 + i * 0.015, 0.68 + i * 0.015) }} />
+              <path key={i} d={`M${pane.x + 2} ${barY(i)}h${w - 6}`} className={i % 3 === 2 ? 'dg-accent' : 'dg-edge'} style={{ ...bar(4), ...fade(0.66 + i * 0.015, 0.68 + i * 0.015) }} />
             ))}
           </g>
         ))}
         <rect x={PANES[0].x} y={barY(8) - 7} width={6} height={14} className='dg-ink' style={fade(0.78, 0.8)} />
         {/* reopen: tabs and scrollback come back */}
-        <rect x={SIDE + 1} y={TAB_Y + 1} width={R - SIDE - 2} height={BOTTOM - TAB_Y - 2} className='dg-wash' style={pulse(0.9, 0.98, 0.03)} />
+        <rect x={SIDE} y={TAB_Y + 2} width={234} height={BOTTOM - TAB_Y - 8} className='dg-wash' style={pulse(0.9, 0.98, 0.03)} />
       </g>
 
       <g style={GHOST}>
@@ -150,16 +146,8 @@ export function TwentySecondDiagram () {
         ))}
 
         {/* ---- the stack strip ---- */}
-        {LAYERS.map(([label, tech, a, b], i) => (
-          <g key={label}>
-            <rect x={cellX(i)} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-wash' style={pulse(a, b, 0.03)} />
-            <rect x={cellX(i)} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-edge' style={NONE} />
-            <rect x={cellX(i)} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-accent' style={pulse(a + 0.01, b - 0.01, 0.02)} />
-            <text x={cellX(i) + CELL.w / 2} y={CELL.y + 20} textAnchor='middle' className='dg-dim' style={SMALL}>{label}</text>
-            <text x={cellX(i) + CELL.w / 2} y={CELL.y + 42} textAnchor='middle' className='dg-small'>{tech}</text>
-          </g>
-        ))}
-        <text x={CMD_X} y={CMD_Y} textLength={CMD_W} lengthAdjust='spacing'>{CMD}</text>
+        <StackStrip layers={LAYERS.map(([label, tech, a, b]) => ({ label, tech, lit: [[a, b]] }))} y={352} />
+        <Prompt id='22nd-type' cmd={CMD} y={424} from={0.04} to={0.16} />
       </g>
 
       {/* ---- git: the app shells out and the dirty counts fill ---- */}
@@ -189,11 +177,7 @@ export function TwentySecondDiagram () {
       {/* ---- quit and reopen: the shells outlive the app ---- */}
       <text x={24} y={322} className='dg-dim' style={pulse(0.8, 0.9, 0.02)}>quit 22nd: the daemon keeps every shell</text>
       <text x={24} y={322} style={rise(0.9, 0.95, 0, 6)}>reopen: tabs and scrollback come back</text>
-      <text x={616} y={CMD_Y} textAnchor='end' className='dg-dim' style={fade(0.92, 0.97)}>idle ≈ 107 MB · app + daemon</text>
-
-      {/* the typed build command: a paper rect slides off it, the block cursor rides its edge */}
-      <rect x={CMD_X - 1} y={CMD_Y - 8} width={CMD_W + 2} height={16} style={{ fill: 'hsl(var(--card))', transform: `translate(calc(${seg(0.04, 0.16)} * ${CMD_W + 2}px), 0)` }} />
-      <rect x={CMD_X} y={CMD_Y - 7} width={6} height={14} className='dg-ink' style={{ ...travel(0.04, 0.16, CMD_W), ...pulse(0.03, 0.2, 0.02) }} />
+      <text x={602} y={441} textAnchor='end' className='dg-dim' style={fade(0.92, 0.97)}>idle ≈ 107 MB · app + daemon</text>
     </svg>
   )
 }

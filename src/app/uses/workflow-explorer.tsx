@@ -275,7 +275,7 @@ export function WorkflowExplorer () {
 
   return (
     <div>
-      <div role='tablist' aria-label='Workflow diagrams' className='flex border-b text-xs'>
+      <div role='tablist' aria-label='Workflow diagrams' className='segmented mx-4 mt-4 flex text-xs'>
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -284,8 +284,8 @@ export function WorkflowExplorer () {
             aria-selected={tab === t.id}
             onClick={() => (open ? play(t.id) : setTab(t.id))}
             className={cn(
-              'min-h-10 flex-1 border-r px-2 last:border-r-0 transition-colors',
-              tab === t.id ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
+              'min-h-8 flex-1 px-2 transition-colors',
+              tab === t.id ? 'text-foreground' : 'text-foreground/70 hover:text-foreground'
             )}
           >
             {t.label}
@@ -298,16 +298,16 @@ export function WorkflowExplorer () {
         <div className='flex shrink-0 gap-2'>
           {!open
             ? (
-              <button type='button' onClick={() => play()} className='flex min-h-9 items-center gap-2 border bg-foreground px-3 text-xs text-background transition-opacity hover:opacity-90'>
+              <button type='button' onClick={() => play()} className='flex min-h-9 items-center gap-2 rounded-full border bg-foreground px-3 text-xs text-background transition-opacity hover:opacity-90'>
                 <PlayIcon className='size-3.5' /> View workflow
               </button>
               )
             : (
               <>
-                <button type='button' onClick={() => play()} className='flex min-h-9 items-center gap-2 border px-3 text-xs hover:bg-muted'>
+                <button type='button' onClick={() => play()} className='flex min-h-9 items-center gap-2 rounded-full border px-3 text-xs hover:bg-muted'>
                   <RotateCcwIcon className='size-3.5' /> Replay
                 </button>
-                <button type='button' onClick={() => setOpen(false)} aria-label='Hide workflow' className='flex min-h-9 items-center gap-2 border px-3 text-xs hover:bg-muted'>
+                <button type='button' onClick={() => setOpen(false)} aria-label='Hide workflow' className='flex min-h-9 items-center gap-2 rounded-full border px-3 text-xs hover:bg-muted'>
                   <XIcon className='size-3.5' /> Hide
                 </button>
               </>

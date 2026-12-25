@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { PIN_TOP_OFFSET, PIN_VIEWPORTS, scrollPlan } from '../../src/lib/projects/scroll-plan'
+import { PIN_START, PIN_TOP_OFFSET, PIN_VIEWPORTS, scrollPlan } from '../../src/lib/projects/scroll-plan'
 
 test('scrollPlan pins on desktop widths', () => {
   assert.equal(scrollPlan(1280, false), 'pinned')
@@ -21,10 +21,15 @@ test('PIN_VIEWPORTS is 1.5', () => {
   assert.equal(PIN_VIEWPORTS, 1.5)
 })
 
-test('PIN_TOP_OFFSET is 96', () => {
-  assert.equal(PIN_TOP_OFFSET, 96)
+test('PIN_TOP_OFFSET clears the two-row header', () => {
+  assert.equal(PIN_TOP_OFFSET, 98)
 })
 
 test('scrollPlan stacks fractional widths below 1024px', () => {
   assert.equal(scrollPlan(1023.5, false), 'stacked')
+})
+
+test('PIN_START centres the figure in the room under the header', () => {
+  // 8px gap + 82px of header, half of it added to the window's centre
+  assert.equal(PIN_START, 'center center+=45')
 })

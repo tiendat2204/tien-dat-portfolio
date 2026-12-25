@@ -51,7 +51,7 @@ export function ComponentPreview ({
         </TabsList>
 
         <TabsContent value='preview'>
-          <div className='border border-dashed p-4
+          <div className='rounded-xl border border-dashed p-4
   bg-radial-[125%_125%_at_50%_10%]
   from-[rgba(255,255,255,0.8)] from-40% to-[rgba(240,240,240,1)] to-100%
   dark:from-[rgba(34,34,34,0.6)] dark:from-40% dark:to-[rgba(0,0,0,1)] dark:to-100%'

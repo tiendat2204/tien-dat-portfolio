@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Icon } from '@/components/Icon'
+import { FooterFrame } from '@/components/footer-frame'
 import { Icons } from '@/components/icons'
 import { Signature } from '@/components/signature'
 import { Status, StatusIndicator, StatusLabel } from '@/components/kibo-ui/status'
@@ -55,9 +55,7 @@ export function Footer () {
   const host = new URL(SITE_INFO.url).host
 
   return (
-    <footer className='relative mx-auto w-full max-w-3xl border-x font-ibm text-sm screen-line-before'>
-      <Icon className='absolute z-20 h-6 w-6 -top-3 -left-3 dark:text-white text-black' />
-      <Icon className='absolute z-20 h-6 w-6 -top-3 -right-3 dark:text-white text-black' />
+    <FooterFrame>
 
       <div className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-4 py-3'>
         <span className='whitespace-nowrap'>
@@ -114,7 +112,7 @@ export function Footer () {
             <div className='mb-3 text-xs text-muted-foreground'># stack</div>
             <ul className='flex flex-wrap gap-1.5'>
               {STACK.map(({ name, icon }) => version(name) && (
-                <li key={name} className='flex items-center gap-1.5 bg-muted px-2 py-1 text-xs'>
+                <li key={name} className='flex items-center gap-1.5 rounded-md bg-muted px-2 py-1 text-xs'>
                   <Image src={`/icons/${icon}`} alt='' width={12} height={12} className='size-3' />
                   {name}<span className='text-muted-foreground'>@{version(name)}</span>
                 </li>
@@ -160,7 +158,7 @@ export function Footer () {
                 target='_blank'
                 rel='noreferrer'
                 aria-label={link.name}
-                className='flex size-9 items-center justify-center border border-transparent text-muted-foreground transition-colors hover:border-border hover:text-foreground'
+                className='flex size-9 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-colors hover:border-border hover:text-foreground'
               >
                 {link.icon}
               </a>
@@ -168,6 +166,6 @@ export function Footer () {
           ))}
         </ul>
       </div>
-    </footer>
+    </FooterFrame>
   )
 }

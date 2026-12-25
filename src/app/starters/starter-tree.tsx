@@ -77,7 +77,7 @@ export function StarterTree ({ files }: { files: string }) {
       <button
         type='button'
         onClick={() => setExpandAll((v) => !v)}
-        className='absolute right-3 top-2 z-10 inline-flex items-center gap-1 border bg-background px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground'
+        className='absolute right-3 top-2 z-10 inline-flex items-center gap-1 rounded-full border bg-background px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground'
       >
         {expandAll ? <ChevronsDownUpIcon className='size-3' /> : <ChevronsUpDownIcon className='size-3' />}
         {expandAll ? 'collapse' : 'expand all'}

@@ -8,12 +8,51 @@
   }
 }
 
+/*
+  The material: raised faces lit from above (a gradient fill, a rim that fades downwards), wells sunk into them, and one
+  green for whatever is live. Gradients are defined once per page by DiagramDefs (parts.tsx).
+*/
+.dg,
+.dg-defs {
+  --dg-face-0: #fff;
+  --dg-face-1: #f8faf9;
+  --dg-rim-0: rgb(0 0 0 / 0.05);
+  --dg-rim-1: rgb(0 0 0 / 0.13);
+  --dg-thumb-0: #fff;
+  --dg-thumb-1: rgb(255 255 255 / 0.7);
+  --dg-bar: rgb(255 255 255 / 0.62);
+  --dg-accent-0: #059669;
+  --dg-accent-1: #047857;
+  --dg-wall-0: #ecfdf5;
+  --dg-wall-1: #a7f3d0;
+  --dg-accent: #047857;
+  --dg-on: #fff;
+  --dg-wait: #b45309;
+  --dg-shadow: rgb(6 78 59 / 0.13);
+}
+.dark :is(.dg, .dg-defs) {
+  --dg-face-0: #242426;
+  --dg-face-1: #1a1a1c;
+  --dg-rim-0: rgb(255 255 255 / 0.34);
+  --dg-rim-1: rgb(255 255 255 / 0.1);
+  --dg-thumb-0: rgb(255 255 255 / 0.16);
+  --dg-thumb-1: rgb(255 255 255 / 0.06);
+  --dg-bar: rgb(20 20 22 / 0.78);
+  --dg-accent-0: #6ee7b7;
+  --dg-accent-1: #10b981;
+  --dg-wall-0: #0a5c46;
+  --dg-wall-1: #04231c;
+  --dg-accent: #34d399;
+  --dg-on: #022c22;
+  --dg-wait: #fbbf24;
+  --dg-shadow: rgb(0 0 0 / 0.38);
+}
 .dg {
   display: block;
   width: 100%;
   height: auto;
   color: hsl(var(--foreground));
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-plex-mono), monospace;
 }
 .dg text {
   dominant-baseline: central;
@@ -26,57 +65,158 @@
 .dg .dg-small {
   font-size: 9px;
 }
-.dg .dg-line,
-.dg .dg-edge,
-.dg .dg-accent {
+.dg text.dg-on {
+  fill: var(--dg-on);
+}
+.dg text.dg-white {
+  fill: white;
+}
+
+/* StackStrip: unselected labels, and the copy seen through the pill */
+.dg .dg-off text {
+  fill: hsl(var(--muted-foreground));
+}
+.dg .dg-off .dg-dim {
+  opacity: 0.75;
+}
+
+/* Lines */
+.dg :is(.dg-line, .dg-edge, .dg-accent) {
   fill: none;
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
   stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .dg .dg-line {
-  stroke: hsl(var(--foreground) / 0.8);
+  stroke: hsl(var(--foreground) / 0.65);
 }
 .dg .dg-edge {
-  stroke: hsl(var(--border));
+  stroke: hsl(var(--foreground) / 0.13);
 }
 .dg .dg-accent {
-  stroke: hsl(var(--primary));
+  stroke: var(--dg-accent);
 }
+.dg rect.dg-accent {
+  stroke: color-mix(in srgb, var(--dg-accent) 60%, transparent);
+}
+.dg .dg-dash {
+  stroke: hsl(var(--foreground) / 0.22);
+  stroke-dasharray: 3 4;
+  stroke-linecap: butt;
+}
+.dg .dg-accent.dg-dash {
+  stroke: var(--dg-accent);
+}
+
+/* Surfaces */
 .dg .dg-fill {
-  fill: hsl(var(--card));
-  stroke: hsl(var(--border));
+  fill: url(#dg-face);
+  stroke: url(#dg-rim);
+  stroke-width: 1;
+}
+.dg .dg-win {
+  filter: drop-shadow(0 6px 10px var(--dg-shadow));
+}
+.dg .dg-well {
+  fill: hsl(var(--foreground) / 0.065);
+}
+.dg .dg-term {
+  fill: hsl(var(--foreground) / 0.045);
+}
+.dark .dg .dg-term {
+  fill: rgb(0 0 0 / 0.32);
+}
+.dg .dg-book {
+  fill: hsl(var(--foreground) / 0.14);
+  rx: 2.5px;
+}
+.dg .dg-bar {
+  fill: var(--dg-bar);
+  stroke: url(#dg-rim);
+  stroke-width: 1;
+  filter: drop-shadow(0 5px 8px var(--dg-shadow));
+}
+.dg .dg-thumb {
+  fill: url(#dg-thumb);
+  stroke: url(#dg-rim);
+  stroke-width: 1;
+  filter: drop-shadow(0 1.5px 2.5px rgb(0 0 0 / 0.16));
+}
+.dg .dg-wall {
+  fill: url(#dg-wall);
+}
+.dg .dg-island {
+  fill: #000;
 }
 .dg .dg-solid {
-  fill: hsl(var(--primary));
+  fill: url(#dg-accent);
+}
+.dg .dg-caret {
+  fill: var(--dg-accent);
 }
 .dg .dg-ink {
   fill: hsl(var(--foreground));
 }
 .dg .dg-wash {
-  fill: hsl(var(--primary) / 0.14);
+  fill: color-mix(in srgb, var(--dg-accent) 18%, transparent);
 }
-.dg .dg-dash {
-  stroke-dasharray: 3 3;
-}
-.dg text.dg-on {
-  fill: hsl(var(--primary-foreground));
+.dg .dg-lot {
+  fill: color-mix(in srgb, var(--dg-accent) 7%, transparent);
+  stroke: color-mix(in srgb, var(--dg-accent) 45%, transparent);
+  stroke-linejoin: round;
 }
 
-/* The frame of a figure slot (fig caption, dotted ground). */
-.dg-frame {
-  position: relative;
-  border: 1px solid hsl(var(--border));
-  border-radius: 0.5rem;
-  background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
-  background-size: 14px 14px;
-  padding: 0.75rem;
+/* Corners from one place, inner ones smaller than outer ones. rx and ry clamp separately, so slim solids (bars) need a
+   small one or they turn into ovals. */
+.dg :is(.dg-fill, .dg-wash, .dg-accent, .dg-well, .dg-term, .dg-dash) {
+  rx: 8px;
 }
-.dg-caption {
-  position: absolute;
-  top: 0.5rem;
-  left: 0.75rem;
-  font: 10px/1 var(--font-mono, ui-monospace, monospace);
-  letter-spacing: 0.04em;
-  color: hsl(var(--muted-foreground));
+.dg :is(.dg-win, .dg-wall) {
+  rx: 14px;
+}
+.dg .dg-bar {
+  rx: 25px;
+}
+.dg .dg-thumb {
+  rx: 20px;
+}
+.dg .dg-solid {
+  rx: 4px;
+}
+.dg .dg-r-win {
+  rx: 14px;
+}
+/* capsules: half of the height */
+.dg .dg-r-9 {
+  rx: 9px;
+}
+.dg .dg-r-10 {
+  rx: 10px;
+}
+.dg .dg-r-11 {
+  rx: 11px;
+}
+.dg .dg-r-12 {
+  rx: 12px;
+}
+.dg .dg-r-17 {
+  rx: 17px;
+}
+.dg .dg-r-btn {
+  rx: 8px;
+}
+.dg .dg-r-bar {
+  rx: 5px;
+}
+.dg .dg-r-pill {
+  rx: 13px;
+}
+.dg .dg-r-lg {
+  rx: 28px;
+}
+.dg .dg-r-md {
+  rx: 19px;
+}
+.dg :is(.dg-r-sm, .dg-ink) {
+  rx: 2px;
 }

@@ -78,7 +78,7 @@ export function AgentDot ({
   return (
     <span className={cn('relative inline-flex flex-col items-center gap-1 font-mono', className)}>
       {bubble && (
-        <span role='status' className='absolute bottom-full left-1/2 z-10 mb-1 w-max max-w-52 -translate-x-1/2 border bg-background px-2 py-1 text-[11px] leading-4 text-foreground shadow-sm'>
+        <span role='status' className='absolute bottom-full left-1/2 z-10 mb-1 w-max max-w-52 -translate-x-1/2 rounded-lg border bg-background px-2 py-1 text-[11px] leading-4 text-foreground shadow-sm'>
           {bubble}
         </span>
       )}
@@ -89,7 +89,7 @@ export function AgentDot ({
         )}
       </span>
       {name && (
-        <span className='flex w-max items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium leading-4 text-black' style={{ backgroundColor: color ?? '#e5e5e5' }}>
+        <span className='flex w-max items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium leading-4 text-black' style={{ backgroundColor: color ?? '#e5e5e5' }}>
           <span>{name}</span>
           {task && (
             <>

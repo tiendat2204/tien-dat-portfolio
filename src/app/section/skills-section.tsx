@@ -98,7 +98,7 @@ export default function SkillsSection () {
     <div className=' p-4  font-ibm'>
       <div className='max-w-4xl mx-auto'>
         {/* No fade on this paragraph: it is the page's largest paint, and starting it hidden held LCP until hydration. */}
-        <p className='mb-4 screen-line-after pb-4 text-sm leading-8 text-muted-foreground dark:text-gray-300'>
+        <p className='mb-4 border-b pb-4 text-sm leading-8 text-muted-foreground dark:text-gray-300'>
           I build full-stack with <Stack name='TypeScript' />: <Stack name='Next.js' /> and <Stack name='React' /> on
           the frontend, styled with <Stack name='Tailwind CSS' /> and <Stack name='shadcn/ui' />, with{' '}
           <Stack name='TanStack Router · Query · Table' label='TanStack Query' /> for server state. On the backend I

@@ -52,7 +52,7 @@ export function AgentCast () {
             onPointerLeave={() => setNear(null)}
             onFocus={() => setNear(id)}
             onBlur={() => setNear(null)}
-            className={`flex items-center gap-2.5 border px-2.5 py-1.5 text-xs transition-colors hover:bg-muted/50 ${open === id ? 'border-foreground/60 bg-muted/50' : ''}`}
+            className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-1.5 text-xs transition-colors hover:bg-muted/50 ${open === id ? 'border-foreground/60 bg-muted/50' : ''}`}
           >
             {/* The box keeps the avatar's place while it loads. */}
             <span className='block size-11 shrink-0'>

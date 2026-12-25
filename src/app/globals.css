@@ -220,33 +220,6 @@
 
 @layer utilities {
 
-  .screen-line-before:before {
-    content: "";
-    top: 0;
-    z-index: -1;
-    background-color: hsl(var(--border));
-    height: 1px;
-    position: absolute;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    width: 100vw;
-  }
-
-  .screen-line-after:after {
-    content: "";
-    bottom: 0;
-    z-index: -1;
-    background-color: hsl(var(--border));
-    height: 1px;
-    position: absolute;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    width: 100vw;
-  }
   /* Contribution graph cells (kibo-ui/contribution-graph). Light mode climbs from the text colour so low levels
      still read on white; dark mode from the muted text colour. One rule set instead of a class list per cell. */
   .cg-cell[data-level="0"] { fill: var(--color-muted); }
@@ -575,46 +548,342 @@ section[data-reveal][data-revealed] h2.font-doto {
   animation: type-in calc(var(--chars, 8) * 55ms) steps(var(--chars, 8), end) 0.15s forwards;
 }
 
-/* Pixel cursor (desktop only, see ui-effects.tsx). */
-.pixel-cursor {
+/* Sections are solid tiles so text stays readable; only what floats is glass (home panel, header, contents, ⌘K),
+   and it looks through to the ribbon in glass-scene.tsx. Rim, blur and shadow recipe after glassyui.com. */
+.tile {
+  --tile: 0 0% 100%;
+  --tile-edge: inset 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.18);
+}
+.dark .tile {
+  --tile: 0 0% 9%;
+  --tile-edge: inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 16px 32px -16px rgb(0 0 0 / 0.8);
+}
+:root {
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.95), 0 0 0 0.5px rgb(0 0 0 / 0.1);
+  --glass-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 16px 40px -16px rgb(0 0 0 / 0.28);
+  /* The one raised pill: current page, chosen option, small buttons. diagram.css repeats these values for SVG. */
+  --pill: linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.4));
+  --pill-shadow: var(--glass-rim), 0 2px 6px -1px rgb(0 0 0 / 0.16);
+  --ribbon-a: #047857;
+  --ribbon-b: #10b981;
+  --ribbon-c: #a7f3d0;
+}
+.dark {
+  --glass: rgb(20 20 22 / 0.62);
+  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.6);
+  --glass-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.9);
+  --pill: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  --pill-shadow: var(--glass-rim), 0 2px 6px -1px rgb(0 0 0 / 0.16);
+  --ribbon-a: #022c22;
+  --ribbon-b: #047857;
+  --ribbon-c: #065f46;
+}
+/* One pane from top to bottom, blurred enough that the ribbon is only a tint: its edge must not cross the portrait. */
+.glass-panel {
+  --color-border: rgb(0 0 0 / 0.1);
+  overflow: clip;
+  border-radius: 20px;
+  background: var(--glass);
+  backdrop-filter: blur(40px) saturate(1.4);
+  box-shadow: var(--glass-shadow);
+}
+.dark .glass-panel {
+  --color-border: rgb(255 255 255 / 0.1);
+}
+/* Soft light behind the head and shoulders, so the line drawing stands off the glass. */
+.portrait-glow {
+  background: radial-gradient(60% 65% at 50% 60%, rgb(255 255 255 / 0.7), transparent);
+}
+.dark .portrait-glow {
+  background: radial-gradient(60% 65% at 50% 60%, rgb(255 255 255 / 0.09), transparent);
+}
+/* The rim sits above the contents so the portrait cannot cover it. */
+.glass-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: inherit;
+  box-shadow: var(--glass-rim);
+  pointer-events: none;
+}
+.glass-pill {
+  background: var(--pill);
+  backdrop-filter: blur(6px) saturate(1.6);
+  box-shadow: var(--pill-shadow);
+}
+.glass-dark {
+  color: white;
+  background: linear-gradient(180deg, rgb(58 58 62), rgb(18 18 20));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 2px 6px -1px rgb(0 0 0 / 0.35);
+}
+.dark .glass-dark {
+  color: rgb(18 18 20);
+  background: linear-gradient(180deg, white, rgb(214 214 218));
+  box-shadow: inset 0 1px 0 white, 0 2px 8px -1px rgb(0 0 0 / 0.6);
+}
+/* iOS segmented control: a sunken track with the chosen option raised out of it. */
+.segmented {
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: hsl(var(--foreground) / 0.05);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.07);
+}
+.segmented > * {
+  border-radius: 999px;
+}
+.segmented > [aria-checked='true'],
+.segmented > [aria-selected='true'] {
+  background: var(--pill);
+  box-shadow: var(--pill-shadow);
+}
+
+/* The header's glass, one row or two. Everything that moves with it shares one curve, the one iOS sheets use. */
+:root {
+  --glide: 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.header-glass.glass-bar {
+  border-radius: 28px;
+  transition: height var(--glide), border-radius var(--glide);
+}
+header > nav {
+  transition: translate var(--glide);
+}
+/* The first row moves up a little to make room, so two rows are only 26px taller than one. */
+header:has(.section-bar[data-shown='true']) > nav {
+  translate: 0 -4px;
+}
+header:has(.section-bar[data-shown='true']) > .header-glass {
+  height: 82px;
+  /* the tray's 14px plus the 6px around it, so both curves share a centre */
+  border-radius: 20px;
+}
+#project-index {
+  transition: opacity 0.35s, filter 0.35s;
+}
+#project-index[inert] {
+  opacity: 0;
+  filter: blur(8px);
+}
+/* The page's sections in that second row (section-bar.tsx). The names come into focus one after another, starting at the
+   section being read; leaving, they all go at once. */
+.section-bar {
+  background: hsl(var(--foreground) / 0.05);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.05), inset 0 1px 3px rgb(0 0 0 / 0.12);
+  transition: opacity 0.4s, translate var(--glide), visibility 0s;
+}
+.section-bar[data-shown='false'] {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -14px;
+  transition: opacity 0.25s, translate var(--glide), visibility 0s 0.4s;
+}
+.section-bar-cell {
+  transition: opacity 0.45s, filter 0.45s, translate var(--glide);
+  transition-delay: calc(60ms + var(--d) * 28ms);
+}
+[data-shown='false'] .section-bar-cell {
+  opacity: 0;
+  filter: blur(6px);
+  translate: 0 -6px;
+  transition-delay: 0s;
+}
+.section-bar-scroller {
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent);
+}
+.section-bar-pill {
+  --lead: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --trail: 0.55s cubic-bezier(0.3, 1.2, 0.5, 1);
+  position: absolute;
+  inset-block: 0;
+  left: var(--left, 0);
+  right: var(--right, 0);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pill);
+  box-shadow: var(--pill-shadow);
+  transition: left var(--trail), right var(--lead), opacity 0.4s, scale var(--glide);
+}
+.section-bar-pill[data-forward='false'] {
+  transition: left var(--lead), right var(--trail), opacity 0.4s, scale var(--glide);
+}
+[data-shown='false'] .section-bar-pill {
+  opacity: 0;
+  scale: 0.7 1;
+}
+/* progress through the section, a soft edge rather than a bar */
+.section-bar-pill::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ribbon-b) 22%, transparent), color-mix(in srgb, var(--ribbon-b) 50%, transparent));
+  mask-image: linear-gradient(90deg, #000 calc(var(--read, 0) * 120% - 20%), transparent calc(var(--read, 0) * 120%));
+}
+/* hairlines between the options, none beside the chosen one */
+.section-bar li + li:not(:nth-child(2))::before {
+  content: '';
+  position: absolute;
+  inset-block: 7px;
+  left: 0;
+  width: 1px;
+  background: hsl(var(--foreground) / 0.1);
+  transition: opacity 0.3s;
+}
+.section-bar li:has([aria-current])::before,
+.section-bar li:has([aria-current]) + li::before {
+  opacity: 0;
+}
+.section-bar-number {
+  opacity: 0.6;
+  transition: color 0.3s, opacity 0.3s;
+}
+[aria-current] > .section-bar-number {
+  opacity: 1;
+  color: #047857;
+}
+.dark [aria-current] > .section-bar-number {
+  color: #6ee7b7;
+}
+.section-bar-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 100%;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: hsl(var(--foreground) / 0.6);
+  transition: color 0.3s;
+}
+.section-bar-item:hover,
+.section-bar-item[aria-current] {
+  color: hsl(var(--foreground));
+}
+/* Jumps land below both rows. */
+body:has(.section-bar) :is(.tile[id], article h2[id], article h3[id]) {
+  scroll-margin-top: 98px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-glass,
+  .glass-panel,
+  header > nav,
+  .section-bar,
+  .section-bar-cell,
+  .section-bar-pill,
+  .section-bar-pill[data-forward='false'],
+  #project-index {
+    transition: none;
+  }
+}
+
+.glass-scene {
+  opacity: 0.45;
+}
+.dark .glass-scene {
+  opacity: 0.6;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: rgb(255 255 255 / 0.96);
+  }
+  .dark {
+    --glass: rgb(20 20 22 / 0.96);
+  }
+}
+body {
+  background: hsl(240 11% 97%);
+}
+.dark body {
+  background: hsl(0 0% 4%);
+}
+.tile {
+  --background: var(--tile);
+  --color-background: hsl(var(--tile));
+  --color-card: hsl(var(--tile));
+  overflow: clip;
+  border: 0;
+  border-radius: 20px;
+  background: hsl(var(--tile));
+  box-shadow: var(--tile-edge);
+}
+/* Jumps land below the floating header. */
+.tile[id] {
+  scroll-margin-top: 5rem;
+}
+.glass-bar {
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+/* Too short for the dot display: the panel is as tall as the portrait, the name and the buttons. */
+@media (max-height: 40rem) and (min-width: 80rem) {
+  .glass-panel {
+    height: auto;
+  }
+  .glass-panel > .portrait-glow {
+    height: clamp(8rem, 100dvh - 21rem, 20rem);
+  }
+}
+/* The pinned panel glides down as the header's second row opens over it, and back up as it closes. */
+@media (min-width: 80rem) {
+  .glass-panel {
+    transition: top var(--glide);
+  }
+  body:has(.section-bar[data-shown='true']) .glass-panel {
+    top: 98px;
+  }
+}
+
+/* Bright content scrolling under the dark header would wash out its links at the shared glass opacity. */
+.dark .glass-bar {
+  background: rgb(20 20 22 / 0.78);
+}
+/* These draw their rim with box-shadow, which replaces the site's focus ring, so focus gets a real outline. */
+.glass-pill:focus-visible,
+.glass-dark:focus-visible,
+.segmented > [aria-checked='true']:focus-visible,
+.segmented > [aria-selected='true']:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root .glass-bar,
+  :root .glass-pill,
+  :root .backdrop-blur-2xl {
+    background: hsl(var(--background));
+    backdrop-filter: none;
+  }
+}
+
+/* Glass cursor (desktop only, see ui-effects.tsx). Mid-grey shows on light and dark buttons alike. */
+.glass-cursor {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
   pointer-events: none;
   opacity: 0;
-  mix-blend-mode: difference;
-  transition: opacity 0.2s;
+  background: rgb(128 128 128 / 0.55);
+  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.5);
+  transition: opacity 0.2s, background-color 0.25s, scale 0.2s;
 }
-.pixel-cursor[data-visible] {
+.glass-cursor[data-visible] {
   opacity: 1;
 }
-.pixel-cursor span {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  translate: 10px 12px;
-  background: #fff;
-  transition: width 0.2s, height 0.2s, translate 0.2s, background-color 0.2s;
+.glass-cursor[data-snap] {
+  background: rgb(128 128 128 / 0.18);
+  box-shadow: inset 0 0 0 0.5px rgb(128 128 128 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
-.pixel-cursor[data-active="true"] span {
-  /* Frame the target with pixel corner brackets. */
-  width: 30px;
-  height: 30px;
-  translate: -15px -15px;
-  background:
-    linear-gradient(#fff 0 0) top left / 8px 2px,
-    linear-gradient(#fff 0 0) top left / 2px 8px,
-    linear-gradient(#fff 0 0) top right / 8px 2px,
-    linear-gradient(#fff 0 0) top right / 2px 8px,
-    linear-gradient(#fff 0 0) bottom left / 8px 2px,
-    linear-gradient(#fff 0 0) bottom left / 2px 8px,
-    linear-gradient(#fff 0 0) bottom right / 8px 2px,
-    linear-gradient(#fff 0 0) bottom right / 2px 8px;
-  background-repeat: no-repeat;
+/* On the way it blurs what it passes over; at rest the label under it is sharp. */
+.glass-cursor[data-snap][data-moving] {
+  backdrop-filter: blur(3px);
 }
-.pixel-cursor[data-pressed] span {
-  scale: 0.8;
+.glass-cursor[data-pressed] {
+  scale: 0.96;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -627,7 +896,7 @@ section[data-reveal][data-revealed] h2.font-doto {
   }
 }
 @media (pointer: coarse) {
-  .pixel-cursor {
+  .glass-cursor {
     display: none;
   }
 }

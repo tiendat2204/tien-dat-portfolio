@@ -181,14 +181,15 @@ export function AgentDock () {
       {/* A column no wider than the three characters, so the bubble and the controls stay in the gutter too. */}
       <div ref={rootRef} onPointerEnter={() => wake(60000)} onPointerLeave={() => wake(1200)} onFocus={() => wake(60000)} onBlur={() => wake(1200)} className={`group/dock pointer-events-none fixed bottom-3 right-3 z-30 flex w-32 flex-col items-end gap-1 font-ibm transition-opacity duration-200 ${away ? 'opacity-0' : '*:pointer-events-auto'}`}>
         <span role='status' className='w-full text-[11px] leading-4'>
-          {(said || hint) && <span className='block border bg-background px-2 py-1 shadow-sm'>{said ? `${BY_ID[said.id].name}: ${BY_ID[said.id].lines[said.line]}` : hint}</span>}
+          {(said || hint) && <span className='block rounded-lg border bg-background px-2 py-1 shadow-sm'>{said ? `${BY_ID[said.id].name}: ${BY_ID[said.id].lines[said.line]}` : hint}</span>}
         </span>
         {/* Hidden until the dock is hovered or focused, and takes no clicks while hidden. */}
         <span className='invisible flex w-full flex-col gap-1 text-[11px] text-muted-foreground opacity-0 transition-opacity focus-within:visible focus-within:opacity-100 group-hover/dock:visible group-hover/dock:opacity-100 group-focus-within/dock:visible group-focus-within/dock:opacity-100'>
-          <button type='button' onClick={() => window.dispatchEvent(new CustomEvent(RUN_EVENT, { detail: {} }))} className='border bg-background px-1.5 py-0.5 text-left transition-colors hover:text-foreground'>▶ watch us build</button>
-          <button type='button' onClick={() => storeOn(false)} className='border bg-background px-1.5 py-0.5 text-left transition-colors hover:text-foreground'>× send us home</button>
+          <button type='button' onClick={() => window.dispatchEvent(new CustomEvent(RUN_EVENT, { detail: {} }))} className='rounded-md border bg-background px-1.5 py-0.5 text-left transition-colors hover:text-foreground'>▶ watch us build</button>
+          <button type='button' onClick={() => storeOn(false)} className='rounded-md border bg-background px-1.5 py-0.5 text-left transition-colors hover:text-foreground'>× send us home</button>
         </span>
-        <span className='flex items-end gap-1'>
+        {/* Stacked, because the gutter beside the home page is only 112px at 1280. */}
+        <span className='flex flex-col items-end gap-1'>
           {AGENTS.map(({ id, name, verb, avatar, color, lines }, i) => (
             <button
               key={id}
@@ -669,7 +670,7 @@ export function AgentScene () {
           layers are tuned for small cards and are too faint on a whole section, so BEAM_CSS turns them up. */}
       <span data-part='beam' className='invisible absolute left-0 top-0 block'>
         {live && (
-          <BorderBeam size='md' colorVariant='mono' staticColors theme={resolvedTheme === 'light' ? 'light' : 'dark'} borderRadius={0} duration={3.2} css={BEAM_CSS} className='block size-full'>
+          <BorderBeam size='md' colorVariant='mono' staticColors theme={resolvedTheme === 'light' ? 'light' : 'dark'} borderRadius={20} duration={3.2} css={BEAM_CSS} className='block size-full'>
             <span className='block size-full' />
           </BorderBeam>
         )}
@@ -679,7 +680,7 @@ export function AgentScene () {
       <span data-part='stamp' className='invisible absolute left-0 top-0 block w-max font-mono text-[11px] leading-4'>
         {live && (
           // Never wider than the window: on a phone the call is cut short and its result is left to the step count.
-          <span className='flex max-w-[calc(100vw-3.5rem)] items-center gap-1.5 border bg-background py-0.5 pl-1 pr-2'>
+          <span className='flex max-w-[calc(100vw-3.5rem)] items-center gap-1.5 rounded-full border bg-background py-0.5 pl-1 pr-2'>
             <span className='shrink-0'><ThinkingOrb state={ORBS[term.step] ?? 'working'} size={20} paused={hidden} /></span>
             <span className='min-w-0 truncate'>{term.call}</span>
             {term.result && <span className={`shrink-0 text-muted-foreground ${term.step === BUILD_STEPS.length ? '' : 'hidden sm:inline'}`}>⎿ {term.result}</span>}

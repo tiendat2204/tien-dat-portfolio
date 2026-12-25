@@ -1,4 +1,5 @@
 import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diagram/anim'
+import { Prompt, StackStrip } from '@/components/projects/diagram/parts'
 
 // XN2 admin console. Everything is visible but ghosted at p=0; the scroll solidifies it and runs three beats:
 //   0.00-0.25  the product: a cable-stayed bridge in side elevation, a ferry sailing under the main span (`ui` lit)
@@ -41,24 +42,13 @@ const STACK: { label: string, tech: string, on: [number, number] }[] = [
   { label: 'forms', tech: 'React Hook Form', on: [0.6, 0.76] },
   { label: 'api', tech: 'Axios', on: [0.76, 0.94] },
 ]
-const CELL_X = (i: number) => 24 + i * 119.5
-const CELL_W = 114
-const CELL_Y = 358
-const CELL_H = 80
 
 const CMD = '$ npx vite build'
-const CMD_W = CMD.length * 6.6
 const TYPE: [number, number] = [0.84, 0.95]
 
 export function Xn2Diagram () {
   return (
-    <svg viewBox='0 0 640 520' role='img' aria-label='XN2 admin console: a cable-stayed bridge in side elevation with a ferry under its main span, a records table whose between filter dims the rows outside the range, a form-template editor with a drawn stroke, and the frontend stack strip lit layer by layer' className='dg'>
-      <defs>
-        <clipPath id='xn2-type'>
-          <rect x={24} y={468} width={CMD_W} height={20} style={{ width: `calc(${seg(...TYPE)} * ${CMD_W}px)` }} />
-        </clipPath>
-      </defs>
-
+    <svg viewBox='0 0 640 488' role='img' aria-label='XN2 admin console: a cable-stayed bridge in side elevation with a ferry under its main span, a records table whose between filter dims the rows outside the range, a form-template editor with a drawn stroke, and the frontend stack strip lit layer by layer' className='dg'>
       <g style={{ opacity: `calc(0.3 + 0.7 * ${seg(0, 0.18)})` }}>
         {/* beat 1: the bridge, side elevation */}
         <path d={`M40 ${DECK}H600M40 ${DECK + 8}H600`} className='dg-line' />
@@ -80,8 +70,8 @@ export function Xn2Diagram () {
         </g>
 
         {/* beat 2: the records table (left) and the template editor (right) */}
-        <rect x={24} y={176} width={364} height={160} className='dg-fill' />
-        <rect x={404} y={176} width={212} height={160} className='dg-fill' />
+        <rect x={24} y={176} width={364} height={160} className='dg-fill dg-win' />
+        <rect x={404} y={176} width={212} height={160} className='dg-fill dg-win' />
         <path d='M24 176H388' className='dg-accent' style={{ ...pulse(0.26, 0.42), strokeWidth: 2 }} />
         <path d='M24 226H388' className='dg-edge' />
         <g className='dg-dim'>
@@ -109,31 +99,17 @@ export function Xn2Diagram () {
         <rect x={36} y={182} width={58} height={16} className='dg-accent' style={{ ...pulse(0.5, 0.62), strokeWidth: 2 }} />
 
         <text x={416} y={192} className='dg-dim'>template</text>
-        {[0, 1, 2, 3].map((i) => <rect key={i} x={416 + i * 20} y={204} width={14} height={14} className={i === 3 ? 'dg-wash dg-accent' : 'dg-fill'} />)}
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={416 + i * 20} y={204} width={14} height={14} className={i === 3 ? 'dg-wash dg-accent' : 'dg-well'} />)}
         <path d='M416 234h140M416 248h104M416 262h124' className='dg-edge' style={{ strokeWidth: 4 }} />
         <rect x={416} y={276} width={188} height={48} className='dg-edge dg-dash' style={{ fill: 'none' }} />
         <path d={STROKE} pathLength={1} className='dg-accent' style={{ ...draw(0.6, 0.76), strokeWidth: 2 }} />
         <circle cx={426} cy={306} r={3} className='dg-solid' style={{ ...travel(0.6, 0.76, 168, -10), ...pulse(0.58, 0.78) }} />
 
-        {/* the stack strip: one cell per layer, lit in turn; a packet slides along the top edge */}
-        {STACK.map(({ label, tech, on }, i) => {
-          const x = CELL_X(i)
-          return (
-            <g key={label}>
-              <rect x={x} y={CELL_Y} width={CELL_W} height={CELL_H} className='dg-fill' />
-              <rect x={x} y={CELL_Y} width={CELL_W} height={CELL_H} className='dg-wash' style={pulse(...on)} />
-              <rect x={x} y={CELL_Y} width={CELL_W} height={CELL_H} className='dg-accent' style={{ ...pulse(...on), strokeWidth: 2 }} />
-              <rect x={x + CELL_W - 12} y={CELL_Y + 6} width={6} height={6} className='dg-solid' style={fade(on[1] - 0.02, on[1])} />
-              <text x={x + 8} y={CELL_Y + 22} className='dg-dim' style={{ fontSize: 10 }}>{label}</text>
-              <text x={x + 8} y={CELL_Y + 52}>{tech}</text>
-            </g>
-          )
-        })}
-        <circle cx={CELL_X(0) + CELL_W / 2} cy={CELL_Y} r={4} className='dg-solid' style={{ ...travel(0.16, 0.85, 478), ...pulse(0.06, 0.94) }} />
+        {/* the stack strip: one cell per layer, lit in turn */}
+        <StackStrip layers={STACK.map(({ label, tech, on }) => ({ label, tech, lit: [on] }))} y={358} />
 
         {/* beat 3: the signature line, typed with a clip that grows with the scroll */}
-        <text x={24} y={478} textLength={CMD_W} lengthAdjust='spacingAndGlyphs' clipPath='url(#xn2-type)' style={fade(0.82, 0.84)}>{CMD}</text>
-        <rect x={24} y={471} width={7} height={14} className='dg-solid' style={{ ...travel(...TYPE, CMD_W), ...pulse(0.82, 0.98) }} />
+        <Prompt id='xn2-type' cmd={CMD} y={430} from={TYPE[0]} to={TYPE[1]} />
       </g>
     </svg>
   )

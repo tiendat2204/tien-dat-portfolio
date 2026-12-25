@@ -6,6 +6,15 @@ import { useEffect } from 'react'
 // Lazy sections above the target (GitHub graph, Insights chart) can finish several seconds after navigation.
 const SETTLE_MS = 8000
 
+// Page position ignoring transforms: a section that has not faded in yet is shifted down (ui-effects.tsx), and
+// getBoundingClientRect would aim that much too low, cutting off the heading.
+function layoutTop (el: HTMLElement) {
+  let top = 0
+  for (let node: HTMLElement | null = el; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop
+  return top
+}
+
+// Also corrects in-page jumps to a tile that has not faded in yet (section-bar.tsx).
 // Arriving on the home page with a #hash from another page (☰ menu, ⌘K), the jump happened against the previous
 // page's height (Lenis clamps to its stale limit) and before the sections above the target had their final height:
 // /uses → /#awards stopped in Projects. Re-aim at the target while the page is still growing, until the user
@@ -26,7 +35,7 @@ export function HashScroll () {
         // Lenis still holds the previous page's scroll limit after a client navigation and clamps to it (that was
         // the real reason /uses → /#awards stopped short); re-measure before scrolling.
         lenis.resize()
-        lenis.scrollTo(target.getBoundingClientRect().top + window.scrollY - margin, { immediate: true, force: true })
+        lenis.scrollTo(layoutTop(target) - margin, { immediate: true, force: true })
       }
       go()
       const observer = new ResizeObserver(go)

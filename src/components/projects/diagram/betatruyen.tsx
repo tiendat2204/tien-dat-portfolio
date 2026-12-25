@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 
-import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diagram/anim'
+import { draw, fade, pulse, rise, seg } from '@/components/projects/diagram/anim'
+import { Prompt, StackStrip } from '@/components/projects/diagram/parts'
 
 /*
   BetaTruyen, one wireframe over a stack strip. Scene: the discussion thread (thảo luận) on the left with a small
@@ -35,11 +36,8 @@ const LAYERS = [
   { label: 'auth', tech: 'JWT', lit: [0.26, 0.38] },
   { label: 'api', tech: 'Axios', lit: [0.36, 0.52] },
 ] as const
-const CELL = { y: 366, w: 104, h: 92, gap: 18 }
-const cellX = (i: number) => 24 + i * (CELL.w + CELL.gap)
 
 const CMD = '$ pnpm dev'
-const CMD_W = CMD.length * 6.6
 const TYPE: [number, number] = [0.9, 0.97]
 
 // Ghosted at p=0 (hairlines at 0.3), full strength from `b`.
@@ -53,7 +51,7 @@ function Bar ({ x, y, w, strong, style }: { x: number, y: number, w: number, str
 // The two item glyphs: củ hành a solid dot with a stem, vật bảo a solid diamond.
 function Item ({ x, y, kind, r = 9 }: { x: number, y: number, kind: string, r?: number }) {
   return kind === 'củ hành'
-    ? <path d={`M${x} ${y + 2}m${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x} ${y - r + 2}V${y - r - 5}`} className='dg-solid' style={{ stroke: 'hsl(var(--primary))', strokeWidth: 2.4 }} />
+    ? <path d={`M${x} ${y + 2}m${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x} ${y - r + 2}V${y - r - 5}`} className='dg-solid' style={{ stroke: 'var(--dg-accent)', strokeWidth: 2.4 }} />
     : <path d={`M${x} ${y - r - 2}L${x + r + 2} ${y}L${x} ${y + r + 2}L${x - r - 2} ${y}Z`} className='dg-ink' />
 }
 
@@ -64,8 +62,8 @@ function Gauge ({ y, label, a, spend }: { y: number, label: string, a: number, s
   return (
     <g style={ghost(0.08, 0.2)}>
       <text x={x} y={y - 14}>{label}</text>
-      <rect x={x} y={y} width={w} height={10} className='dg-fill' />
-      <rect x={x} y={y} width={w} height={10} className='dg-solid' style={{ transformOrigin: `${x}px ${y}px`, transform: `scaleX(calc(0.12 + 0.88 * ${seg(a, a + 0.14)} - ${spend} * ${seg(0.52, 0.74)}))` }} />
+      <rect x={x} y={y} width={w} height={10} className='dg-well dg-r-bar' />
+      <rect x={x} y={y} width={w} height={10} className='dg-solid dg-r-bar' style={{ transformOrigin: `${x}px ${y}px`, transform: `scaleX(calc(0.12 + 0.88 * ${seg(a, a + 0.14)} - ${spend} * ${seg(0.52, 0.74)}))` }} />
     </g>
   )
 }
@@ -73,14 +71,14 @@ function Gauge ({ y, label, a, spend }: { y: number, label: string, a: number, s
 export function BetatruyenDiagram () {
   return (
     <svg
-      viewBox='0 0 640 520'
+      viewBox='0 0 640 496'
       role='img'
       aria-label='BetaTruyen wireframe: a discussion thread, a wallet with lục bảo and uy khí filled by nạp and spent into a collection of củ hành and vật bảo, a module linked with truyenyy, and the frontend layers ui, hooks, data, auth and api lighting up in turn'
       className='dg'
     >
       {/* ---- thảo luận: the thread ---------------------------------------------------------------------------- */}
       <g style={ghost(0, 0.12)}>
-        <rect x={THREAD.x} y={THREAD.y} width={THREAD.w} height={THREAD.h} className='dg-fill' />
+        <rect x={THREAD.x} y={THREAD.y} width={THREAD.w} height={THREAD.h} className='dg-fill dg-win' />
         <text x={40} y={46}>thảo luận</text>
         <Bar x={128} y={46} w={120} strong />
         <path d={`M${THREAD.x} 62H${THREAD.x + THREAD.w}`} className='dg-edge' />
@@ -111,9 +109,9 @@ export function BetatruyenDiagram () {
 
       {/* ---- the wallet and nạp ------------------------------------------------------------------------------ */}
       <g style={ghost(0.02, 0.14)}>
-        <rect x={WALLET.x} y={WALLET.y} width={WALLET.w} height={WALLET.h} className='dg-fill' />
+        <rect x={WALLET.x} y={WALLET.y} width={WALLET.w} height={WALLET.h} className='dg-fill dg-win' />
         <Bar x={368} y={54} w={96} strong />
-        <rect x={NAP.x} y={NAP.y} width={NAP.w} height={NAP.h} className='dg-solid' />
+        <rect x={NAP.x} y={NAP.y} width={NAP.w} height={NAP.h} className='dg-solid dg-r-12' />
         <text x={NAP.x + NAP.w / 2} y={NAP.y + NAP.h / 2} textAnchor='middle' className='dg-on'>nạp</text>
       </g>
       <rect x={NAP.x - 6} y={NAP.y - 6} width={NAP.w + 12} height={NAP.h + 12} className='dg-accent' style={{ ...pulse(0.26, 0.4), strokeWidth: 2 }} />
@@ -122,7 +120,7 @@ export function BetatruyenDiagram () {
 
       {/* ---- sưu tầm: the collection ------------------------------------------------------------------------- */}
       <g style={ghost(0.06, 0.18)}>
-        <rect x={ITEMS.x} y={ITEMS.y} width={ITEMS.w} height={ITEMS.h} className='dg-fill' />
+        <rect x={ITEMS.x} y={ITEMS.y} width={ITEMS.w} height={ITEMS.h} className='dg-fill dg-win' />
         <text x={368} y={204}>sưu tầm</text>
         <Item x={476} y={204} kind='củ hành' r={5} />
         <text x={490} y={204}>củ hành</text>
@@ -143,29 +141,10 @@ export function BetatruyenDiagram () {
       })}
 
       {/* ---- the stack strip: one cell per layer, lit while the scene touches it ------------------------------- */}
-      {LAYERS.map(({ label, tech, lit }, i) => {
-        const x = cellX(i)
-        return (
-          <g key={label}>
-            <g style={ghost(0.04 + i * 0.02, 0.16 + i * 0.02)}>
-              <rect x={x} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-fill' />
-              <text x={x + CELL.w / 2} y={CELL.y + 24} textAnchor='middle' className='dg-dim' style={{ fontSize: 10 }}>{label}</text>
-              <text x={x + CELL.w / 2} y={CELL.y + 58} textAnchor='middle'>{tech}</text>
-            </g>
-            <rect x={x} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-wash dg-accent' style={{ ...pulse(lit[0], lit[1]), strokeWidth: 1.6 }} />
-            <rect x={x + 4} y={CELL.y + CELL.h - 8} width={CELL.w - 8} height={4} className='dg-solid' style={fade(lit[1] - 0.02, lit[1])} />
-          </g>
-        )
-      })}
+      <g style={ghost(0.04, 0.2)}><StackStrip layers={LAYERS.map(({ label, tech, lit }) => ({ label, tech, lit: [lit] }))} y={366} /></g>
 
       {/* ---- the signature line, typed with the scroll ---------------------------------------------------------- */}
-      <text x={24} y={490} textLength={CMD_W} lengthAdjust='spacingAndGlyphs' clipPath='url(#bt-type)' style={fade(0.88, 0.9)}>{CMD}</text>
-      <rect x={24} y={483} width={7} height={14} className='dg-solid' style={{ ...travel(...TYPE, CMD_W), ...pulse(0.88, 1.02) }} />
-      <defs>
-        <clipPath id='bt-type'>
-          <rect x={24} y={478} width={CMD_W} height={24} style={{ transformOrigin: '24px 0', transform: `scaleX(${seg(...TYPE)})` }} />
-        </clipPath>
-      </defs>
+      <Prompt id='betatruyen-type' cmd={CMD} x={24} y={438} w={592} from={TYPE[0]} to={TYPE[1]} />
     </svg>
   )
 }

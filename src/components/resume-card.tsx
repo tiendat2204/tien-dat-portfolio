@@ -63,8 +63,8 @@ export const ResumeCard = ({
       className='block cursor-pointer'
       onClick={handleClick}
     >
-      <Card className='flex items-start flex-nowrap justify-start flex-row ring-0 p-0'>
-        <div className='flex items-center gap-1 justify-start bg-accent '>
+      <Card className='flex items-start flex-nowrap justify-start flex-row rounded-none bg-transparent ring-0 p-0'>
+        <div className='flex items-center gap-1 justify-start rounded-md bg-accent'>
           <Icon
             className={cn(
               'h-5 w-5 sm:h-6 sm:w-6 text-muted-foreground transition-transform duration-300',

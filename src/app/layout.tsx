@@ -11,10 +11,12 @@ import { buildWebSiteJsonLd } from '@/lib/seo/jsonld'
 import { SITE_INFO, UMAMI_WEBSITE_ID } from '@/data/config'
 import { SEO_PROFILE } from '@/data/seo'
 import Script from 'next/script'
-import Section from '@/components/landing/section'
+import { GlassScene } from '@/components/glass-scene'
 import { CommandMenuLazy } from '@/components/command-menu-lazy'
 import { UiEffects } from '@/components/ui-effects'
 import { KeyboardShortcuts } from '@/components/keyboard-shortcuts'
+import { HomePanel } from '@/components/home-panel'
+import { PageFrame } from '@/components/page-frame'
 import { getAllComponents, getAllPosts } from '@/data/blog'
 import { getGitHubStars } from '@/data/github-stars'
 import { Caveat, Doto, IBM_Plex_Mono as IbmPlexMono } from 'next/font/google'
@@ -150,12 +152,8 @@ export default async function RootLayout ({
         )}
         suppressHydrationWarning
       >
-        <Section
-          className='overflow-x-clip w-full'
-          crossesOffset='lg:translate-y-[3.15rem]'
-          customPaddings
-          id='hero'
-        >
+        <GlassScene />
+        <div id='hero' className='relative w-full overflow-x-clip'>
 
           <ReactLenis root />
           <TooltipProvider delayDuration={0}>
@@ -163,7 +161,7 @@ export default async function RootLayout ({
             <Providers>
               <Header stars={stars} />
 
-              {children}
+              <PageFrame panel={<HomePanel />}>{children}</PageFrame>
               <Footer />
               <CommandMenuLazy
                 posts={getAllPosts().map((p) => ({ slug: p.slug, title: p.metadata.title }))}
@@ -174,7 +172,7 @@ export default async function RootLayout ({
             </Providers>
           </TooltipProvider>
 
-        </Section>
+        </div>
         {UMAMI_WEBSITE_ID && (
           <Script
             src='https://cloud.umami.is/script.js'

@@ -1,105 +1,53 @@
-import React from 'react'
 import { DATA } from '@/data/resume'
-import { BlurFade } from '@/components/magicui/blur-fade'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { thumb } from '@/lib/thumb'
 import { ResumeCard } from '@/components/resume-card'
-import Link from 'next/link'
-const BLUR_FADE_DELAY = 0.04
+import { WorkTimeline } from '@/components/work-timeline'
+
+// "Jun 2025" -> "Jun/25"
+const short = (date: string) => date.replace(/^(\w{3}) \d{2}(\d{2})$/, '$1/$2')
+const range = (start: string, end?: string) => `${short(start)} - ${!end || end === 'Present' ? 'Now' : short(end)}`
+
 const WorkSection = () => {
+  const school = DATA.education[0]
+
   return (
-    <div className='relative'>
-      {DATA.work.map((company, companyIndex) => (
-        <div key={company.company} className='relative screen-line-after'>
-          <BlurFade
-            delay={BLUR_FADE_DELAY * 6 + companyIndex * 0.1}
-            key={`header-${company.company}`}
-          >
-            <div data-piece='' className='company-header py-4 border-b border-muted '>
-              <div className='absolute left-1.5 top-1/2 -translate-y-1/2 sm:left-0 sm:-translate-x-1/2'>
-                <div className='relative'>
-                  <div className='w-3 h-3 bg-primary rounded-full relative z-10' />
-                  <div className='absolute inset-0 w-3 h-3 bg-primary/30 rounded-full animate-ping' />
-                  <div className='absolute inset-0 w-3 h-3 bg-primary/20 rounded-full animate-pulse scale-150' />
-                  <div className='absolute inset-0 w-3 h-3 bg-primary/10 rounded-full animate-ping animation-delay-75 scale-200' />
-                </div>
-              </div>
-              <div className='flex items-center gap-3 pl-6'>
-                <div className='flex-none '>
-                  {company.href && company.href !== '#'
-                    ? (
-                      <Link href={company.href} target='_blank' rel='noopener noreferrer'>
-                        <Avatar className='border size-12 m-auto bg-muted-background dark:bg-foreground '>
-                          <AvatarImage
-                            src={thumb(company.logoUrl, 128)}
-                            alt={company.company}
-                            className='object-contain'
-                          />
-                          <AvatarFallback>
-                            {company.company.charAt(0).toUpperCase()}
-                          </AvatarFallback>
-                        </Avatar>
-                      </Link>
-                      )
-                    : (
-                      <Avatar className='border size-12 m-auto bg-muted-background dark:bg-foreground '>
-                        <AvatarImage
-                          src={thumb(company.logoUrl, 128)}
-                          alt={company.company}
-                          className='object-contain'
-                        />
-                        <AvatarFallback>
-                          {company.company.charAt(0).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
-                      )}
-                </div>
-                <div>
-                  <h3 className='font-bold text-lg text-foreground'>
-                    {company.company}
-                  </h3>
-                  <p className='text-sm text-muted-foreground'>
-                    {company.location}
-                  </p>
-                </div>
-              </div>
+    <WorkTimeline
+      stops={DATA.work.map((company) => {
+        const newest = company.positions[0]
+        const oldest = company.positions[company.positions.length - 1]
+        return {
+          id: company.company.toLowerCase().replace(/\s+/g, '-'),
+          name: company.company,
+          period: range(oldest.start, newest.end),
+          logo: company.logoUrl,
+          panel: (
+            <div className='space-y-4'>
+              <p className='text-xs text-muted-foreground'>
+                {company.href !== '#'
+                  ? <a href={company.href} target='_blank' rel='noopener noreferrer' className='text-foreground underline underline-offset-4'>{company.company}</a>
+                  : <span className='text-foreground'>{company.company}</span>}
+                {' · '}{company.location}
+              </p>
+              {company.positions.map((position) => (
+                <ResumeCard
+                  key={position.title}
+                  logoUrl={company.logoUrl}
+                  altText={company.company}
+                  title={position.title}
+                  href={company.href}
+                  badges={position.badges}
+                  period={`${position.start} - ${position.end ?? 'Present'}`}
+                  description={position.description}
+                  technologies={position.technologies}
+                  // The reader picked this stop, so its role opens straight away.
+                  isExpanded
+                />
+              ))}
             </div>
-          </BlurFade>
-
-          <div className='relative p-4 space-y-4'>
-            {company.positions.map((position, positionIndex) => (
-              <div
-                key={`${company.company}-${position.title}`}
-              >
-                <BlurFade
-                  delay={
-                                        BLUR_FADE_DELAY * 6 +
-                                        companyIndex * 0.1 +
-                                        (positionIndex + 1) * 0.05
-                                    }
-                >
-                  <ResumeCard
-                    logoUrl={company.logoUrl}
-                    altText={company.company}
-                    title={position.title}
-                    subtitle=''
-                    href={company.href}
-                    badges={position.badges}
-                    period={`${position.start} - ${
-                                            position.end ?? 'Present'
-                                        }`}
-                    description={position.description}
-                    technologies={position.technologies}
-                    isExpanded={position.isExpanded}
-                  />
-                </BlurFade>
-              </div>
-            ))}
-          </div>
-        </div>
-
-      ))}
-    </div>
+          ),
+        }
+      })}
+      end={{ id: 'education', name: 'FPT Polytechnic', period: range(school.start, school.end), logo: school.logoUrl, href: '#education' }}
+    />
   )
 }
 

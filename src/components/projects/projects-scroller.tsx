@@ -6,7 +6,7 @@ import { useLenis } from 'lenis/react'
 import { useEffect, useRef, type ReactNode } from 'react'
 
 import { createFrameThrottle } from '@/lib/projects/frame-throttle'
-import { PIN_MIN_WIDTH, PIN_TOP_OFFSET, PIN_VIEWPORTS, scrollPlan } from '@/lib/projects/scroll-plan'
+import { PIN_MIN_WIDTH, PIN_START, PIN_VIEWPORTS, scrollPlan } from '@/lib/projects/scroll-plan'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -58,8 +58,8 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
           writeProgress(section, 0)
           if (mode === 'pinned') {
             ScrollTrigger.create({
-              trigger: section,
-              start: `top ${PIN_TOP_OFFSET}px`,
+              trigger: section.querySelector('[data-pin]'),
+              start: PIN_START,
               end: `+=${PIN_VIEWPORTS * 100}%`,
               pin: true,
               scrub: true,

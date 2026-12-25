@@ -1,4 +1,3 @@
-import { Icon } from '@/components/Icon'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { BLUR_FADE_DELAY } from '@/data/config'
 import { INSIGHTS_SOURCE } from '@/data/insights'
@@ -15,9 +14,7 @@ export async function InsightsSection () {
   const empty = daily.length === 0
 
   return (
-    <section id='insights' className='relative screen-line-after border-x font-ibm'>
-      <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-      <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+    <section id='insights' className='tile relative font-ibm'>
       <div className='flex items-baseline justify-between border-b pr-4'>
         <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
           <SectionHead index={4} total={10} title='Insights' />

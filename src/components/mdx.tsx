@@ -56,7 +56,7 @@ const components: MDXRemoteProps['components'] = {
         src={src}
         alt={alt || ''}
         className={cn(
-          'border shadow-sm transition-all duration-200 hover:shadow-md',
+          'rounded-xl border shadow-sm transition-all duration-200 hover:shadow-md',
           className
         )}
         width={typeof width === 'string' ? parseInt(width) || 800 : width || 800}
@@ -72,7 +72,7 @@ const components: MDXRemoteProps['components'] = {
     <video
       preload='none'
       playsInline
-      className={cn('mx-auto w-full max-w-sm border bg-muted object-cover', className)}
+      className={cn('mx-auto w-full max-w-sm rounded-xl border bg-muted object-cover', className)}
       style={{ aspectRatio: width && height ? `${width} / ${height}` : undefined, ...style }}
       {...props}
     />

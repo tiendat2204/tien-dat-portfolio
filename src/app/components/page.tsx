@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
-import { Icon } from '@/components/Icon'
 import { Icons } from '@/components/icons'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { BackgroundHero } from '@/components/landing/background-hero'
@@ -25,18 +24,8 @@ export default async function ComponentsPage () {
   const components = getAllComponents()
 
   return (
-    <main className='flex flex-col mx-auto w-full max-w-3xl'>
-      <section id='background' className='relative screen-line-before border-x'>
-        <Icon className='absolute z-20 h-6 w-6 -top-3 -left-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -top-3 -right-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
-        <BackgroundHero />
-      </section>
-
-      <section id='components-header' className='relative screen-line-before screen-line-after border-x'>
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+    <main className='flex w-full flex-col gap-4'>
+      <section id='components-header' className='tile relative'>
         <div className='flex items-center justify-between border-b'>
           <Suspense>
             <div className='px-4'>
@@ -46,6 +35,9 @@ export default async function ComponentsPage () {
           <div className='size-6 mr-4'>
             <Icons.Logo />
           </div>
+        </div>
+        <div className='relative border-b'>
+          <BackgroundHero />
         </div>
         <BlurFade delay={BLUR_FADE_DELAY}>
           <h1 className='px-4 pt-4 text-3xl font-extrabold font-doto'>Components</h1>
@@ -60,15 +52,11 @@ export default async function ComponentsPage () {
         </BlurFade>
       </section>
 
-      <section id='component-list' className='relative screen-line-after border-x'>
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-        <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+      <section id='component-list' className='tile relative'>
         {components.length > 0
           ? <ComponentList components={components} delay={BLUR_FADE_DELAY * 2} counts={counts} headingLevel='h2' />
           : <p className='py-8 text-center text-muted-foreground'>No components yet.</p>}
       </section>
-
-      <section className='relative screen-line-after border-x h-16 size-full bg-repeat bg-[length:30px_30px] bg-lines-pattern-light dark:bg-lines-pattern' />
     </main>
   )
 }

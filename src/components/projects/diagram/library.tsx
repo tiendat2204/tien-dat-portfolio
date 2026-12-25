@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diagram/anim'
+import { Prompt, StackStrip } from '@/components/projects/diagram/parts'
 
 // Library: a shelf with floor/shelf locations (two rows of spines), then the catalog flow below it: a barcode read by
 // a beam, the entry form filling from the scan (isbn, then the lookup fills title/author/publisher/ddc), the new copy
@@ -25,9 +26,7 @@ const LAYERS: [string, string, number, number][] = [
   ['state', 'Redux Toolkit', 0.78, 0.94],
   ['forms', 'React Hook Form', 0.64, 0.74],
 ]
-const CELL = { y: 356, w: 112, h: 72, gap: 8 }
 const COMMAND = 'npx playwright test'
-const CH = 7 // one 11px mono character (the typed line is forced to this advance)
 
 // Ghosted (0.3) from the start, full between a and b.
 const faint = (a: number, b: number): CSSProperties => ({ opacity: `calc(0.3 + 0.7 * ${seg(a, b)})` })
@@ -51,10 +50,10 @@ const COPY_X = SLOT.x + SLOT.w + 4
 function Shelf () {
   return (
     <g style={faint(0, 0.14)}>
-      <rect x={24} y={28} width={592} height={132} className='dg-edge' />
+      <rect x={24} y={28} width={592} height={132} className='dg-fill dg-win' />
       <path d={`M24 ${BOARDS[0]}H616`} className='dg-edge' />
       {ROWS.map((row, r) => row.map((s, i) => (
-        <rect key={`${r}-${i}`} x={s.x} y={BOARDS[r]! - s.h} width={s.w} height={s.h} className='dg-fill' />
+        <rect key={`${r}-${i}`} x={s.x} y={BOARDS[r]! - s.h} width={s.w} height={s.h} className='dg-book' />
       )))}
       {SHELVES.map((name, r) => (
         <text key={name} x={604} y={BOARDS[r]! - 12} textAnchor='end' className='dg-dim'>{name}</text>
@@ -70,7 +69,7 @@ function Scan () {
   return (
     <g>
       <g style={faint(0.06, 0.2)}>
-        <rect x={24} y={CARD_Y} width={176} height={CARD_H} className='dg-edge' />
+        <rect x={24} y={CARD_Y} width={176} height={CARD_H} className='dg-fill dg-win' />
         <path d={BAR_PATH} className='dg-ink' />
         <path d='M64 306H160' className='dg-edge' style={{ strokeWidth: 5 }} />
       </g>
@@ -85,11 +84,11 @@ function Form () {
   return (
     <g>
       <g style={faint(0.08, 0.22)}>
-        <rect x={232} y={CARD_Y} width={176} height={CARD_H} className='dg-edge' />
+        <rect x={232} y={CARD_Y} width={176} height={CARD_H} className='dg-fill dg-win' />
         {FIELDS.map((name, i) => (
           <g key={name}>
             <text x={244} y={210 + i * 26} className='dg-dim'>{name}</text>
-            <rect x={312} y={200 + i * 26} width={84} height={20} className='dg-edge' />
+            <rect x={312} y={200 + i * 26} width={84} height={20} className='dg-well' />
           </g>
         ))}
       </g>
@@ -99,7 +98,7 @@ function Form () {
       })}
       {/* validated: the form's outline flashes, then the copy is filed */}
       <rect x={232} y={CARD_Y} width={176} height={CARD_H} className='dg-accent' style={pulse(0.65, 0.73)} />
-      <rect x={COPY_X} y={BOARDS[1]! - 50} width={14} height={50} className='dg-solid' style={rise(0.72, 0.8, 0, -16)} />
+      <rect x={COPY_X} y={BOARDS[1]! - 50} width={14} height={50} className='dg-solid dg-r-sm' style={rise(0.72, 0.8, 0, -16)} />
     </g>
   )
 }
@@ -108,11 +107,11 @@ function Loan () {
   return (
     <g>
       <g style={faint(0.1, 0.24)}>
-        <rect x={440} y={CARD_Y} width={176} height={CARD_H} className='dg-edge' />
+        <rect x={440} y={CARD_Y} width={176} height={CARD_H} className='dg-fill dg-win' />
         {DATES.map((name, i) => (
           <g key={name}>
             <text x={452} y={214 + i * 40} className='dg-dim'>{name}</text>
-            <rect x={516} y={204 + i * 40} width={84} height={20} className='dg-edge' />
+            <rect x={516} y={204 + i * 40} width={84} height={20} className='dg-well' />
           </g>
         ))}
       </g>
@@ -127,42 +126,20 @@ function Loan () {
 function Stack () {
   return (
     <g>
-      {LAYERS.map(([label, tech, a, b], i) => {
-        const x = 24 + i * (CELL.w + CELL.gap)
-        return (
-          <g key={label}>
-            <g style={faint(0.12 + i * 0.02, 0.26 + i * 0.02)}>
-              <rect x={x} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-fill' />
-              <text x={x + CELL.w / 2} y={CELL.y + 24} textAnchor='middle' className='dg-dim'>{label}</text>
-              <text x={x + CELL.w / 2} y={CELL.y + 48} textAnchor='middle'>{tech}</text>
-            </g>
-            <rect x={x} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-wash' style={pulse(a, b)} />
-            <rect x={x} y={CELL.y} width={CELL.w} height={CELL.h} className='dg-accent' style={pulse(a, b)} />
-          </g>
-        )
-      })}
+      <StackStrip layers={LAYERS.map(([label, tech, a, b]) => ({ label, tech, lit: [[a, b]] }))} y={356} />
     </g>
   )
 }
 
 export function LibraryDiagram () {
   return (
-    <svg viewBox='0 0 640 520' role='img' aria-label='Library: a shelf of book spines with floor and shelf labels, a barcode read by a scan beam, the entry form filling isbn, title, author, publisher and ddc from the lookup, the new copy filed on the shelf, a loan card with borrow, due and return dates, and the frontend stack lighting up layer by layer' className='dg'>
+    <svg viewBox='0 0 640 486' role='img' aria-label='Library: a shelf of book spines with floor and shelf labels, a barcode read by a scan beam, the entry form filling isbn, title, author, publisher and ddc from the lookup, the new copy filed on the shelf, a loan card with borrow, due and return dates, and the frontend stack lighting up layer by layer' className='dg'>
       <Shelf />
       <Scan />
       <Form />
       <Loan />
       <Stack />
-      <defs>
-        <mask id='lib-typed' maskUnits='userSpaceOnUse'>
-          <rect x={24 + 2 * CH} y={458} height={20} fill='#fff' style={{ width: `calc(${seg(0.92, 0.98)} * ${COMMAND.length * CH}px)` }} />
-        </mask>
-      </defs>
-      <g style={fade(0.9, 0.93)}>
-        <text x={24} y={468} style={{ fill: 'hsl(var(--primary))' }}>$</text>
-        <text x={24 + 2 * CH} y={468} mask='url(#lib-typed)' textLength={COMMAND.length * CH} lengthAdjust='spacing'>{COMMAND}</text>
-        <rect x={24 + 2 * CH} y={461} width={CH} height={14} className='dg-solid' style={travel(0.92, 0.98, COMMAND.length * CH)} />
-      </g>
+      <Prompt id='library-type' cmd={`$ ${COMMAND}`} y={428} from={0.92} to={0.98} />
     </svg>
   )
 }

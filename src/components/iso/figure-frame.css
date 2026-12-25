@@ -30,17 +30,13 @@ html:not(.dark) .iso {
 }
 
 /*
-  One frame size for every figure. The slot (figure-slot.tsx) is a 4:3 box; the spec sheet wants more height (up to
-  square) but never more than the pinned viewport leaves: at 1280x720 the pinned area is 624px and the slot sits
-  24px below the text column's top, so the card is capped at 100svh - 10rem (560px there); never under 400px, never
-  over 600px (a taller sheet only adds empty paper around a drawing whose size is set by the column's width).
-  The empty slot (before the figure's chunk loads) takes the same box, so a pinned section is measured by
-  ScrollTrigger at its final height (GSAP fixes the pinned height inline).
+  One frame size for every figure: the 640x~490 drawing plus its two rows, so the drawing fills the
+  card, and never more than the pinned viewport leaves (the two-row header, gaps and the tile's padding take 8.25rem).
 */
 @media (width >= 640px) {
   [data-figure] {
-    aspect-ratio: 1;
-    max-height: clamp(400px, 100svh - 10rem, 600px);
+    aspect-ratio: 6 / 5;
+    max-height: max(400px, 100svh - 8.25rem);
   }
 }
 
@@ -63,7 +59,7 @@ html:not(.dark) .iso {
   line-height: 1;
 }
 
-/* The hatch shows between the parts; a fixed tile keeps it as fine as the hero's strip at any card size. */
+/* A hint of the ribbon's green, so the drawing's cards sit on something softer than flat grey. */
 .figure-frame-body {
   flex: 1 1 auto;
   min-height: 0;
@@ -71,7 +67,10 @@ html:not(.dark) .iso {
   align-items: center;
   justify-content: center;
   padding: 8px;
-  background-size: 36px 36px;
+  background:
+    radial-gradient(70% 60% at 85% 10%, color-mix(in srgb, var(--ribbon-b) 16%, transparent), transparent),
+    radial-gradient(60% 50% at 10% 95%, color-mix(in srgb, var(--ribbon-b) 10%, transparent), transparent),
+    hsl(var(--foreground) / 0.025);
 }
 
 .figure-frame-body > * {

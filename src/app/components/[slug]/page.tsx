@@ -6,11 +6,11 @@ import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
 
 import { DocFeedback } from '@/components/doc-feedback'
 import { MDX } from '@/components/mdx'
-import { Icon } from '@/components/Icon'
 import { CopyButton } from '@/components/copy-button'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { Badge } from '@/components/ui/badge'
-import { DynamicIslandTOC } from '@/components/ui/dynamic-island-toc'
+import { SectionBar } from '@/components/section-bar'
+import { articleSections } from '@/lib/article-sections'
 import { ViewBeacon } from '@/components/view-beacon'
 import { Prose } from '@/components/ui/typography'
 import { Back } from '@/app/blog/back'
@@ -89,10 +89,8 @@ export default async function ComponentPage ({
 
   return (
     <div className='relative'>
-      <div className='mx-auto w-full max-w-3xl'>
-        <div className='relative w-full border-x screen-line-before min-h-screen'>
-          <Icon className='absolute z-20 h-6 w-6 -top-3 -left-3 dark:text-white text-black' />
-          <Icon className='absolute z-20 h-6 w-6 -top-3 -right-3 dark:text-white text-black' />
+      <div className='w-full'>
+        <div className='tile relative min-h-screen w-full'>
           <JsonLd data={buildComponentJsonLd({ slug: component.slug, title, description, image, publishedAt, siteUrl: SITE_INFO.url })} />
           <JsonLd
             data={buildBreadcrumbJsonLd(SITE_INFO.url, [
@@ -102,51 +100,50 @@ export default async function ComponentPage ({
             ])}
           />
 
-          <div className='relative screen-line-after flex items-center justify-between p-2 pl-4'>
+          <div className='relative flex items-center justify-between border-b p-2 pl-4'>
             <Suspense>
               <Back href='/components' label='Components' />
             </Suspense>
           </div>
 
-          <DynamicIslandTOC selector='article h2:not(.not-prose *), article h3:not(.not-prose *)'>
-            <Prose className='max-w-3xl mx-auto' asChild>
-              <article>
-                <header className='border-b'>
-                  <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
-                    <h1 className='font-heading font-extrabold font-doto text-3xl md:text-4xl p-4 pb-2'>
-                      {title}
-                    </h1>
-                  </BlurFade>
-                  <p className='lead px-4 text-muted-foreground'>{description}</p>
+          <SectionBar items={articleSections(component.content)} />
+          <Prose className='max-w-3xl mx-auto' asChild>
+            <article>
+              <header className='border-b'>
+                <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
+                  <h1 className='font-heading font-extrabold font-doto text-3xl md:text-4xl p-4 pb-2'>
+                    {title}
+                  </h1>
+                </BlurFade>
+                <p className='lead px-4 text-muted-foreground'>{description}</p>
 
-                  <div className='not-prose flex flex-col gap-3 px-4 pb-4 font-ibm text-xs'>
-                    <div className='flex flex-wrap items-center gap-1.5 text-muted-foreground'>
-                      {publishedAt && <span>{formatDate(publishedAt)}</span>}
-                      {views && <span>· {views}</span>}
-                      {installs && <span>· installed {installs}×</span>}
-                      {registryItem && [...registryItem.dependencies, ...registryItem.registryDependencies.map((d) => `shadcn/${d}`)].map((dep) => (
-                        <Badge key={dep} variant='outline' className='px-1.5 text-[10px] font-normal'>
-                          {dep}
-                        </Badge>
-                      ))}
-                    </div>
-                    {installCommand && (
-                      <div className='flex min-w-0 items-center gap-2 border border-dashed bg-muted/40 py-1 pr-1 pl-2'>
-                        <span className='select-none text-muted-foreground'>$</span>
-                        <code className='min-w-0 flex-1 truncate' title={installCommand}>{installCommand}</code>
-                        <CopyButton value={installCommand} className='shrink-0' />
-                      </div>
-                    )}
+                <div className='not-prose flex flex-col gap-3 px-4 pb-4 font-ibm text-xs'>
+                  <div className='flex flex-wrap items-center gap-1.5 text-muted-foreground'>
+                    {publishedAt && <span>{formatDate(publishedAt)}</span>}
+                    {views && <span>· {views}</span>}
+                    {installs && <span>· installed {installs}×</span>}
+                    {registryItem && [...registryItem.dependencies, ...registryItem.registryDependencies.map((d) => `shadcn/${d}`)].map((dep) => (
+                      <Badge key={dep} variant='outline' className='px-1.5 text-[10px] font-normal'>
+                        {dep}
+                      </Badge>
+                    ))}
                   </div>
-                </header>
-
-                <div className='p-4'>
-                  {/* eslint-disable-next-line @stylistic/jsx-pascal-case */}
-                  <MDX code={component.content} />
+                  {installCommand && (
+                    <div className='flex min-w-0 items-center gap-2 rounded-lg border bg-muted/40 py-1 pr-1 pl-2'>
+                      <span className='select-none text-muted-foreground'>$</span>
+                      <code className='min-w-0 flex-1 truncate' title={installCommand}>{installCommand}</code>
+                      <CopyButton value={installCommand} className='shrink-0' />
+                    </div>
+                  )}
                 </div>
-              </article>
-            </Prose>
-          </DynamicIslandTOC>
+              </header>
+
+              <div className='p-4'>
+                {/* eslint-disable-next-line @stylistic/jsx-pascal-case */}
+                <MDX code={component.content} />
+              </div>
+            </article>
+          </Prose>
 
           <DocFeedback category='components' slug={component.slug} />
           <ViewBeacon path={viewPath} />
@@ -174,7 +171,6 @@ export default async function ComponentPage ({
             </nav>
           )}
 
-          <div className='screen-line-after relative h-16 border-t' />
         </div>
       </div>
     </div>

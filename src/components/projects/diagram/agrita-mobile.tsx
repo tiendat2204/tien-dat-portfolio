@@ -1,4 +1,5 @@
 import { draw, fade, pulse, rise, seg, travel } from '@/components/projects/diagram/anim'
+import { Prompt, StackStrip } from '@/components/projects/diagram/parts'
 
 // AgriTA Mobile, wireframed: the field worker's phone (home with weather, today's tasks, the camera journal), the sync
 // center with its offline outbox, and the AgriTA API as an external box. Over scroll: the ghosted frame comes to full
@@ -12,10 +13,6 @@ const ghost = (a: number, b: number) => ({ opacity: `calc(0.3 + 0.7 * ${seg(a, b
 const dimDuring = (a: number, b: number, low: number) => ({
   opacity: `calc(1 - ${1 - low} * min(${seg(a, a + 0.03)}, 1 - ${seg(b - 0.03, b)}))`,
 })
-
-const COMMAND = 'flutter run'.split('')
-const TYPE_STEP = 0.1 / COMMAND.length
-const CHAR_W = 6.6
 
 const TASKS = ['Watering', 'Fertilizing', 'Scouting']
 const TASK_Y = [116, 140, 164]
@@ -37,15 +34,12 @@ const STACK = [
   { label: 'client', tech: 'dio', lit: [0.8, 0.96] },
   { label: 'sync', tech: 'workmanager', lit: [0.55, 0.8] },
 ]
-const CELL_W = 92
-const CELL_Y = 372
-const cellX = (i: number) => 24 + i * (CELL_W + 8)
 
 // One outbox row: a photo thumbnail and a text bar, the size of its slot in the sync center.
 function Entry () {
   return (
     <g>
-      <rect x={-70} y={-10} width={140} height={20} className='dg-fill' style={{ stroke: 'currentColor' }} />
+      <rect x={-70} y={-10} width={140} height={20} className='dg-fill dg-r-10' />
       <rect x={-64} y={-6} width={12} height={12} className='dg-wash' />
       <path d='M-46 0h58' className='dg-edge' strokeWidth={4} />
     </g>
@@ -54,11 +48,11 @@ function Entry () {
 
 export function AgritaMobileDiagram () {
   return (
-    <svg viewBox='0 0 640 520' role='img' aria-label='AgriTA Mobile: a phone with weather, tasks and a camera journal; a journal entry captured offline waits in the sync center outbox and syncs to the AgriTA API when the signal returns; below, the Flutter stack' className='dg'>
+    <svg viewBox='0 4 640 498' role='img' aria-label='AgriTA Mobile: a phone with weather, tasks and a camera journal; a journal entry captured offline waits in the sync center outbox and syncs to the AgriTA API when the signal returns; below, the Flutter stack' className='dg'>
       <g style={ghost(0, 0.12)}>
         {/* ---- the phone -------------------------------------------------------------------------------------- */}
-        <rect x={36} y={28} width={190} height={310} className='dg-fill' />
-        <rect x={46} y={38} width={170} height={290} className='dg-edge' />
+        <rect x={36} y={28} width={190} height={310} className='dg-fill dg-win dg-r-lg' />
+        <rect x={46} y={38} width={170} height={290} className='dg-well dg-r-md' />
         <text x={54} y={50}>AgriTA</text>
         <path d='M190 56v-4M195 56v-7M200 56v-10M205 56v-13' className='dg-line' strokeWidth={3} style={dimDuring(0.36, 0.8, 0.25)} />
 
@@ -71,47 +65,41 @@ export function AgritaMobileDiagram () {
         {/* today's tasks */}
         {TASKS.map((name, i) => (
           <g key={name}>
-            <rect x={54} y={TASK_Y[i]} width={154} height={20} className='dg-fill' />
-            <rect x={61} y={TASK_Y[i] + 5} width={10} height={10} className='dg-edge' />
+            <rect x={54} y={TASK_Y[i]} width={154} height={20} className='dg-fill dg-r-10' />
+            <rect x={61} y={TASK_Y[i] + 5} width={10} height={10} className='dg-well' />
             <text x={78} y={TASK_Y[i] + 10}>{name}</text>
           </g>
         ))}
 
         {/* the camera journal: viewfinder and shutter */}
-        <rect x={54} y={194} width={154} height={84} className='dg-edge' />
+        <rect x={54} y={194} width={154} height={84} className='dg-fill' />
         <path d='M64 214v-10h10M198 214v-10h-10M64 258v10h10M198 258v10h-10' className='dg-accent' strokeWidth={1.4} />
         <text x={80} y={210} className='dg-dim'>journal</text>
         <circle cx={131} cy={300} r={8} className='dg-line' />
 
         {/* tab bar */}
         <path d='M46 314H216' className='dg-edge' />
-        {TABS.map((x, i) => <rect key={x} x={x} y={319} width={20} height={4} className={i === 0 ? 'dg-ink' : 'dg-edge'} />)}
+        {TABS.map((x, i) => <rect key={x} x={x} y={319} width={20} height={4} className={i === 0 ? 'dg-ink' : 'dg-edge dg-r-sm'} />)}
 
         {/* ---- the sync center and its outbox ----------------------------------------------------------------- */}
         <path d='M226 236H262' className='dg-edge dg-dash' />
-        <rect x={262} y={190} width={160} height={120} className='dg-fill' />
+        <rect x={262} y={190} width={160} height={120} className='dg-fill dg-win' />
         <text x={OUTBOX_X} y={204}>Sync center</text>
-        {ROWS.map((y) => <rect key={y} x={OUTBOX_X} y={y - 10} width={140} height={20} className='dg-edge dg-dash' />)}
+        {ROWS.map((y) => <rect key={y} x={OUTBOX_X} y={y - 10} width={140} height={20} className='dg-edge dg-dash dg-r-10' />)}
 
         {/* ---- the AgriTA API, outside the owner's work --------------------------------------------------------- */}
         <path d={`M422 250H543V${API[1] + 100}`} className='dg-edge dg-dash' />
-        <rect x={API[0]} y={API[1]} width={146} height={100} className='dg-edge' />
+        <rect x={API[0]} y={API[1]} width={146} height={100} className='dg-fill dg-win' />
         <text x={API[0] + 10} y={API[1] + 14} className='dg-dim'>AgriTA API</text>
         {[0, 1, 2].map((i) => (
           <g key={i}>
-            <rect x={API[0] + 10} y={API[1] + 28 + i * 22} width={126} height={16} className='dg-edge' />
+            <rect x={API[0] + 10} y={API[1] + 28 + i * 22} width={126} height={16} className='dg-well' />
             <circle cx={API[0] + 20} cy={API[1] + 36 + i * 22} r={2.5} className='dg-edge' />
           </g>
         ))}
 
         {/* ---- the stack strip -------------------------------------------------------------------------------- */}
-        {STACK.map(({ label, tech }, i) => (
-          <g key={label}>
-            <rect x={cellX(i)} y={CELL_Y} width={CELL_W} height={64} className='dg-fill' />
-            <text x={cellX(i) + 6} y={CELL_Y + 16} className='dg-dim' style={{ fontSize: 10 }}>{label}</text>
-            <text x={cellX(i) + 6} y={CELL_Y + 42} style={tech.length > 12 ? { fontSize: 10 } : undefined}>{tech}</text>
-          </g>
-        ))}
+        <StackStrip layers={STACK.map(({ label, tech, lit: [a, b] }) => ({ label, tech, lit: [[a!, b!]] }))} y={372} />
       </g>
 
       {/* ---- the action ----------------------------------------------------------------------------------------- */}
@@ -140,23 +128,11 @@ export function AgritaMobileDiagram () {
       {ROWS.map((y, i) => (
         <rect key={y} x={OUTBOX_X + 6} y={y - 6} width={12} height={12} className='dg-solid' style={fade(0.84 + i * 0.03, 0.88 + i * 0.03)} />
       ))}
-      <rect x={API[0] + 10} y={API[1] + 72} width={126} height={16} className='dg-solid' style={fade(0.9, 0.94)} />
-      <text x={OUTBOX_X} y={298} style={{ ...fade(0.92, 0.96), fill: 'hsl(var(--primary))' }}>3 synced</text>
-
-      {/* the stack cell of the layer each beat touches */}
-      {STACK.map(({ label, lit: [a, b] }, i) => (
-        <g key={label} style={pulse(a, b)}>
-          <rect x={cellX(i)} y={CELL_Y} width={CELL_W} height={64} className='dg-wash' />
-          <rect x={cellX(i)} y={CELL_Y} width={CELL_W} height={64} className='dg-accent' />
-        </g>
-      ))}
+      <rect x={API[0] + 10} y={API[1] + 72} width={126} height={16} className='dg-solid dg-r-btn' style={fade(0.9, 0.94)} />
+      <text x={OUTBOX_X} y={298} style={{ ...fade(0.92, 0.96), fill: 'var(--dg-accent)' }}>3 synced</text>
 
       {/* ---- terminal line ---------------------------------------------------------------------------------------- */}
-      <text x={24} y={478}>$</text>
-      <text x={36} y={478}>
-        {COMMAND.map((ch, i) => <tspan key={i} style={fade(0.02 + i * TYPE_STEP, 0.02 + (i + 1) * TYPE_STEP)}>{ch}</tspan>)}
-      </text>
-      <rect x={36} y={472} width={CHAR_W} height={12} className='dg-solid' style={travel(0.02, 0.12, CHAR_W * COMMAND.length)} />
+      <Prompt id='agrita-mobile-type' cmd='$ flutter run' y={444} from={0.02} to={0.12} />
     </svg>
   )
 }

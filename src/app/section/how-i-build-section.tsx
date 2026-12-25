@@ -1,7 +1,6 @@
 import Link from 'next/link'
 
 import { AgentCast } from '@/components/agent-cast'
-import { Icon } from '@/components/Icon'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { BLUR_FADE_DELAY } from '@/data/config'
 import { SectionHead } from '@/components/section-head'
@@ -15,9 +14,7 @@ const FLOWS = [
 
 export function HowIBuildSection () {
   return (
-    <section id='how-i-build' className='relative screen-line-after border-x font-ibm'>
-      <Icon className='absolute z-20 h-6 w-6 -bottom-3 -left-3 dark:text-white text-black' />
-      <Icon className='absolute z-20 h-6 w-6 -bottom-3 -right-3 dark:text-white text-black' />
+    <section id='how-i-build' className='tile relative font-ibm'>
       <div className='flex items-baseline justify-between border-b pr-4'>
         <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
           <SectionHead index={3} total={10} title='How I build' />
