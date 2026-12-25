@@ -248,112 +248,112 @@ function MainNavigation ({ mainMenu }: MainNavigationProps) {
   )
 }
 
-// Demo data
+// Demo data. The links stay on this page: put your own routes here.
 const demoMenuData: MenuItem[] = [
   {
     name: 'Products',
-    link: '/products',
+    link: '#products',
     groups: [
       {
         name: 'Web Development',
         items: [
-          { name: 'React Components', link: '/products/react' },
-          { name: 'Vue Components', link: '/products/vue' },
-          { name: 'Angular Components', link: '/products/angular' },
-          { name: 'Vanilla JS', link: '/products/vanilla' },
+          { name: 'React Components', link: '#products/react' },
+          { name: 'Vue Components', link: '#products/vue' },
+          { name: 'Angular Components', link: '#products/angular' },
+          { name: 'Vanilla JS', link: '#products/vanilla' },
         ],
       },
       {
         name: 'UI Libraries',
         items: [
-          { name: 'Design System', link: '/products/design-system' },
-          { name: 'Component Library', link: '/products/components' },
-          { name: 'Icon Library', link: '/products/icons' },
-          { name: 'Animation Library', link: '/products/animations' },
+          { name: 'Design System', link: '#products/design-system' },
+          { name: 'Component Library', link: '#products/components' },
+          { name: 'Icon Library', link: '#products/icons' },
+          { name: 'Animation Library', link: '#products/animations' },
         ],
       },
       {
         name: 'Tools',
         items: [
-          { name: 'Build Tools', link: '/products/build-tools' },
-          { name: 'Dev Tools', link: '/products/dev-tools' },
-          { name: 'Testing Tools', link: '/products/testing' },
-          { name: 'Deployment', link: '/products/deployment' },
+          { name: 'Build Tools', link: '#products/build-tools' },
+          { name: 'Dev Tools', link: '#products/dev-tools' },
+          { name: 'Testing Tools', link: '#products/testing' },
+          { name: 'Deployment', link: '#products/deployment' },
         ],
       },
       {
         name: 'Resources',
         items: [
-          { name: 'Documentation', link: '/products/docs' },
-          { name: 'Examples', link: '/products/examples' },
-          { name: 'Tutorials', link: '/products/tutorials' },
-          { name: 'Community', link: '/products/community' },
+          { name: 'Documentation', link: '#products/docs' },
+          { name: 'Examples', link: '#products/examples' },
+          { name: 'Tutorials', link: '#products/tutorials' },
+          { name: 'Community', link: '#products/community' },
         ],
       },
     ],
   },
   {
     name: 'Solutions',
-    link: '/solutions',
+    link: '#solutions',
     groups: [
       {
         name: 'Enterprise',
         items: [
-          { name: 'Custom Development', link: '/solutions/custom' },
-          { name: 'Consulting', link: '/solutions/consulting' },
-          { name: 'Support', link: '/solutions/support' },
-          { name: 'Training', link: '/solutions/training' },
+          { name: 'Custom Development', link: '#solutions/custom' },
+          { name: 'Consulting', link: '#solutions/consulting' },
+          { name: 'Support', link: '#solutions/support' },
+          { name: 'Training', link: '#solutions/training' },
         ],
       },
       {
         name: 'Startups',
         items: [
-          { name: 'MVP Development', link: '/solutions/mvp' },
-          { name: 'Rapid Prototyping', link: '/solutions/prototype' },
-          { name: 'Technical Strategy', link: '/solutions/strategy' },
-          { name: 'Team Building', link: '/solutions/team' },
+          { name: 'MVP Development', link: '#solutions/mvp' },
+          { name: 'Rapid Prototyping', link: '#solutions/prototype' },
+          { name: 'Technical Strategy', link: '#solutions/strategy' },
+          { name: 'Team Building', link: '#solutions/team' },
         ],
       },
       {
         name: 'Industries',
         items: [
-          { name: 'E-commerce', link: '/solutions/ecommerce' },
-          { name: 'Healthcare', link: '/solutions/healthcare' },
-          { name: 'Finance', link: '/solutions/finance' },
-          { name: 'Education', link: '/solutions/education' },
+          { name: 'E-commerce', link: '#solutions/ecommerce' },
+          { name: 'Healthcare', link: '#solutions/healthcare' },
+          { name: 'Finance', link: '#solutions/finance' },
+          { name: 'Education', link: '#solutions/education' },
         ],
       },
     ],
   },
   {
     name: 'Resources',
-    link: '/resources',
+    link: '#resources',
     groups: [
       {
         name: 'Learning',
         items: [
-          { name: 'Blog Posts', link: '/resources/blog' },
-          { name: 'Video Tutorials', link: '/resources/videos' },
-          { name: 'Code Examples', link: '/resources/examples' },
-          { name: 'Best Practices', link: '/resources/best-practices' },
+          { name: 'Blog Posts', link: '#resources/blog' },
+          { name: 'Video Tutorials', link: '#resources/videos' },
+          { name: 'Code Examples', link: '#resources/examples' },
+          { name: 'Best Practices', link: '#resources/best-practices' },
         ],
       },
       {
         name: 'Community',
         items: [
-          { name: 'Discord Server', link: '/resources/discord' },
-          { name: 'GitHub', link: '/resources/github' },
-          { name: 'Discussions', link: '/resources/discussions' },
-          { name: 'Events', link: '/resources/events' },
+          { name: 'Discord Server', link: '#resources/discord' },
+          { name: 'GitHub', link: '#resources/github' },
+          { name: 'Discussions', link: '#resources/discussions' },
+          { name: 'Events', link: '#resources/events' },
         ],
       },
       {
         name: 'Support',
         items: [
-          { name: 'Help Center', link: '/resources/help' },
-          { name: 'Contact Us', link: '/resources/contact' },
-          { name: 'Feature Requests', link: '/resources/features' },
-          { name: 'Bug Reports', link: '/resources/bugs' },
+          { name: 'Help Center', link: '#resources/help' },
+          { name: 'Contact Us', link: '#resources/contact' },
+          { name: 'Feature Requests', link: '#resources/features' },
+          { name: 'Bug Reports', link: '#resources/bugs' },
         ],
       },
     ],

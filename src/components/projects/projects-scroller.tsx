@@ -9,6 +9,10 @@ import { PIN_MIN_WIDTH, PIN_START, PIN_VIEWPORTS, scrollPlan } from '@/lib/proje
 
 gsap.registerPlugin(ScrollTrigger)
 
+// ScrollTrigger is on from the start and then asks for an animation frame forever (a Safari workaround), also on every
+// page visited afterwards. So it is off away from this page. Turning it on twice would run it twice.
+let switchedOff = false
+
 // Two outputs, so no React re-render is involved: `data-progress` for the header's section row, and `--p` for the drawing.
 // `--p` is inherited, so every write restyles all that is under it: it goes on the drawing alone, and only when it changed.
 function writeProgress (section: HTMLElement, progress: number) {
@@ -28,6 +32,8 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
+    if (switchedOff) ScrollTrigger.enable()
+    switchedOff = false
     const sections = gsap.utils.toArray<HTMLElement>('section', root)
     const mm = gsap.matchMedia()
     const touch = new AbortController()
@@ -112,6 +118,8 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
       observer.disconnect()
       touch.abort()
       mm.revert()
+      ScrollTrigger.disable()
+      switchedOff = true
     }
   }, [])
 

@@ -10,7 +10,7 @@ test('getBlogCardImageProps returns lazy loading and responsive sizes', () => {
   const result = getBlogCardImageProps()
 
   assert.equal(result.loading, 'lazy')
-  assert.equal(result.sizes, '(max-width: 768px) 100vw, 50vw')
+  assert.equal(result.sizes, '(max-width: 768px) 100vw, 400px')
 })
 
 test('BlogCard uses image loading and sizes from performance helper', () => {
