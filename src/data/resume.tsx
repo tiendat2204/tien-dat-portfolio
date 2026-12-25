@@ -265,7 +265,7 @@ export const DATA = {
           Achieved{' '}
           {/* Photos live on the award card below; a hover preview here duplicated them and never opened on touch. */}
           <a href='#awards' className='font-bold underline'>
-            3rd place in JS Talent competition
+            3rd place in JS Star competition
           </a>{' '}
           for front-end development skills
         </span>,
@@ -854,12 +854,12 @@ export const DATA = {
       ],
     },
     {
-      title: '3rd Place in JS Talent Competition',
-      dates: '2023',
+      title: '3rd Place in JS Star Competition',
+      dates: 'Spring 2024',
       location: 'FPT Polytechnic College HCM',
       logo: '/fpt-logo.svg',
       description:
-        'Won 3rd place in the 2023 JS Talent competition organized by FPT Polytechnic College, demonstrating advanced front-end development skills and creating innovative web applications.',
+        'Won 3rd place in the Spring 2024 JS Star competition organized by FPT Polytechnic College, demonstrating advanced front-end development skills and creating innovative web applications.',
       image: '/js-talent.jpg',
       links: [],
     },
