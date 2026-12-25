@@ -30,7 +30,7 @@ function ExternalLink ({ href, children }: { href: string; children: React.React
       href={href}
       target='_blank'
       rel='noreferrer'
-      className='underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground hover:decoration-solid'
+      className='inline-flex min-h-6 items-center underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground hover:decoration-solid'
     >
       {children}
     </a>
@@ -72,7 +72,7 @@ export function Footer () {
       <div className='grid sm:grid-cols-2'>
         <div className='border-b p-4 sm:border-r'>
           <div className='mb-3 text-xs text-muted-foreground'># manifest</div>
-          <dl className='space-y-1.5'>
+          <dl className='space-y-0.5 [&>div]:min-h-6'>
             <Row k='crafted_by'>
               <ExternalLink href={DATA.contact.social.GitHub.url}>@tiendat2204</ExternalLink>
             </Row>
@@ -128,7 +128,7 @@ export function Footer () {
                     href={item.url}
                     target='_blank'
                     rel='noreferrer'
-                    className='group inline-flex items-center gap-1 transition-colors hover:text-foreground'
+                    className='group inline-flex min-h-6 items-center gap-1 transition-colors hover:text-foreground'
                   >
                     {item.name}
                     <span className='text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5'>↗</span>

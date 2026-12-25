@@ -49,12 +49,12 @@ function Label ({ name, note }: { name: string; note?: string }) {
 function renderNodes (nodes: FileNode[]) {
   return nodes.map((node) => node.folder
     ? (
-      <Folder key={node.id} value={node.id} element={<Label name={`${node.name}/`} note={node.note} />}>
+      <Folder key={node.id} value={node.id} className='min-h-6' element={<Label name={`${node.name}/`} note={node.note} />}>
         {renderNodes(node.children)}
       </Folder>
       )
     : (
-      <File key={node.id} value={node.id} fileIcon={fileIcon(node.name)} className='max-w-full'>
+      <File key={node.id} value={node.id} fileIcon={fileIcon(node.name)} className='min-h-6 max-w-full'>
         <Label name={node.name} note={node.note} />
       </File>
       ))
@@ -77,7 +77,7 @@ export function StarterTree ({ files }: { files: string }) {
       <button
         type='button'
         onClick={() => setExpandAll((v) => !v)}
-        className='absolute right-3 top-2 z-10 inline-flex items-center gap-1 rounded-full border bg-background px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground'
+        className='absolute right-3 top-2 z-10 inline-flex items-center gap-1 min-h-6 rounded-full border bg-background px-2.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground'
       >
         {expandAll ? <ChevronsDownUpIcon className='size-3' /> : <ChevronsUpDownIcon className='size-3' />}
         {expandAll ? 'collapse' : 'expand all'}

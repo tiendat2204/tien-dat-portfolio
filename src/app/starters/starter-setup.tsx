@@ -131,8 +131,9 @@ export function StarterGetIt ({ starter }: { starter: Pick<Starter, 'repo' | 'en
         <SectionLabel icon={TerminalIcon} aside={<Segmented label='Setup method' value={method} onChange={setMethod} options={SETUP_METHODS} />}>
           get it
         </SectionLabel>
-        <div className='relative'>
-          <pre className='overflow-x-auto px-4 py-3 pr-12 text-xs leading-6'>
+        {/* The button has its own column, so a long command scrolls beside it and never under it. */}
+        <div className='flex items-start gap-3 pr-3'>
+          <pre className='min-w-0 flex-1 overflow-x-auto py-3 pl-4 text-xs leading-6'>
             {/* One && chain even when copied by hand: if a step fails, nothing after it runs in the wrong folder. */}
             {steps.map((s, i) => (
               <div key={s} className={i > 0 ? 'pl-4' : undefined}>
@@ -141,7 +142,7 @@ export function StarterGetIt ({ starter }: { starter: Pick<Starter, 'repo' | 'en
               </div>
             ))}
           </pre>
-          <CopyButton value={oneLiner} className='absolute right-3 top-3' />
+          <CopyButton value={oneLiner} className='mt-3 shrink-0' />
         </div>
         <p className='border-t border-dashed px-4 py-1.5 text-[11px] text-muted-foreground'>
           {note} Copy pastes every step as one line. Then open <span className='text-foreground'>http://localhost:{starter.port}</span>.
@@ -155,8 +156,10 @@ export function StarterGetIt ({ starter }: { starter: Pick<Starter, 'repo' | 'en
             const cmd = runScript(pm, s.name)
             return (
               <li key={s.name} className='flex items-center gap-3 px-4 py-1.5'>
-                <code className='w-36 shrink-0 text-xs sm:w-44'>{cmd}</code>
-                <span className='min-w-0 flex-1 truncate text-xs text-muted-foreground'>{s.note}</span>
+                <div className='flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3'>
+                  <code className='shrink-0 text-xs sm:w-44'>{cmd}</code>
+                  <span className='min-w-0 text-xs text-muted-foreground'>{s.note}</span>
+                </div>
                 <CopyButton value={cmd} className='shrink-0' />
               </li>
             )

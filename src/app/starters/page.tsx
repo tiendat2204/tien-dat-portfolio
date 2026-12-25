@@ -128,7 +128,7 @@ export default async function StartersPage () {
                       updated {meta.pushedAt} · <StarIcon className='size-3' /> {meta.stars}
                     </span>
                   )}
-                  <Link href={links.github} target='_blank' rel='noopener noreferrer' className='inline-flex items-center gap-1 underline-offset-4 hover:text-foreground hover:underline'>
+                  <Link href={links.github} target='_blank' rel='noopener noreferrer' className='inline-flex min-h-6 items-center gap-1 underline-offset-4 hover:text-foreground hover:underline'>
                     GitHub <ArrowUpRightIcon className='size-3' />
                   </Link>
                 </span>

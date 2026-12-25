@@ -580,6 +580,7 @@ export const DATA = {
         },
       ],
       image: '/projects/coi-shop.png',
+      lightPlate: true,
     },
     {
       title: 'Memory Game',

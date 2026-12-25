@@ -120,7 +120,20 @@ html:not(.dark) .iso {
     max-height: none;
   }
 
+  /*
+    Scaled to a phone's width the labels drop below 6px, so the drawing keeps a readable size and the body scrolls
+    sideways. projects-scroller.tsx pans it once while the figure plays.
+  */
   .figure-frame-body {
+    justify-content: flex-start;
     padding: 14px 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .figure-frame-body > .dg {
+    flex: none;
+    width: 580px;
   }
 }

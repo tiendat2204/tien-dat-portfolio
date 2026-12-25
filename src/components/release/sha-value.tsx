@@ -23,7 +23,7 @@ export function ShaValue ({ label, sha }: { label: string; sha: string }) {
         copyText(sha)
         setCopied(true)
       }}
-      className='group inline-flex items-baseline gap-2 text-left tabular-nums hover:text-foreground'
+      className='group inline-flex min-h-6 flex-wrap items-baseline gap-x-2 text-left tabular-nums hover:text-foreground'
     >
       <span className='text-muted-foreground'>{label}</span>
       <span className='underline decoration-dotted underline-offset-4 group-hover:decoration-solid'>{sha.slice(0, 8)}…</span>

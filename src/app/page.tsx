@@ -167,6 +167,7 @@ export default async function Page () {
                 positions={project.positions}
                 image={'image' in project ? project.image : undefined}
                 invertInLight={'invertInLight' in project ? project.invertInLight : undefined}
+                lightPlate={'lightPlate' in project ? project.lightPlate : undefined}
                 links={project.links}
                 downloads={downloads[project.title]}
               />

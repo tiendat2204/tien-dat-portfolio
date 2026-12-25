@@ -42,6 +42,8 @@ interface ProjectCardProps {
   image?: string;
   // White-only logo (e.g. the site mark): darken it on the light background.
   invertInLight?: boolean;
+  // Black-only logo on a transparent ground: give it a white plate so it shows on the dark theme.
+  lightPlate?: boolean;
   className?: string;
   // "43 downloads" from GitHub releases, for projects that ship a desktop app.
   downloads?: string | null;
@@ -53,6 +55,7 @@ export function ProjectCard ({
   links,
   image,
   invertInLight,
+  lightPlate,
   downloads,
 }: ProjectCardProps) {
   const initialIsExpanded :boolean = positions[0]?.isExpanded || false
@@ -69,10 +72,11 @@ export function ProjectCard ({
           <Avatar
             className={cn(
               'h-6 w-6 bg-accent rounded-full transition-all duration-300',
-              isExpanded ? 'ring-2 ring-primary/80 ring-offset-1' : 'ring-0'
+              isExpanded ? 'ring-2 ring-primary/80 ring-offset-1' : 'ring-0',
+              lightPlate && 'bg-white p-1'
             )}
           >
-            <AvatarImage src={thumb(image)} alt={`${title} logo`} className={cn(invertInLight && 'invert dark:invert-0')} />
+            <AvatarImage src={thumb(image)} alt={`${title} logo`} className={cn(invertInLight && 'invert dark:invert-0', lightPlate && 'rounded-none object-contain')} />
             <AvatarFallback>{title.charAt(0)}</AvatarFallback>
           </Avatar>
         </div>
@@ -98,9 +102,9 @@ export function ProjectCard ({
             </div>
 
             {positions[0]?.title && (
-              <div className='font-sans text-xs'>
+              <div className='text-xs'>
                 {positions[0].title}
-                {downloads && <span className='font-ibm tabular-nums text-muted-foreground'> · {downloads}</span>}
+                {downloads && <span className='tabular-nums text-muted-foreground'> · {downloads}</span>}
               </div>
             )}
             {links && links.length > 0 && (
@@ -112,7 +116,7 @@ export function ProjectCard ({
                     target='_blank'
                     rel='noopener noreferrer'
                     onClick={(e) => e.stopPropagation()}
-                    className='inline-flex min-h-8 items-center gap-1 px-3 py-1.5 text-xs bg-secondary hover:bg-secondary/80 transition-colors sm:min-h-0 sm:px-2 sm:py-1'
+                    className='inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs bg-secondary hover:bg-secondary/80 transition-colors sm:min-h-0 sm:px-2.5 sm:py-1'
                   >
                     {link.icon}
                     <span>{link.type}</span>

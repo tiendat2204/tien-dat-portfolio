@@ -15,11 +15,10 @@ export async function InsightsSection () {
 
   return (
     <section id='insights' className='tile relative font-ibm'>
-      <div className='flex items-baseline justify-between border-b pr-4'>
+      <div className='border-b'>
         <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
-          <SectionHead index={4} total={10} title='Insights' />
+          <SectionHead index={4} total={10} title='Insights' note={range || undefined} />
         </BlurFade>
-        {range && <span className='text-xs text-muted-foreground'>[{range}]</span>}
       </div>
 
       {metrics.length > 0 && (

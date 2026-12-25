@@ -15,13 +15,10 @@ const FLOWS = [
 export function HowIBuildSection () {
   return (
     <section id='how-i-build' className='tile relative font-ibm'>
-      <div className='flex items-baseline justify-between border-b pr-4'>
+      <div className='border-b'>
         <BlurFade delay={BLUR_FADE_DELAY * 3} offset={0}>
-          <SectionHead index={3} total={10} title='How I build' />
+          <SectionHead index={3} total={10} title='How I build' link={{ href: '/uses', label: 'full setup' }} />
         </BlurFade>
-        <Link href='/uses' className='text-xs text-muted-foreground transition-colors hover:text-foreground'>
-          [full setup →]
-        </Link>
       </div>
 
       <BlurFade delay={BLUR_FADE_DELAY * 4} offset={0}>

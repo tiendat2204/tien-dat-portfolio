@@ -66,7 +66,7 @@ export function AgentCast () {
         ))}
         {!still && (
           <span className='ml-auto flex gap-3 text-xs text-muted-foreground'>
-            <button type='button' className='transition-colors hover:text-foreground' onClick={() => window.dispatchEvent(new CustomEvent(RUN_EVENT, { detail: { section: 'how-i-build' } }))}>
+            <button type='button' className='min-h-6 transition-colors hover:text-foreground' onClick={() => window.dispatchEvent(new CustomEvent(RUN_EVENT, { detail: { section: 'how-i-build' } }))}>
               [▶ run build]
             </button>
             {roomy && (

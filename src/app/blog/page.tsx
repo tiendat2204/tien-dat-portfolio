@@ -68,14 +68,14 @@ export default function BlogPage () {
                                 height={120}
                                 // The first thumbnails are the page's LCP element; load them eagerly and first.
                                 priority={index < 2}
-                                className='rounded-xl object-cover h-full w-36 md:w-40 lg:w-48'
+                                className='rounded-xl object-cover h-full w-20 min-[380px]:w-36 md:w-40 lg:w-48'
                               />
                               {post.metadata.new && (
                                 <Badge variant='default' className='bg-primary absolute top-2 left-2 text-primary-foreground text-xs h-4.5 px-2 py-1'>NEW</Badge>
                               )}
                             </div>
                           )}
-                          <div className='flex-1'>
+                          <div className='min-w-0 flex-1 break-words'>
                             <div className='flex items-center gap-3 mb-1'>
                               <h2 className='text-base font-bold line-clamp-3 sm:text-xl sm:line-clamp-2'>{post.metadata.title}</h2>
                             </div>

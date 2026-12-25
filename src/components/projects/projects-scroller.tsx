@@ -27,6 +27,7 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
     if (!root) return
     const sections = gsap.utils.toArray<HTMLElement>('section', root)
     const mm = gsap.matchMedia()
+    const touch = new AbortController()
     // Lazy figures and fonts change heights after mount, so triggers must be re-measured (never in static mode).
     let hasTriggers = false
     const throttle = createFrameThrottle(
@@ -68,16 +69,25 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
             return
           }
           const state = { value: 0 }
+          const pan = section.querySelector<HTMLElement>('[data-figure-pan]')
+          // On phones the drawing is wider than its frame: play slower and move the view along with it, until touched.
+          let follow = true
+          const release = () => { follow = false }
+          pan?.addEventListener('pointerdown', release, { once: true, signal: touch.signal })
           ScrollTrigger.create({
-            trigger: section,
-            start: 'top 80%',
+            trigger: section.querySelector('[data-pin]') ?? section,
+            start: 'top 60%',
             once: true,
             onEnter: () => {
+              const overflow = pan ? pan.scrollWidth - pan.clientWidth : 0
               gsap.to(state, {
                 value: 1,
-                duration: 1,
-                ease: 'power2.out',
-                onUpdate: () => writeProgress(section, state.value),
+                duration: overflow > 0 ? 4 : 1,
+                ease: overflow > 0 ? 'sine.inOut' : 'power2.out',
+                onUpdate: () => {
+                  writeProgress(section, state.value)
+                  if (pan && follow && overflow > 0) pan.scrollLeft = overflow * state.value
+                },
               })
             },
           })
@@ -88,6 +98,7 @@ export function ProjectsScroller ({ children }: { children: ReactNode }) {
     return () => {
       observer.disconnect()
       throttle.cancel()
+      touch.abort()
       mm.revert()
     }
   }, [])

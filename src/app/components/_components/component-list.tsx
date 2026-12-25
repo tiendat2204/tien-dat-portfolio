@@ -19,9 +19,9 @@ export function ComponentList ({ components, delay, counts, headingLevel: Headin
           >
             <div className='min-w-0 flex-1'>
               <div className='flex items-center gap-2'>
-                <Heading className='truncate text-sm font-semibold'>{component.metadata.title}</Heading>
+                <Heading className='min-w-0 text-sm font-semibold'>{component.metadata.title}</Heading>
                 {component.metadata.new && (
-                  <Badge variant='default' className='h-4.5 px-1.5 text-[10px]'>NEW</Badge>
+                  <Badge variant='default' className='h-4.5 shrink-0 px-1.5 text-[10px]'>NEW</Badge>
                 )}
               </div>
               <p className='mt-1 text-xs text-muted-foreground text-pretty'>

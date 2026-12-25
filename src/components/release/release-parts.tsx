@@ -32,7 +32,7 @@ export function Logo ({ icon, iconDark, alt }: { icon: string; iconDark?: string
 
 const ROW_ITEM = 'flex items-center gap-2'
 
-const SPEC_LABEL = 'w-24 shrink-0 text-[11px] uppercase tracking-wide text-muted-foreground sm:w-32'
+const SPEC_LABEL = 'w-20 min-[360px]:w-24 shrink-0 text-[11px] uppercase tracking-wide text-muted-foreground sm:w-32'
 
 // The page with the page's JSON-LD: breadcrumb plus one SoftwareApplication.
 export function ReleaseFrame ({ release, path, applicationCategory, children }: {
@@ -114,7 +114,7 @@ export function ReleaseHero ({ release, icon }: { release: Release; icon?: React
         <p className='font-ibm text-sm text-muted-foreground'>Desktop app · v{release.version}</p>
         <div className={cn(icon && 'flex items-center gap-4 md:gap-5')}>
           {icon}
-          <h1 className='font-doto text-6xl font-extrabold uppercase leading-tight md:text-7xl'>{release.name}</h1>
+          <h1 className='min-w-0 font-doto text-[clamp(2.25rem,13vw,3.75rem)] font-extrabold uppercase leading-tight md:text-7xl'>{release.name}</h1>
         </div>
         <p className='mt-2 max-w-2xl font-ibm text-sm text-muted-foreground'>{release.tagline} · {release.stack}</p>
         <ul className='mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap'>
@@ -134,7 +134,7 @@ export function ReleaseHero ({ release, icon }: { release: Release; icon?: React
 export function ReleaseSpecs ({ release, downloads }: { release: Release; downloads?: string | null }) {
   const source = release.repo.replace(/^https:\/\//, '')
   return (
-    <dl className='flex flex-col justify-center border-t px-4 py-8 font-ibm text-sm lg:px-8'>
+    <dl className='flex min-w-0 flex-col justify-center border-t px-4 py-8 font-ibm text-sm lg:px-8'>
       <div className='flex gap-3 sm:gap-4 border-y py-3'>
         <dt className={SPEC_LABEL}>Version</dt>
         <dd className='tabular-nums'>{release.version} · {release.date}</dd>
@@ -153,7 +153,7 @@ export function ReleaseSpecs ({ release, downloads }: { release: Release; downlo
       )}
       <div className='flex gap-3 sm:gap-4 border-b py-3'>
         <dt className={SPEC_LABEL}>Platforms</dt>
-        <dd className='flex flex-col gap-1'>
+        <dd className='flex min-w-0 flex-col gap-1'>
           {release.platforms.map(p => (
             <span key={p.os} className={ROW_ITEM}>
               <Logo icon={p.icon} iconDark={p.iconDark} alt={p.os} />
@@ -167,7 +167,7 @@ export function ReleaseSpecs ({ release, downloads }: { release: Release; downlo
       </div>
       <div className='flex gap-3 sm:gap-4 border-b py-3'>
         <dt className={SPEC_LABEL}>Stack</dt>
-        <dd className={ROW_ITEM}>
+        <dd className={cn(ROW_ITEM, 'min-w-0')}>
           <Logo icon='skills/rust.svg' iconDark='skills/rust-dark.svg' alt='Rust' />
           {release.stack}
         </dd>
@@ -184,7 +184,7 @@ export function ReleaseSpecs ({ release, downloads }: { release: Release; downlo
       </div>
       <div className='flex gap-3 sm:gap-4 border-b py-3'>
         <dt className={SPEC_LABEL}>SHA-256</dt>
-        <dd className='flex flex-col gap-1'>
+        <dd className='flex min-w-0 flex-col gap-1'>
           {release.assets.map(asset => known(asset.sha256)
             ? <ShaValue key={asset.id} label={asset.id} sha={asset.sha256} />
             : (

@@ -83,7 +83,7 @@ export default async function TwentySecondDynamicPage () {
         icon={<Image src={appIcon} alt='' priority className='size-14 shrink-0 md:size-20' />}
       />
 
-      <section id='specs' aria-label='Screenshots and spec sheet' className='tile relative grid'>
+      <section id='specs' aria-label='Screenshots and spec sheet' className='tile relative grid grid-cols-1'>
         <figure className='flex flex-col gap-4 bg-foreground/[0.03] p-4'>
           {/* Captures of the app's demo mode (made-up track, fake meeting and agent), from the README (docs/screenshots). */}
           {THEMES.map(({ key, className }) => (

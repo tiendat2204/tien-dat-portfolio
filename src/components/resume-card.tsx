@@ -104,7 +104,7 @@ export const ResumeCard = ({
                 {period}
               </div>
             </div>
-            {subtitle && <div className='font-sans text-[11px] sm:text-xs mt-1'>{subtitle}</div>}
+            {subtitle && <div className='text-[11px] sm:text-xs mt-1'>{subtitle}</div>}
           </CardHeader>
           {description && (
             <m.div

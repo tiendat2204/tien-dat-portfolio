@@ -33,11 +33,11 @@ export function FigureFrame ({ fig, title, hint, readout, children }: FigureFram
             <span className='shrink-0 font-doto text-base font-extrabold' data-corner='fig'>Fig {fig}</span>
             <span className='truncate font-doto text-base font-extrabold' data-corner='title'>{title}</span>
           </div>
-          <div className='figure-frame-body'>
+          <div className='figure-frame-body' data-figure-pan=''>
             {children}
           </div>
           <div className='figure-frame-foot flex items-center justify-between gap-3 border-t px-3'>
-            <span className='truncate font-ibm text-[11px] text-muted-foreground' data-corner='hint'>{hint}</span>
+            <span className='truncate font-ibm text-[11px] text-muted-foreground' data-corner='hint'><span className='sm:hidden'>swipe ↔</span><span className='max-sm:hidden'>{hint}</span></span>
             <Status status='online' className='glass-pill min-w-0 max-w-[60%] rounded-full border-0 font-ibm text-[11px]'>
               <StatusIndicator />
               <span className='truncate' data-corner='readout' data-readout=''>{readout}</span>

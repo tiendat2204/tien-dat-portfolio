@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRightIcon } from '@radix-ui/react-icons'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { ComponentList } from '@/app/components/_components/component-list'
 import { getAllComponents } from '@/data/blog'
@@ -19,18 +18,9 @@ export default async function ComponentsSection () {
   return (
     <section id='components' className='tile relative font-ibm'>
       <div className='border-b'>
-        <div className='flex items-center justify-between'>
-          <BlurFade delay={BLUR_FADE_DELAY * 13} offset={0}>
-            <SectionHead index={8} total={10} title='Components' />
-          </BlurFade>
-          <Link
-            href='/components'
-            className='flex items-center px-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors'
-          >
-            View all
-            <ArrowRightIcon className='ml-1 h-4 w-4' />
-          </Link>
-        </div>
+        <BlurFade delay={BLUR_FADE_DELAY * 13} offset={0}>
+          <SectionHead index={8} total={10} title='Components' link={{ href: '/components', label: 'view all' }} />
+        </BlurFade>
       </div>
 
       <ComponentList components={components} delay={BLUR_FADE_DELAY * 14} counts={counts} />
@@ -39,7 +29,7 @@ export default async function ComponentsSection () {
       <div className='border-t'>
         <div className='flex items-center justify-between border-b border-dashed px-4 py-2 text-xs'>
           <span className='text-muted-foreground'><span className='text-emerald-600 dark:text-emerald-400'>#</span> starters<span className='hidden sm:inline'> · clone a whole project</span></span>
-          <Link href='/starters' className='whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground'>[all starters →]</Link>
+          <Link href='/starters' className='inline-flex min-h-6 items-center whitespace-nowrap text-[11px] uppercase tracking-wide text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline'>all starters →</Link>
         </div>
         <ul className='divide-y divide-dashed'>
           {STARTERS.map((st) => {
