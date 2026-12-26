@@ -105,7 +105,7 @@ export function KeyboardShortcuts () {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
         <Dialog.Overlay className='fixed inset-0 z-50 bg-background/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0' />
-        <Dialog.Content className='fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[20px] bg-background/75 font-ibm ring-4 ring-white/40 backdrop-blur-2xl dark:ring-white/10 shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:ring-offset-0 dark:focus-visible:ring-white/10 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'>
+        <Dialog.Content className='fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[20px] bg-background/75 font-ibm ring-4 ring-white/40 backdrop-blur-2xl dark:ring-white/[0.06] shadow-[0_20px_48px_-20px_rgb(0_0_0/0.22)] dark:shadow-[0_20px_48px_-20px_rgb(0_0_0/0.6)] outline-none focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:ring-offset-0 dark:focus-visible:ring-white/[0.06] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'>
           <div className='border-b px-4 py-2 text-xs text-muted-foreground'>
             <Dialog.Title className='inline'># keyboard shortcuts</Dialog.Title>
           </div>

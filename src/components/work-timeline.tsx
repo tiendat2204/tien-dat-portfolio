@@ -27,7 +27,7 @@ function StopBody ({ stop, active, last }: { stop: TimelineStop, active: boolean
       <span className='flex shrink-0 items-center gap-3'>
         <span
           className={cn(
-            'flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white text-sm font-medium text-black shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_2px_6px_-1px_rgb(0_0_0/0.25)] transition-[filter,opacity] duration-300',
+            'flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white text-sm font-medium text-black shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.08)] transition-[filter,opacity] duration-300',
             !active && 'opacity-70 saturate-50 group-hover:opacity-100 group-hover:saturate-100'
           )}
         >
@@ -72,7 +72,7 @@ export function WorkTimeline ({ stops, end }: WorkTimelineProps) {
 
   return (
     <div>
-      <div className='mx-4 mt-4 flex flex-col rounded-2xl bg-foreground/[0.05] p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/0.1)] sm:flex-row'>
+      <div className='mx-4 mt-4 flex flex-col rounded-2xl bg-foreground/[0.05] p-1 sm:flex-row'>
         <div role='tablist' aria-label='Work history' onKeyDown={onKeyDown} className='relative flex min-w-0 flex-col sm:flex-row' style={{ flex: stops.length, '--n': stops.length, '--i': active } as CSSProperties}>
           {/* One raised card that slides to the chosen stop. */}
           <span

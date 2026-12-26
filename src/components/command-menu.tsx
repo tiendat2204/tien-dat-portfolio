@@ -99,7 +99,7 @@ export function CommandMenu ({ posts, components, initialOpen = false }: { posts
             e.preventDefault()
             returnFocus.current.focus({ preventScroll: true })
           }}
-          className='fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-[20px] bg-background/75 bg-clip-padding font-ibm shadow-2xl ring-4 ring-white/40 backdrop-blur-2xl backdrop-saturate-150 dark:bg-neutral-900/70 dark:ring-white/10 outline-none focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:ring-offset-0 dark:focus-visible:ring-white/10 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'
+          className='fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-[20px] bg-background/75 bg-clip-padding font-ibm shadow-[0_20px_48px_-20px_rgb(0_0_0/0.22)] dark:shadow-[0_20px_48px_-20px_rgb(0_0_0/0.6)] ring-4 ring-white/40 backdrop-blur-2xl backdrop-saturate-150 dark:bg-neutral-900/70 dark:ring-white/[0.06] outline-none focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:ring-offset-0 dark:focus-visible:ring-white/[0.06] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'
         >
           <Dialog.Title className='sr-only'>Command menu</Dialog.Title>
           <Dialog.Description className='sr-only'>Search sections, articles and actions</Dialog.Description>

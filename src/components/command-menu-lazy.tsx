@@ -71,7 +71,7 @@ export function CommandMenuLazy (props: { posts: CommandLink[]; components: Comm
     <>
       {Menu && <Menu {...props} initialOpen={openOnLoad} />}
       {failed && (
-        <p role='status' className='fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border bg-background px-3 py-2 font-ibm text-xs text-muted-foreground shadow-lg'>
+        <p role='status' className='fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border bg-background px-3 py-2 font-ibm text-xs text-muted-foreground shadow-sm'>
           Search couldn’t load. Check your connection and try again.
         </p>
       )}

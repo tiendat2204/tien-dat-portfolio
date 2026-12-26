@@ -56,7 +56,7 @@ const components: MDXRemoteProps['components'] = {
         src={src}
         alt={alt || ''}
         className={cn(
-          'rounded-xl border shadow-sm transition-all duration-200 hover:shadow-md',
+          'rounded-xl border',
           className
         )}
         width={typeof width === 'string' ? parseInt(width) || 800 : width || 800}

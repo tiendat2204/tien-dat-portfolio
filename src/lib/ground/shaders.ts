@@ -54,12 +54,12 @@ void main(){
   vec3 col;
   if(under<0.){
     float rise=clamp((sheet/SHEETS-.2)/.55,0.,1.),shade=0.;
-    col=theme(mix(vec3(.955,.957,.955),vec3(1.),rise),mix(vec3(.05,.053,.054),vec3(.17,.175,.172),rise));
+    col=theme(mix(vec3(.956),vec3(1.),rise),mix(vec3(.052),vec3(.173),rise));
     for(int i=1;i<=5;i++){float s=float(i);shade+=smoothstep(0.,.35,rough(p+sun*s*2.4)*SHEETS-sheet-1.)*(1.-s/6.5);}
     col*=1.-min(shade*.42,1.)*mix(.24,.78,dark);
-    col+=glow*.05*dark*vec3(.55,1.,.75);
-    vec3 rim=theme(mix(vec3(.74),vec3(.60,.63,.61),smoothstep(0.,1.,lit)),mix(vec3(.17),vec3(.62,.66,.64),smoothstep(-.1,1.,lit)));
-    rim=mix(rim,theme(vec3(.06,.62,.38),vec3(.25,.92,.58)),glow*.9);
+    col+=glow*.04*dark;
+    vec3 rim=theme(mix(vec3(.74),vec3(.62),smoothstep(0.,1.,lit)),mix(vec3(.17),vec3(.65),smoothstep(-.1,1.,lit)));
+    rim=mix(rim,theme(vec3(.3),vec3(.88)),glow*.9);
     col=mix(col,rim,edge*mix(.75,.95,dark));
   }else{
     // Dots that swell in rings along the shore.
@@ -68,14 +68,14 @@ void main(){
     float r=(.1+.27*wave*wave)*8.*smoothstep(0.,.012,deep)*mix(1.,.55,smoothstep(.03,.18,deep));
     float warm=near*exp(-dot(q-mouse,q-mouse)/30000.);
     r+=warm*.8*step(0.,deep);
-    vec3 ink=theme(mix(vec3(.80,.83,.815),vec3(.66,.71,.685),wave),mix(vec3(.10,.125,.115),vec3(.23,.28,.255),wave));
-    ink=mix(ink,theme(vec3(.30,.70,.50),vec3(.13,.50,.32)),smoothstep(.04,0.,deep)*.75);
-    ink=mix(ink,theme(vec3(.02,.5,.3),vec3(.5,1.,.76)),warm);
-    col=theme(mix(vec3(.935,.948,.941),vec3(.915,.932,.924),smoothstep(0.,.2,under)),mix(vec3(.02,.026,.024),vec3(.012,.016,.015),smoothstep(0.,.2,under)));
+    vec3 ink=theme(mix(vec3(.82),vec3(.69),wave),mix(vec3(.118),vec3(.265),wave));
+    ink=mix(ink,theme(vec3(.55),vec3(.4)),smoothstep(.04,0.,deep)*.75);
+    ink=mix(ink,theme(vec3(.3),vec3(.88)),warm);
+    col=theme(mix(vec3(.944),vec3(.927),smoothstep(0.,.2,under)),mix(vec3(.024),vec3(.015),smoothstep(0.,.2,under)));
     col=mix(col,ink,smoothstep(r+.55,r-.55,distance(w,id))*step(.3,r)*mix(.75,.8,dark));
     col+=edge*mix(-.05,.035,dark);
   }
   float shore=abs(under)*SHEETS/steep,line=1.-smoothstep(.35,1.35,shore);
-  col=mix(col,theme(vec3(.05,.66,.4),vec3(.30,.95,.62)),line*.7+exp(-shore*.16)*.11*(1.-line));
+  col=mix(col,theme(vec3(.45),vec3(.75)),line*.7+exp(-shore*.16)*.11*(1.-line));
   color=vec4(col+(hash(gl_FragCoord.xy)-.5)*.008,1.);
 }`

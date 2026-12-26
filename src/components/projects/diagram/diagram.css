@@ -199,13 +199,13 @@
   fill: var(--dg-bar);
   stroke: url(#dg-rim);
   stroke-width: 1;
-  filter: drop-shadow(0 5px 8px var(--dg-shadow));
+  filter: drop-shadow(0 3px 6px var(--dg-shadow));
 }
 .dg .dg-thumb {
   fill: url(#dg-thumb);
   stroke: url(#dg-rim);
   stroke-width: 1;
-  filter: drop-shadow(0 1.5px 2.5px rgb(0 0 0 / 0.16));
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.1));
 }
 .dg .dg-wall {
   fill: var(--dg-paint-wall, url(#dg-wall));

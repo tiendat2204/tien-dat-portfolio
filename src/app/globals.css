@@ -613,26 +613,26 @@ section[data-reveal][data-revealed] h2.font-doto {
 /* Sections are solid tiles so text stays readable; only what floats is glass (home panel, header, contents, ⌘K). Rim, blur and shadow recipe after glassyui.com. */
 .tile {
   --tile: 0 0% 100%;
-  --tile-edge: inset 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.18);
+  --tile-edge: inset 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.03), 0 12px 32px -16px rgb(0 0 0 / 0.12);
 }
 .dark .tile {
   --tile: 0 0% 9%;
-  --tile-edge: inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 16px 32px -16px rgb(0 0 0 / 0.8);
+  --tile-edge: inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.5);
 }
 :root {
   --glass: rgb(255 255 255 / 0.62);
   --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.95), 0 0 0 0.5px rgb(0 0 0 / 0.1);
-  --glass-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 16px 40px -16px rgb(0 0 0 / 0.28);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.16);
   /* The one raised pill: current page, chosen option, small buttons. diagram.css repeats these values for SVG. */
-  --pill: linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.4));
-  --pill-shadow: var(--glass-rim), 0 2px 6px -1px rgb(0 0 0 / 0.16);
+  --pill: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.8));
+  --pill-shadow: var(--glass-rim), 0 1px 2px rgb(0 0 0 / 0.08);
 }
 .dark {
   --glass: rgb(20 20 22 / 0.62);
-  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.6);
-  --glass-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.9);
-  --pill: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
-  --pill-shadow: var(--glass-rim), 0 2px 6px -1px rgb(0 0 0 / 0.16);
+  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.6);
+  --glass-shadow: 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --pill: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.08));
+  --pill-shadow: var(--glass-rim), 0 1px 2px rgb(0 0 0 / 0.2);
 }
 /* Solid: the glass is laid over the plain ground colour. A real blur here would be redone on every frame of the moving
    ground, and lib/ground skips what this covers. */
@@ -670,12 +670,12 @@ section[data-reveal][data-revealed] h2.font-doto {
 .glass-dark {
   color: white;
   background: linear-gradient(180deg, rgb(58 58 62), rgb(18 18 20));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 2px 6px -1px rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(0 0 0 / 0.2);
 }
 .dark .glass-dark {
   color: rgb(18 18 20);
   background: linear-gradient(180deg, white, rgb(214 214 218));
-  box-shadow: inset 0 1px 0 white, 0 2px 8px -1px rgb(0 0 0 / 0.6);
+  box-shadow: inset 0 1px 0 white, 0 1px 2px rgb(0 0 0 / 0.4);
 }
 /* iOS segmented control: a sunken track with the chosen option raised out of it. */
 .segmented {
@@ -727,7 +727,6 @@ body[data-sections-open] header > .header-glass {
    section being read; leaving, they all go at once. */
 .section-bar {
   background: hsl(var(--foreground) / 0.05);
-  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.05), inset 0 1px 3px rgb(0 0 0 / 0.12);
   transition: opacity 0.4s, translate var(--glide), visibility 0s;
 }
 .section-bar[data-shown='false'] {
@@ -786,7 +785,7 @@ body[data-sections-open] header > .header-glass {
   position: absolute;
   inset: 1px;
   border-radius: inherit;
-  background: linear-gradient(90deg, hsl(var(--foreground) / 0.05), hsl(var(--foreground) / 0.14));
+  background: linear-gradient(90deg, hsl(var(--foreground) / 0.03), hsl(var(--foreground) / 0.08));
   mask-image: linear-gradient(90deg, #000 calc(var(--read, 0) * 120% - 20%), transparent calc(var(--read, 0) * 120%));
 }
 /* hairlines between the options, none beside the chosen one */
@@ -949,7 +948,14 @@ body {
   }
 }
 
-/* Bright content scrolling under the dark header would wash out its links at the shared glass opacity. */
+/* A badge on a photo, not a floating bar: rim only. */
+.tile .glass-bar {
+  box-shadow: var(--glass-rim);
+}
+/* At the shared glass opacity, what scrolls under the header washes out its links and leaves smudges in it. */
+.glass-bar {
+  background: rgb(255 255 255 / 0.8);
+}
 .dark .glass-bar {
   background: rgb(20 20 22 / 0.78);
 }

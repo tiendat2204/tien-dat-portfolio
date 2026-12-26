@@ -376,7 +376,7 @@ export function WorkflowExplorer () {
 
       {open && (
         // Phones scroll the diagram sideways instead of shrinking its text.
-        <PauseOffscreen key={`${tab}-${run}`} data-lenis-prevent-wheel className='overflow-x-auto scroll-fade-x no-scrollbar mx-4 mb-4 rounded-2xl bg-foreground/[0.03] bg-[radial-gradient(hsl(var(--foreground)/0.09)_1px,transparent_1px)] bg-size-[16px_16px] p-4 shadow-[inset_0_1px_3px_rgb(0_0_0/0.1)]'>
+        <PauseOffscreen key={`${tab}-${run}`} data-lenis-prevent-wheel className='overflow-x-auto scroll-fade-x no-scrollbar mx-4 mb-4 rounded-2xl bg-foreground/[0.03] bg-[radial-gradient(hsl(var(--foreground)/0.09)_1px,transparent_1px)] bg-size-[16px_16px] p-4'>
           <DiagramDefs />
           <div className='min-w-[480px]'>
             {tab === 'review' && <VerticalFlow spec={REVIEW} title='Claude Code and Codex review loop' desc='A prompt is snapshotted, Claude Code plans and builds with superpowers, the change is verified, then Codex reviews the diff; high-confidence P0 or P1 findings go back to Claude to fix or reject.' />}
