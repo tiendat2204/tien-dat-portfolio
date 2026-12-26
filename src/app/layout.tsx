@@ -49,6 +49,8 @@ export const metadata: Metadata = {
   keywords: [...SEO_PROFILE.keywords],
   authors: [{ name: SEO_PROFILE.name, url: SITE_INFO.url }],
   creator: SEO_PROFILE.name,
+  // Google Search Console checks this again from time to time: without it the site loses its verified owner.
+  verification: { google: 'DN5dmxxj21uQZivztIY-2ByioPcBhu3zOI-AwjIibEE' },
   icons: {
     icon: [
       {
