@@ -6,9 +6,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { CSSProperties } from 'react'
 
-import { DATA } from '@/data/resume'
+import { BASICS } from '@/data/basics'
 
-const TABS = [{ href: '/', icon: HouseIcon, label: 'Home' }, ...DATA.navbar]
+const TABS = [{ href: '/', icon: HouseIcon, label: 'Home' }, ...BASICS.navbar]
 
 // Phones only (below md): the site's pages in a glass bar at the bottom, within reach of the thumb. The sections of the
 // page itself stay in the header (section-bar.tsx). A page outside these tabs, like /components, lights none of them.

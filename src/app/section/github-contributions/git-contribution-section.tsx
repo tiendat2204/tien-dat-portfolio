@@ -46,7 +46,7 @@ const Calendar = memo(function Calendar ({ data }: { data: Activity[] }) {
       <ContributionGraphFooter className=''>
         <ContributionGraphTotalCount>
           {({ totalCount, year }) => (
-            <div className='text-muted-foreground'>
+            <div className='whitespace-normal text-muted-foreground'>
               {totalCount.toLocaleString('en')} contributions in {year} on{' '}
               <a
                 className='font-medium underline underline-offset-4'

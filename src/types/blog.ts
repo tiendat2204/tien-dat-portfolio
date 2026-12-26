@@ -1,5 +1,7 @@
 export type PostMetadata = {
   title: string;
+  // The title for search results and shared links, which cut off at about 60 characters.
+  seoTitle?: string;
   summary: string;
   description: string;
   image?: string;

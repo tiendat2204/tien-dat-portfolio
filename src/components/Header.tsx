@@ -4,7 +4,7 @@ import React from 'react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ModeToggle } from '@/components/mode-toggle'
-import { DATA } from '@/data/resume'
+import { BASICS } from '@/data/basics'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowRightIcon, DownloadIcon, SearchIcon } from 'lucide-react'
@@ -84,7 +84,7 @@ export function Header ({ stars }: { stars: number | null }) {
         {/* Right Side - Desktop */}
         <div className='hidden md:flex items-center gap-2'>
           <div className='flex items-center gap-1 pr-1'>
-            {DATA.navbar.map((item) => (
+            {BASICS.navbar.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -195,7 +195,7 @@ export function Header ({ stars }: { stars: number | null }) {
 
             <p className='px-4 pt-5 pb-1 text-xs text-muted-foreground'># connect</p>
             <div className='grid grid-cols-4 gap-2'>
-              {Object.entries(DATA.contact.social)
+              {Object.entries(BASICS.contact.social)
                 .filter(([, social]) => social.navbar)
                 .map(([name, social], i) => (
                   <Link

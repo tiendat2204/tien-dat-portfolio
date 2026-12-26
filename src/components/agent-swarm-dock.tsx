@@ -1,14 +1,16 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { memo, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
 import { BUSY_EVENT, BY_ID, DROP_EVENT, HINT_EVENT, RUN_EVENT, storeOn, usePrefs, useTabHidden } from '@/components/agent-shared'
 import { AGENTS, type AgentId } from '@/data/agents'
 import { sectionAt } from '@/lib/agent-cursors-plan'
-import { AgentDot as Dot } from '@/registry/AgentDot/agent-dot'
 
-// A character is drawn again on every render, and the plush ones are slow to draw.
-const AgentDot = memo(Dot)
+// Drawing the three plush characters takes about 200ms, which froze the page for readers who had just begun to scroll.
+// Until someone comes near they are pictures of themselves (public/agents, the library's own drawing at twice the size).
+// A character is also drawn again on every render, hence the memo.
+const AgentDot = memo(dynamic(() => import('@/registry/AgentDot/agent-dot').then((m) => m.AgentDot), { ssr: false }))
 
 /** Size of a character in the dock. */
 export const DOCKED = 40
@@ -52,9 +54,12 @@ export function AgentDock ({ onNear }: { onNear: () => void }) {
   // The plush avatars are costly to animate, so in the dock they hold still until someone comes near or pokes one;
   // then they move for a moment.
   const [awake, setAwake] = useState(false)
+  // Drawn for real from the first visit on.
+  const [live, setLive] = useState(false)
   const drowse = useRef<ReturnType<typeof setTimeout>>(undefined)
   const wake = (ms: number) => {
     setAwake(true)
+    setLive(true)
     clearTimeout(drowse.current)
     drowse.current = setTimeout(() => setAwake(false), ms)
   }
@@ -169,8 +174,11 @@ export function AgentDock ({ onNear }: { onNear: () => void }) {
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSaid((prev) => ({ id, line: prev?.id === id ? (prev.line + 1) % lines.length : 0 })) }}
               className={`cursor-grab touch-none select-none active:cursor-grabbing ${held === id ? 'opacity-30' : ''}`}
             >
-              <span data-bot='' className='block origin-bottom'>
-                <AgentDot type={avatar} color={color} size={DOCKED} seed={i / AGENTS.length} paused={hidden || away || !(awake || said)} mood={said?.id === id ? 'happy' : 'idle'} />
+              <span data-bot='' className='agent-still relative block size-10 origin-bottom'>
+                {/* Placed as the library places its canvas, and gone once that has faded in. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/agents/${id}.webp`} alt='' width={60} height={60} draggable={false} className='absolute -left-2.5 -top-3.5 max-w-none' />
+                {live && <AgentDot type={avatar} color={color} size={DOCKED} seed={i / AGENTS.length} paused={hidden || away || !(awake || said)} mood={said?.id === id ? 'happy' : 'idle'} />}
               </span>
             </button>
           ))}

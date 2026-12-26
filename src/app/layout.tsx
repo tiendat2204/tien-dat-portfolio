@@ -13,6 +13,7 @@ import Script from 'next/script'
 import { CommandMenuLazy } from '@/components/command-menu-lazy'
 import { SmoothScroll, UiEffects } from '@/components/ui-effects'
 import { KeyboardShortcuts } from '@/components/keyboard-shortcuts'
+import { Ground } from '@/components/ground'
 import { HomePanel } from '@/components/home-panel'
 import { PageFrame } from '@/components/page-frame'
 import { TabBar } from '@/components/tab-bar'
@@ -151,6 +152,7 @@ export default async function RootLayout ({
         )}
         suppressHydrationWarning
       >
+        <Ground />
         <div id='hero' className='relative w-full overflow-x-clip'>
 
           <SmoothScroll />

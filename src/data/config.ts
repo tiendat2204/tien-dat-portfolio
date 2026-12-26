@@ -1,4 +1,4 @@
-import { DATA } from '@/data/resume'
+import { BASICS } from '@/data/basics'
 
 export const BLUR_FADE_DELAY = 0.04
 export const GITHUB_USERNAME = 'tiendat2204'
@@ -10,11 +10,11 @@ export const UMAMI_WEBSITE_ID = process.env.UMAMI_WEBSITE_ID || 'a601bc47-cd9d-4
 export const UMAMI_SHARE_ID = process.env.UMAMI_SHARE_ID || ''
 
 export const SITE_INFO = {
-  name: DATA.name,
+  name: BASICS.name,
   url: process.env.APP_URL || 'https://tiendat.work/',
-  ogImage: DATA.avatarUrl,
-  description: DATA.summary,
-  keywords: DATA.initials,
+  ogImage: BASICS.avatarUrl,
+  description: BASICS.summary,
+  keywords: BASICS.initials,
 }
 export const UTM_PARAMS = {
   utm_source: 'tiendat.work',

@@ -1,8 +1,8 @@
-import Image from 'next/image'
 import { DotDisplay } from '@/components/dot-display'
-import { PanelDrawing, PanelName } from '@/components/home-nav'
+import { PanelName } from '@/components/home-nav'
 import { Status, StatusIndicator, StatusLabel } from '@/components/kibo-ui/status'
 import { LocalTime } from '@/components/local-time'
+import { Portrait } from '@/components/portrait'
 import { getGitHubContributions } from '@/data/github-contributions'
 import { DATA } from '@/data/resume'
 
@@ -17,30 +17,7 @@ export function HomePanel () {
       className='glass-panel relative flex flex-col font-ibm xl:sticky xl:top-20 xl:h-[calc(100dvh-7.125rem)] xl:self-start'
     >
       {/* Up to 20rem; a shorter window leaves at least 9rem for the dot display. */}
-      <div className='group relative flex h-72 shrink-0 items-end justify-center overflow-hidden border-b portrait-glow xl:h-[clamp(8rem,calc(100dvh-28.125rem),20rem)]'>
-        {/* The photo waits under the line art; hovering fades the drawing out and brings it in. */}
-        <Image
-          src={DATA.avatarUrl}
-          alt=''
-          aria-hidden='true'
-          width={313}
-          height={480}
-          unoptimized
-          className='absolute inset-0 size-full scale-110 object-cover object-[50%_12%] opacity-0 transition-[opacity,scale] duration-700 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none'
-        />
-        {[
-          { src: DATA.avatarLineArtUrl, className: 'dark:hidden' },
-          { src: DATA.avatarLineArtDarkUrl, className: 'hidden dark:block' },
-        ].map(({ src, className }) => (
-          <PanelDrawing
-            key={src}
-            src={src}
-            alt={`Line drawing of ${DATA.name}`}
-            className={`avatar-reveal relative h-full w-full object-contain object-bottom transition-[opacity,scale,filter] duration-500 ease-out group-hover:scale-105 group-hover:opacity-0 group-hover:blur-[2px] ${className}`}
-          />
-        ))}
-        <span aria-hidden='true' className='avatar-scanline pointer-events-none absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-foreground/70 to-transparent' />
-      </div>
+      <Portrait className='portrait-glow h-72 shrink-0 border-b xl:h-[clamp(8rem,calc(100dvh-28.125rem),20rem)]' />
 
       <div className='flex min-h-0 flex-1 flex-col'>
         <div className='shrink-0 border-b px-3 py-4'>

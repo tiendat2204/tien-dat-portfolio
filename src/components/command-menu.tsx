@@ -19,7 +19,7 @@ import { useTheme } from 'next-themes'
 import { useLenis } from 'lenis/react'
 import { useEffect, useRef, useState } from 'react'
 
-import { DATA } from '@/data/resume'
+import { BASICS } from '@/data/basics'
 import { STARTERS, setupSteps } from '@/data/starters'
 import { playSound } from '@/lib/sound'
 
@@ -189,10 +189,10 @@ export function CommandMenu ({ posts, components, initialOpen = false }: { posts
                   <DownloadIcon className='size-4' />
                   Download resume
                 </Command.Item>
-                <Command.Item value='copy email contact' onSelect={() => run(() => navigator.clipboard?.writeText(DATA.contact.email))} className={itemClass}>
+                <Command.Item value='copy email contact' onSelect={() => run(() => navigator.clipboard?.writeText(BASICS.contact.email))} className={itemClass}>
                   <CopyIcon className='size-4' />
                   Copy email
-                  <span className='ml-auto truncate text-xs text-muted-foreground/70'>{DATA.contact.email}</span>
+                  <span className='ml-auto truncate text-xs text-muted-foreground/70'>{BASICS.contact.email}</span>
                 </Command.Item>
                 <Command.Item value='toggle theme dark light mode' onSelect={() => run(() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'))} className={itemClass}>
                   <MoonIcon className='size-4' />
@@ -201,7 +201,7 @@ export function CommandMenu ({ posts, components, initialOpen = false }: { posts
               </Command.Group>
 
               <Command.Group heading='# connect' className='[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-muted-foreground/70'>
-                {Object.values(DATA.contact.social).map((s) => (
+                {Object.values(BASICS.contact.social).map((s) => (
                   <Command.Item
                     key={s.name}
                     value={`social ${s.name}`}

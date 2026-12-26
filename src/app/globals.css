@@ -479,33 +479,93 @@
   transform: translateY(-5px);
 }
 
-/* Avatar: line art prints in top to bottom behind a scanline. */
-@keyframes avatar-reveal {
+/* Portrait (portrait.tsx). The stage is a square that covers the frame, so drawing and photo share one geometry. In a frame
+   much wider than tall it stops growing, or only the face would fit, and the photo fades out at its sides. */
+@property --ink {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sweep {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@property --open {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.portrait {
+  container-type: size;
+}
+.portrait-stage {
+  --size: clamp(100cqh, 100cqw, 125cqh);
+  position: absolute;
+  top: calc((100cqh - var(--size)) * 0.2);
+  left: calc((100cqw - var(--size)) / 2);
+  width: var(--size);
+  height: var(--size);
+}
+@container (min-aspect-ratio: 13 / 10) {
+  .portrait-sides {
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  }
+}
+/* Dots rise from the shoulders up and grow until they run together: at 5px they cover their 6px grid. */
+@keyframes portrait-ink {
   from {
-    clip-path: inset(0 0 100% 0);
+    --ink: 0.8px;
+    --sweep: 0%;
   }
+  55% {
+    --ink: 1.9px;
+    --sweep: 135%;
+  }
+}
+.portrait-ink {
+  --ink: 5px;
+  --sweep: 135%;
+  mask-image: radial-gradient(circle, #000 calc(var(--ink) - 0.6px), transparent var(--ink)), linear-gradient(to top, #000 calc(var(--sweep) - 35%), transparent var(--sweep));
+  mask-size: 6px 6px, 100% 100%;
+  mask-composite: intersect;
+  animation: portrait-ink 1.7s cubic-bezier(0.3, 0, 0.3, 1) 0.1s backwards;
+}
+/* A band of light, cut to the lines of the drawing. Only its transform moves, so the compositor does it alone. It is not
+   in the ENDLESS list (ui-effects.tsx): clipped away between passes, it would count as off screen and never start. */
+.portrait-glint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-size: 100% 100%;
+}
+.portrait-glint > span {
+  position: absolute;
+  inset: -20% 0;
+  background: linear-gradient(160deg, transparent 38%, var(--color-emerald-500) 50%, transparent 62%);
+  transform: translateY(-100%);
+  animation: portrait-glint 9s ease-in-out 2.4s infinite;
+}
+@keyframes portrait-glint {
+  from {
+    transform: translateY(-100%);
+  }
+  40%,
   to {
-    clip-path: inset(0 0 0 0);
+    transform: translateY(100%);
   }
 }
-@keyframes avatar-scan {
-  0% {
-    top: 0;
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
+.portrait-photo {
+  --dots: radial-gradient(circle, #000 1.8px, transparent 2.4px);
+  mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 40%), #000 calc(var(--open) - 110px), transparent calc(var(--open) - 70px)), var(--dots), radial-gradient(circle at var(--x, 50%) var(--y, 40%), #000 calc(var(--open) - 50px), transparent var(--open));
+  mask-size: 100% 100%, 6px 6px, 100% 100%;
+  mask-composite: add, intersect;
+  transition: --open 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.avatar-reveal {
-  animation: avatar-reveal 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
-}
-.avatar-scanline {
-  animation: avatar-scan 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+.portrait:hover .portrait-photo {
+  /* From any point of the photo to the far corner of the stage, plus the dotted rim. */
+  --open: calc(var(--size) * 1.45 + 110px);
+  transition-duration: 1.3s;
 }
 
 /* Theme switch: the new theme grows as a circle from the toggle (see mode-toggle.tsx). */
@@ -517,13 +577,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .voxel,
-  .avatar-reveal,
-  .avatar-scanline {
+  .portrait-ink,
+  .portrait-glint > span,
+  .portrait-photo {
     animation: none;
     transition: none;
-  }
-  .avatar-scanline {
-    display: none;
   }
 }
 
@@ -576,12 +634,13 @@ section[data-reveal][data-revealed] h2.font-doto {
   --pill: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
   --pill-shadow: var(--glass-rim), 0 2px 6px -1px rgb(0 0 0 / 0.16);
 }
-/* No blur: the ground behind it is plain, so a blur would cost GPU time on every scrolled frame and change nothing. */
+/* Solid: the glass is laid over the plain ground colour. A real blur here would be redone on every frame of the moving
+   ground, and lib/ground skips what this covers. */
 .glass-panel {
   --color-border: rgb(0 0 0 / 0.1);
   overflow: clip;
   border-radius: 20px;
-  background: var(--glass);
+  background: linear-gradient(var(--glass), var(--glass)), var(--ground);
   box-shadow: var(--glass-shadow);
 }
 .dark .glass-panel {
@@ -828,11 +887,28 @@ body[data-menu-open] .tab-bar {
     --glass: rgb(20 20 22 / 0.96);
   }
 }
-body {
-  background: hsl(240 11% 97%);
+:root {
+  --ground: hsl(240 11% 97%);
 }
-.dark body {
-  background: hsl(0 0% 4%);
+.dark {
+  --ground: hsl(0 0% 4%);
+}
+body {
+  background: var(--ground);
+}
+/* The land and water behind the tiles (ground.tsx). */
+.ground canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.ground canvas[data-on] {
+  opacity: 1;
 }
 .tile {
   --background: var(--tile);
@@ -1052,4 +1128,12 @@ body {
   .wf-edge {
     stroke-dashoffset: 0;
   }
+}
+
+/* The picture of a docked character steps aside when the drawn one has faded in (agent-swarm-dock.tsx). */
+.agent-still > img {
+  transition: opacity 0.2s 0.2s;
+}
+.agent-still:has(canvas[style*='opacity: 1']) > img {
+  opacity: 0;
 }

@@ -48,7 +48,7 @@ export async function generateMetadata ({
     return buildMissingPostMetadata(slug)
   }
 
-  const { title, description, image, publishedAt } = post.metadata
+  const { title, seoTitle, description, image, publishedAt } = post.metadata
 
   const publishedTime = toIsoDateOrUndefined(publishedAt)
 
@@ -56,7 +56,7 @@ export async function generateMetadata ({
     siteUrl: SITE_INFO.url,
     siteName: SEO_PROFILE.name,
     path: `/blog/${post.slug}`,
-    title,
+    title: seoTitle ?? title,
     description,
     image,
     type: 'article',
